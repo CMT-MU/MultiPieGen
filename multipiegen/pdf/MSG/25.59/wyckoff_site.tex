@@ -1,4 +1,4 @@
-\documentclass[fleqn,8pt]{jsarticle}
+\documentclass[fleqn,9pt]{jsarticle}
 
 %%% package
 
@@ -14,15 +14,21 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{caption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage[dvipdfmx,bookmarks=true,bookmarksopen=true,colorlinks=true,pdfborder={0 0 0}]{hyperref}
 
 %%% layout setting
 
 \paperwidth=210truemm
 \paperheight=297truemm
-\textwidth=189.2truemm
-\textheight=269.2truemm
-\oddsidemargin=-15truemm
-\topmargin=-15truemm
+\textwidth=169.2truemm
+\textheight=249.2truemm
+\oddsidemargin=-5truemm
+\topmargin=-5truemm
 \footskip=7truemm
 
 %%% fixed
@@ -42,187 +48,86 @@
 
 \renewcommand{\tablename}{Table~}
 \renewcommand{\figurename}{Figure~}
-\begin{center}
-\LARGE
-MSG No. 25.59\quad$Pm'm2'$\quad[ Type III, orthorhombic ]
-\end{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 1a}, site symmetry: {\tt m'm2'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
 
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
+%%% MultiPieGen style
+\definecolor{mpmain}{HTML}{1F4E79}
+\definecolor{mpsub}{HTML}{2E75B6}
+\definecolor{mplight}{HTML}{EAF1F8}
+\definecolor{mprow}{HTML}{F4F6F9}
+\definecolor{mpgroup}{HTML}{DCE6F1}
+\definecolor{mpgray}{HTML}{666666}
+\hypersetup{linkcolor=mpsub,urlcolor=mpsub}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTpost}{6pt}
+\setlength{\tabcolsep}{5pt}
+\captionsetup{font=small,labelformat=empty}
+\setcounter{LTchunksize}{4}
+\newcounter{mpbm}
+\newsavebox{\mphead}
+% dotted line between rows (\mpdash{number of columns}, or \mpdashsep{space above and below}{number of columns}): a zero-height row filled with pieces
+% of 20bp, each drawn as one dashed stroke (dashes drawn one by one, as by arydshln, make the PDFs several times
+% larger). The dots are in @{...}, since the cell itself is boxed to its natural width.
+\makeatletter
+\newcommand{\mpdots}{\@arstrut\xleaders\hbox to 20bp{\raise\ht\@arstrutbox\hbox{%
+\special{pdf:content 0.46 G 0.4 w [1 1.5] 0 d 0 0 m 20 0 l S}}\hss}\hskip\z@\@plus1filll}
+\newcommand{\mpdash}[1]{\mpdashsep{0pt}{#1}}
+\newcommand{\mpdashsep}[2]{\noalign{\vskip#1}\multicolumn{#2}{@{}l@{\mpdots}}{}\\
+\noalign{\nobreak\vskip\dimexpr#1-\ht\@arstrutbox-\dp\@arstrutbox\relax}}
+\makeatother
 
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, z \right]$ & {\tt [1,2,3,4]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 1b}, site symmetry: {\tt m'm2'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, \frac{1}{2},\, z \right]$ & {\tt [1,2,3,4]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 1c}, site symmetry: {\tt m'm2'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ \frac{1}{2},\, 0,\, z \right]$ & {\tt [1,2,3,4]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 1d}, site symmetry: {\tt m'm2'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\tt [1,2,3,4]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 2e}, site symmetry: {\tt .m.}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, 0,\, z \right]$ & {\tt [1,2]} \\ \hline
-2 & $\left[ - x,\, 0,\, z \right]$ & {\tt [3,4]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 2f}, site symmetry: {\tt .m.}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, \frac{1}{2},\, z \right]$ & {\tt [1,2]} \\ \hline
-2 & $\left[ - x,\, \frac{1}{2},\, z \right]$ & {\tt [3,4]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 2g}, site symmetry: {\tt m'..}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, y,\, z \right]$ & {\tt [1,4]} \\ \hline
-2 & $\left[ 0,\, - y,\, z \right]$ & {\tt [2,3]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 2h}, site symmetry: {\tt m'..}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ \frac{1}{2},\, y,\, z \right]$ & {\tt [1,4]} \\ \hline
-2 & $\left[ \frac{1}{2},\, - y,\, z \right]$ & {\tt [2,3]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 4i}, site symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, y,\, z \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ x,\, - y,\, z \right]$ & {\tt [2]} \\ \hline
-3 & $\left[ - x,\, - y,\, z \right]$ & {\tt [3]} \\ \hline
-4 & $\left[ - x,\, y,\, z \right]$ & {\tt [4]} \\
-\end{longtable}
+\pdfbookmark[0]{Wyckoff sites}{top}
+\noindent\colorbox{mpmain}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{3pt}%
+{\color{white}\Large\bfseries MSG No. 25.59\quad $Pm'm2'$}\hfill{\color{white}\large Type III, orthorhombic}\\[3pt]
+{\color{mplight}\large Wyckoff sites}\vspace{3pt}}}
+\par\vspace{6pt}
+\noindent\fcolorbox{mpsub!60}{mplight}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\vspace{2pt}Wyckoff sites. For each Wyckoff position (multiplicity and letter) with its site symmetry: the equivalent positions, and the numbers of the symmetry operations (in the order of the symmetry operations of this group) that map the first position to each of them.\hfill\href{https://cmt-mu.github.io/MultiPieGen/src/msg_pdf.html}{list of the PDFs\,$\rightarrow$}\vspace{2pt}}}
+\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\begin{longtable}[l]{rcl}
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries position} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{3}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries position} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{3}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 1a}\quad site symmetry: {\ttfamily m'm2'}} \\
+1 & $\left[ 0,\, 0,\, z \right]$ & {\ttfamily 1,2,3,4} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 1b}\quad site symmetry: {\ttfamily m'm2'}} \\
+1 & $\left[ 0,\, \frac{1}{2},\, z \right]$ & {\ttfamily 1,2,3,4} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 1c}\quad site symmetry: {\ttfamily m'm2'}} \\
+1 & $\left[ \frac{1}{2},\, 0,\, z \right]$ & {\ttfamily 1,2,3,4} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 1d}\quad site symmetry: {\ttfamily m'm2'}} \\
+1 & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\ttfamily 1,2,3,4} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 2e}\quad site symmetry: {\ttfamily .m.}} \\
+1 & $\left[ x,\, 0,\, z \right]$ & {\ttfamily 1,2} \\ \mpdash{3}
+2 & $\left[ - x,\, 0,\, z \right]$ & {\ttfamily 3,4} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 2f}\quad site symmetry: {\ttfamily .m.}} \\
+1 & $\left[ x,\, \frac{1}{2},\, z \right]$ & {\ttfamily 1,2} \\ \mpdash{3}
+2 & $\left[ - x,\, \frac{1}{2},\, z \right]$ & {\ttfamily 3,4} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 2g}\quad site symmetry: {\ttfamily m'..}} \\
+1 & $\left[ 0,\, y,\, z \right]$ & {\ttfamily 1,4} \\ \mpdash{3}
+2 & $\left[ 0,\, - y,\, z \right]$ & {\ttfamily 2,3} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 2h}\quad site symmetry: {\ttfamily m'..}} \\
+1 & $\left[ \frac{1}{2},\, y,\, z \right]$ & {\ttfamily 1,4} \\ \mpdash{3}
+2 & $\left[ \frac{1}{2},\, - y,\, z \right]$ & {\ttfamily 2,3} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 4i}\quad site symmetry: {\ttfamily 1}} \\
+1 & $\left[ x,\, y,\, z \right]$ & {\ttfamily 1} \\ \mpdash{3}
+2 & $\left[ x,\, - y,\, z \right]$ & {\ttfamily 2} \\ \mpdash{3}
+3 & $\left[ - x,\, - y,\, z \right]$ & {\ttfamily 3} \\ \mpdash{3}
+4 & $\left[ - x,\, y,\, z \right]$ & {\ttfamily 4} \\
+\end{longtable}}
 
 \end{document}

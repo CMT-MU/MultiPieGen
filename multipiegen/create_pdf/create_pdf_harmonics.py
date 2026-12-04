@@ -16,13 +16,19 @@ Run:  python -m multipiegen.create_pdf.create_pdf_harmonics
 """
 
 import os
-from multipie.util.util_pdf_latex import PDFviaLaTeX
-from multipiegen.create_pdf.create_pdf_group import group_dir, group_latex
+from multipiegen.create_pdf.create_pdf_group import _header, group_dir
+from multipiegen.create_pdf.pdf_style import DOCS_URL, GroupPDF
 from multipiegen.data.data_group_pg import pg_info
 from multipiegen.util.util_group_data import pg_id, pg_id_set, pg_tag
 from multipiegen.util.util_harmonics_symbol import harmonics_symbol_table
 
 max_rank = 11
+
+_DESCRIPTION = (
+    r"Point-group harmonics up to rank 11: the polar and axial symbols of each harmonics, and its expression in $x, y, z$ "
+    r"(that of the polar harmonics). The axial symbol is obtained from the polar one by changing the irrep, interchanging "
+    r"the components, and adding a sign."
+)
 
 
 # ==================================================
@@ -37,23 +43,23 @@ def create_pdf_harmonics(tag):
     h_dir = group_dir(gid, tag)
     os.makedirs(h_dir, exist_ok=True)
 
-    pdf = PDFviaLaTeX("harmonics", dir=h_dir, pt=8, style="narrowest", landscape=True, english=True)
-    pdf.title(group_latex(gid, pg_info[gid]))
+    pdf = GroupPDF("harmonics", h_dir, landscape=True, pt=8)
+    left, right, _ = _header(gid, pg_info[gid], "character_table")
+    pdf.header(left, right, "Harmonics")
+    pdf.description(_DESCRIPTION, (f"{DOCS_URL}/pg_pdf.html", "list of the PDFs"))
 
     rows = harmonics_symbol_table(tag)
-    col = ["polar", "axial", "expression"]
+    col = ["No.", "polar", "axial", "expression"]
     no = 1
     for l in range(max_rank + 1):
         tbl = []
-        row = []
         for key, p_sym, a_sym, expr in rows:
             if key[0] != l:
                 continue
-            tbl.append([p_sym, a_sym, expr])
-            row.append(str(no))
+            tbl.append([str(no), "$" + p_sym + "$", "$" + a_sym + "$", r"$\displaystyle " + expr + "$"])
             no += 1
-        cap = f"Harmonics for rank {l}."
-        pdf.table(tbl, row, col, "No.", cpos="cccl", caption=cap, stretch=1.3, rmath=True, tmath=True)
+        pdf.heading(f"Rank $l={l}$")
+        pdf.table(tbl, col, "rccl", stretch=1.9, row_sep="6pt")
 
     pdf.build()
     print(f"created {os.path.join(h_dir, 'harmonics.pdf')}")
