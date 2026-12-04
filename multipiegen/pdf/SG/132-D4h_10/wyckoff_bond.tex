@@ -1,4 +1,4 @@
-\documentclass[fleqn,8pt]{jsarticle}
+\documentclass[fleqn,9pt]{jsarticle}
 
 %%% package
 
@@ -14,15 +14,21 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{caption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage[dvipdfmx,bookmarks=true,bookmarksopen=true,colorlinks=true,pdfborder={0 0 0}]{hyperref}
 
 %%% layout setting
 
 \paperwidth=210truemm
 \paperheight=297truemm
-\textwidth=189.2truemm
-\textheight=269.2truemm
-\oddsidemargin=-15truemm
-\topmargin=-15truemm
+\textwidth=169.2truemm
+\textheight=249.2truemm
+\oddsidemargin=-5truemm
+\topmargin=-5truemm
 \footskip=7truemm
 
 %%% fixed
@@ -42,2013 +48,956 @@
 
 \renewcommand{\tablename}{Table~}
 \renewcommand{\figurename}{Figure~}
-\begin{center}
-\LARGE
-SG No. 132\quad$D_{\rm 4h}^{10}$\quad$P4_2/mcm$\quad[ tetragonal ]
-\end{center}
 
-* plus set:\,\,\,$+\left[ 0,\, 0,\, 0 \right]$
-
-
-* Wyckoff site: {\tt 2a}, site symmetry: {\tt m.mm}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 2a@2a}, bond symmetry: {\tt m.mm}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\tt [1,-2,7,-8,-9,10,-15,16]} \\ \hline
-2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\tt [3,-4,5,-6,-11,12,-13,14]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 2b@2a}, bond symmetry: {\tt m.mm}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\tt [1,-2,-7,8,-9,10,15,-16]} \\ \hline
-2 & $\left[ X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\tt [3,-4,-5,6,-11,12,13,-14]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 2c@2a}, bond symmetry: {\tt m.mm}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\tt [1,2,-7,-8,-9,-10,15,16]} \\ \hline
-2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\tt [3,4,-5,-6,-11,-12,13,14]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4d@2a}, bond symmetry: {\tt ..2/m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\tt [1,-8,-9,16]} \\ \hline
-2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\tt [2,-7,-10,15]} \\ \hline
-3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\tt [3,-6,-11,14]} \\ \hline
-4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\tt [4,-5,-12,13]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4e@2a}, bond symmetry: {\tt ..2/m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\tt [1,-7,-9,15]} \\ \hline
-2 & $\left[ - X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\tt [2,-8,-10,16]} \\ \hline
-3 & $\left[ X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\tt [3,-5,-11,13]} \\ \hline
-4 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\tt [4,-6,-12,14]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4f@2a}, bond symmetry: {\tt 2/m..}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\tt [1,-2,-9,10]} \\ \hline
-2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\tt [3,-4,-11,12]} \\ \hline
-3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\tt [5,-6,-13,14]} \\ \hline
-4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\tt [7,-8,-15,16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8g@2a}, bond symmetry: {\tt -1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\tt [1,-9]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\tt [2,-10]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\tt [3,-11]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\tt [4,-12]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\tt [5,-13]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\tt [6,-14]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\tt [7,-15]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\tt [8,-16]} \\
-\end{longtable}
-* Wyckoff site: {\tt 2b}, site symmetry: {\tt -42m}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 2a@2b}, bond symmetry: {\tt -42m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [1,2,-5,-6,-11,-12,15,16]} \\ \hline
-2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [3,4,-7,-8,-9,-10,13,14]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4b@2b}, bond symmetry: {\tt 222.}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [1,-2,-5,6]} \\ \hline
-2 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [3,-4,7,-8]} \\ \hline
-3 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [9,-10,-13,14]} \\ \hline
-4 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [11,-12,15,-16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4c@2b}, bond symmetry: {\tt 2.mm}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [1,-2,-15,16]} \\ \hline
-2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [3,-4,-13,14]} \\ \hline
-3 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [5,-6,-11,12]} \\ \hline
-4 & $\left[ X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [7,-8,-9,10]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8d@2b}, bond symmetry: {\tt .2.}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [1,-5]} \\ \hline
-2 & $\left[ - X,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [2,-6]} \\ \hline
-3 & $\left[ 0,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [3,-8]} \\ \hline
-4 & $\left[ 0,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [4,-7]} \\ \hline
-5 & $\left[ - X,\, 0,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [9,-13]} \\ \hline
-6 & $\left[ X,\, 0,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [10,-14]} \\ \hline
-7 & $\left[ 0,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [11,-16]} \\ \hline
-8 & $\left[ 0,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [12,-15]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8e@2b}, bond symmetry: {\tt ..m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [1,16]} \\ \hline
-2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [2,15]} \\ \hline
-3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [3,14]} \\ \hline
-4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [4,13]} \\ \hline
-5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [5,12]} \\ \hline
-6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [6,11]} \\ \hline
-7 & $\left[ X,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [7,10]} \\ \hline
-8 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [8,9]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8f@2b}, bond symmetry: {\tt 2..}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [1,-2]} \\ \hline
-2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [3,-4]} \\ \hline
-3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [5,-6]} \\ \hline
-4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [7,-8]} \\ \hline
-5 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [9,-10]} \\ \hline
-6 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [11,-12]} \\ \hline
-7 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [13,-14]} \\ \hline
-8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [15,-16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 16g@2b}, bond symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [2]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [3]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [4]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [5]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [6]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [7]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [8]} \\ \hline
-9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [9]} \\ \hline
-10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [10]} \\ \hline
-11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [11]} \\ \hline
-12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [12]} \\ \hline
-13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [13]} \\ \hline
-14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\tt [14]} \\ \hline
-15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [15]} \\ \hline
-16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\tt [16]} \\
-\end{longtable}
-* Wyckoff site: {\tt 2c}, site symmetry: {\tt m.mm}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 2a@2c}, bond symmetry: {\tt m.mm}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\tt [1,-2,7,-8,-9,10,-15,16]} \\ \hline
-2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [3,-4,5,-6,-11,12,-13,14]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 2b@2c}, bond symmetry: {\tt m.mm}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\tt [1,-2,-7,8,-9,10,15,-16]} \\ \hline
-2 & $\left[ X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [3,-4,-5,6,-11,12,13,-14]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 2c@2c}, bond symmetry: {\tt m.mm}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\tt [1,2,-7,-8,-9,-10,15,16]} \\ \hline
-2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [3,4,-5,-6,-11,-12,13,14]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4d@2c}, bond symmetry: {\tt ..2/m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\tt [1,-8,-9,16]} \\ \hline
-2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\tt [2,-7,-10,15]} \\ \hline
-3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [3,-6,-11,14]} \\ \hline
-4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [4,-5,-12,13]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4e@2c}, bond symmetry: {\tt ..2/m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\tt [1,-7,-9,15]} \\ \hline
-2 & $\left[ - X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\tt [2,-8,-10,16]} \\ \hline
-3 & $\left[ X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [3,-5,-11,13]} \\ \hline
-4 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [4,-6,-12,14]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4f@2c}, bond symmetry: {\tt 2/m..}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\tt [1,-2,-9,10]} \\ \hline
-2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [3,-4,-11,12]} \\ \hline
-3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [5,-6,-13,14]} \\ \hline
-4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\tt [7,-8,-15,16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8g@2c}, bond symmetry: {\tt -1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\tt [1,-9]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\tt [2,-10]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [3,-11]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [4,-12]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [5,-13]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [6,-14]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\tt [7,-15]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\tt [8,-16]} \\
-\end{longtable}
-* Wyckoff site: {\tt 2d}, site symmetry: {\tt -42m}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 2a@2d}, bond symmetry: {\tt -42m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1,2,-5,-6,-11,-12,15,16]} \\ \hline
-2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [3,4,-7,-8,-9,-10,13,14]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4b@2d}, bond symmetry: {\tt 222.}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1,-2,-5,6]} \\ \hline
-2 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [3,-4,7,-8]} \\ \hline
-3 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [9,-10,-13,14]} \\ \hline
-4 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [11,-12,15,-16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4c@2d}, bond symmetry: {\tt 2.mm}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1,-2,-15,16]} \\ \hline
-2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [3,-4,-13,14]} \\ \hline
-3 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [5,-6,-11,12]} \\ \hline
-4 & $\left[ X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [7,-8,-9,10]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8d@2d}, bond symmetry: {\tt .2.}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1,-5]} \\ \hline
-2 & $\left[ - X,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [2,-6]} \\ \hline
-3 & $\left[ 0,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [3,-8]} \\ \hline
-4 & $\left[ 0,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [4,-7]} \\ \hline
-5 & $\left[ - X,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [9,-13]} \\ \hline
-6 & $\left[ X,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [10,-14]} \\ \hline
-7 & $\left[ 0,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [11,-16]} \\ \hline
-8 & $\left[ 0,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [12,-15]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8e@2d}, bond symmetry: {\tt ..m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1,16]} \\ \hline
-2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [2,15]} \\ \hline
-3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [3,14]} \\ \hline
-4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [4,13]} \\ \hline
-5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [5,12]} \\ \hline
-6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [6,11]} \\ \hline
-7 & $\left[ X,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [7,10]} \\ \hline
-8 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [8,9]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8f@2d}, bond symmetry: {\tt 2..}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1,-2]} \\ \hline
-2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [3,-4]} \\ \hline
-3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [5,-6]} \\ \hline
-4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [7,-8]} \\ \hline
-5 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [9,-10]} \\ \hline
-6 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [11,-12]} \\ \hline
-7 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [13,-14]} \\ \hline
-8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [15,-16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 16g@2d}, bond symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [2]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [3]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [4]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [5]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [6]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [7]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [8]} \\ \hline
-9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [9]} \\ \hline
-10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [10]} \\ \hline
-11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [11]} \\ \hline
-12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [12]} \\ \hline
-13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [13]} \\ \hline
-14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [14]} \\ \hline
-15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [15]} \\ \hline
-16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [16]} \\
-\end{longtable}
-* Wyckoff site: {\tt 4e}, site symmetry: {\tt 222.}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4a@4e}, bond symmetry: {\tt 222.}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1,-2,-5,6]} \\ \hline
-2 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\tt [3,-4,7,-8]} \\ \hline
-3 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [9,-10,-13,14]} \\ \hline
-4 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\tt [11,-12,15,-16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4b@4e}, bond symmetry: {\tt 222.}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1,-2,5,-6]} \\ \hline
-2 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\tt [3,-4,-7,8]} \\ \hline
-3 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [9,-10,13,-14]} \\ \hline
-4 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\tt [11,-12,-15,16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4c@4e}, bond symmetry: {\tt 222.}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1,2,-5,-6]} \\ \hline
-2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\tt [3,4,-7,-8]} \\ \hline
-3 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [9,10,-13,-14]} \\ \hline
-4 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\tt [11,12,-15,-16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8d@4e}, bond symmetry: {\tt .2.}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, 0,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1,-5]} \\ \hline
-2 & $\left[ - X,\, 0,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [2,-6]} \\ \hline
-3 & $\left[ 0,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\tt [3,-8]} \\ \hline
-4 & $\left[ 0,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\tt [4,-7]} \\ \hline
-5 & $\left[ - X,\, 0,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [9,-13]} \\ \hline
-6 & $\left[ X,\, 0,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [10,-14]} \\ \hline
-7 & $\left[ 0,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\tt [11,-16]} \\ \hline
-8 & $\left[ 0,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\tt [12,-15]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8e@4e}, bond symmetry: {\tt .2.}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, X,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1,-6]} \\ \hline
-2 & $\left[ 0,\, - X,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [2,-5]} \\ \hline
-3 & $\left[ - X,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\tt [3,-7]} \\ \hline
-4 & $\left[ X,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\tt [4,-8]} \\ \hline
-5 & $\left[ 0,\, - X,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [9,-14]} \\ \hline
-6 & $\left[ 0,\, X,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [10,-13]} \\ \hline
-7 & $\left[ X,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\tt [11,-15]} \\ \hline
-8 & $\left[ - X,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\tt [12,-16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8f@4e}, bond symmetry: {\tt 2..}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1,-2]} \\ \hline
-2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\tt [3,-4]} \\ \hline
-3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [5,-6]} \\ \hline
-4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\tt [7,-8]} \\ \hline
-5 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [9,-10]} \\ \hline
-6 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\tt [11,-12]} \\ \hline
-7 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [13,-14]} \\ \hline
-8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\tt [15,-16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 16g@4e}, bond symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [2]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\tt [3]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\tt [4]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [5]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [6]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\tt [7]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\tt [8]} \\ \hline
-9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [9]} \\ \hline
-10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [10]} \\ \hline
-11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\tt [11]} \\ \hline
-12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\tt [12]} \\ \hline
-13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [13]} \\ \hline
-14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [14]} \\ \hline
-15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\tt [15]} \\ \hline
-16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\tt [16]} \\
-\end{longtable}
-* Wyckoff site: {\tt 4f}, site symmetry: {\tt 2/m..}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4a@4f}, bond symmetry: {\tt 2/m..}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, 0 \right]$ & {\tt [1,-2,-9,10]} \\ \hline
-2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} \right]$ & {\tt [3,-4,-11,12]} \\ \hline
-3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [5,-6,-13,14]} \\ \hline
-4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, 0 \right]$ & {\tt [7,-8,-15,16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4b@4f}, bond symmetry: {\tt 2/m..}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, 0 \right]$ & {\tt [1,2,-9,-10]} \\ \hline
-2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} \right]$ & {\tt [3,4,-11,-12]} \\ \hline
-3 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [5,6,-13,-14]} \\ \hline
-4 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, 0 \right]$ & {\tt [7,8,-15,-16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8c@4f}, bond symmetry: {\tt -1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, 0 \right]$ & {\tt [1,-9]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, 0 \right]$ & {\tt [2,-10]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} \right]$ & {\tt [3,-11]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} \right]$ & {\tt [4,-12]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [5,-13]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [6,-14]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, 0 \right]$ & {\tt [7,-15]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, 0 \right]$ & {\tt [8,-16]} \\
-\end{longtable}
-* Wyckoff site: {\tt 4g}, site symmetry: {\tt 2.mm}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4a@4g}, bond symmetry: {\tt 2.mm}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\tt [1,-2,-15,16]} \\ \hline
-2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\tt [3,-4,-13,14]} \\ \hline
-3 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\tt [5,-6,-11,12]} \\ \hline
-4 & $\left[ X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\tt [7,-8,-9,10]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4b@4g}, bond symmetry: {\tt 2.mm}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\tt [1,2,15,16]} \\ \hline
-2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\tt [3,4,13,14]} \\ \hline
-3 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\tt [5,6,11,12]} \\ \hline
-4 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\tt [7,8,9,10]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8c@4g}, bond symmetry: {\tt ..m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\tt [1,16]} \\ \hline
-2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\tt [2,15]} \\ \hline
-3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\tt [3,14]} \\ \hline
-4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\tt [4,13]} \\ \hline
-5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\tt [5,12]} \\ \hline
-6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\tt [6,11]} \\ \hline
-7 & $\left[ X,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\tt [7,10]} \\ \hline
-8 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\tt [8,9]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8d@4g}, bond symmetry: {\tt 2..}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\tt [1,-2]} \\ \hline
-2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\tt [3,-4]} \\ \hline
-3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\tt [5,-6]} \\ \hline
-4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\tt [7,-8]} \\ \hline
-5 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\tt [9,-10]} \\ \hline
-6 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\tt [11,-12]} \\ \hline
-7 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\tt [13,-14]} \\ \hline
-8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\tt [15,-16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 16e@4g}, bond symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\tt [2]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\tt [3]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\tt [4]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\tt [5]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\tt [6]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\tt [7]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\tt [8]} \\ \hline
-9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\tt [9]} \\ \hline
-10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\tt [10]} \\ \hline
-11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\tt [11]} \\ \hline
-12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\tt [12]} \\ \hline
-13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\tt [13]} \\ \hline
-14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\tt [14]} \\ \hline
-15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\tt [15]} \\ \hline
-16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\tt [16]} \\
-\end{longtable}
-* Wyckoff site: {\tt 4h}, site symmetry: {\tt 2.mm}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4a@4h}, bond symmetry: {\tt 2.mm}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\tt [1,-2,-15,16]} \\ \hline
-2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [3,-4,-13,14]} \\ \hline
-3 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\tt [5,-6,-11,12]} \\ \hline
-4 & $\left[ X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\tt [7,-8,-9,10]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4b@4h}, bond symmetry: {\tt 2.mm}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\tt [1,2,15,16]} \\ \hline
-2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [3,4,13,14]} \\ \hline
-3 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\tt [5,6,11,12]} \\ \hline
-4 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\tt [7,8,9,10]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8c@4h}, bond symmetry: {\tt ..m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\tt [1,16]} \\ \hline
-2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\tt [2,15]} \\ \hline
-3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [3,14]} \\ \hline
-4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [4,13]} \\ \hline
-5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\tt [5,12]} \\ \hline
-6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\tt [6,11]} \\ \hline
-7 & $\left[ X,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\tt [7,10]} \\ \hline
-8 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\tt [8,9]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8d@4h}, bond symmetry: {\tt 2..}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\tt [1,-2]} \\ \hline
-2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [3,-4]} \\ \hline
-3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\tt [5,-6]} \\ \hline
-4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\tt [7,-8]} \\ \hline
-5 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\tt [9,-10]} \\ \hline
-6 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\tt [11,-12]} \\ \hline
-7 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [13,-14]} \\ \hline
-8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\tt [15,-16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 16e@4h}, bond symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\tt [2]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [3]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [4]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\tt [5]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\tt [6]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\tt [7]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\tt [8]} \\ \hline
-9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\tt [9]} \\ \hline
-10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\tt [10]} \\ \hline
-11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\tt [11]} \\ \hline
-12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\tt [12]} \\ \hline
-13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [13]} \\ \hline
-14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [14]} \\ \hline
-15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\tt [15]} \\ \hline
-16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\tt [16]} \\
-\end{longtable}
-* Wyckoff site: {\tt 4i}, site symmetry: {\tt m.2m}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4a@4i}, bond symmetry: {\tt m.2m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\tt [1,7,10,16]} \\ \hline
-2 & $\left[ - X,\, - X,\, 0 \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\tt [2,8,9,15]} \\ \hline
-3 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\tt [3,5,12,14]} \\ \hline
-4 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\tt [4,6,11,13]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4b@4i}, bond symmetry: {\tt m.2m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\tt [1,-7,10,-16]} \\ \hline
-2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\tt [2,-8,9,-15]} \\ \hline
-3 & $\left[ X,\, X,\, 0 \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\tt [3,-5,12,-14]} \\ \hline
-4 & $\left[ - X,\, - X,\, 0 \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\tt [4,-6,11,-13]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4c@4i}, bond symmetry: {\tt m.2m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\tt [1,-7,-10,16]} \\ \hline
-2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\tt [2,-8,-9,15]} \\ \hline
-3 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\tt [3,-5,-12,14]} \\ \hline
-4 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\tt [4,-6,-11,13]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8d@4i}, bond symmetry: {\tt ..m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\tt [1,16]} \\ \hline
-2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\tt [2,15]} \\ \hline
-3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\tt [3,14]} \\ \hline
-4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\tt [4,13]} \\ \hline
-5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\tt [5,12]} \\ \hline
-6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\tt [6,11]} \\ \hline
-7 & $\left[ X,\, X,\, - Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\tt [7,10]} \\ \hline
-8 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\tt [8,9]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8e@4i}, bond symmetry: {\tt ..2}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, - X,\, Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\tt [1,-7]} \\ \hline
-2 & $\left[ - X,\, X,\, Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\tt [2,-8]} \\ \hline
-3 & $\left[ X,\, X,\, Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\tt [3,-5]} \\ \hline
-4 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\tt [4,-6]} \\ \hline
-5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\tt [9,-15]} \\ \hline
-6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\tt [10,-16]} \\ \hline
-7 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\tt [11,-13]} \\ \hline
-8 & $\left[ X,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\tt [12,-14]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8f@4i}, bond symmetry: {\tt m..}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\tt [1,10]} \\ \hline
-2 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\tt [2,9]} \\ \hline
-3 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\tt [3,12]} \\ \hline
-4 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\tt [4,11]} \\ \hline
-5 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\tt [5,14]} \\ \hline
-6 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\tt [6,13]} \\ \hline
-7 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\tt [7,16]} \\ \hline
-8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\tt [8,15]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 16g@4i}, bond symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\tt [2]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\tt [3]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\tt [4]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\tt [5]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\tt [6]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\tt [7]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\tt [8]} \\ \hline
-9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\tt [9]} \\ \hline
-10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\tt [10]} \\ \hline
-11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\tt [11]} \\ \hline
-12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\tt [12]} \\ \hline
-13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\tt [13]} \\ \hline
-14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\tt [14]} \\ \hline
-15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\tt [15]} \\ \hline
-16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\tt [16]} \\
-\end{longtable}
-* Wyckoff site: {\tt 4j}, site symmetry: {\tt m.2m}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4a@4j}, bond symmetry: {\tt m.2m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\tt [1,7,10,16]} \\ \hline
-2 & $\left[ - X,\, - X,\, 0 \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\tt [2,8,9,15]} \\ \hline
-3 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\tt [3,5,12,14]} \\ \hline
-4 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\tt [4,6,11,13]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4b@4j}, bond symmetry: {\tt m.2m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\tt [1,-7,10,-16]} \\ \hline
-2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\tt [2,-8,9,-15]} \\ \hline
-3 & $\left[ X,\, X,\, 0 \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\tt [3,-5,12,-14]} \\ \hline
-4 & $\left[ - X,\, - X,\, 0 \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\tt [4,-6,11,-13]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 4c@4j}, bond symmetry: {\tt m.2m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\tt [1,-7,-10,16]} \\ \hline
-2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\tt [2,-8,-9,15]} \\ \hline
-3 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\tt [3,-5,-12,14]} \\ \hline
-4 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\tt [4,-6,-11,13]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8d@4j}, bond symmetry: {\tt ..m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\tt [1,16]} \\ \hline
-2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\tt [2,15]} \\ \hline
-3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\tt [3,14]} \\ \hline
-4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\tt [4,13]} \\ \hline
-5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\tt [5,12]} \\ \hline
-6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\tt [6,11]} \\ \hline
-7 & $\left[ X,\, X,\, - Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\tt [7,10]} \\ \hline
-8 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\tt [8,9]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8e@4j}, bond symmetry: {\tt ..2}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, - X,\, Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\tt [1,-7]} \\ \hline
-2 & $\left[ - X,\, X,\, Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\tt [2,-8]} \\ \hline
-3 & $\left[ X,\, X,\, Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\tt [3,-5]} \\ \hline
-4 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\tt [4,-6]} \\ \hline
-5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\tt [9,-15]} \\ \hline
-6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\tt [10,-16]} \\ \hline
-7 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\tt [11,-13]} \\ \hline
-8 & $\left[ X,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\tt [12,-14]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8f@4j}, bond symmetry: {\tt m..}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\tt [1,10]} \\ \hline
-2 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\tt [2,9]} \\ \hline
-3 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\tt [3,12]} \\ \hline
-4 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\tt [4,11]} \\ \hline
-5 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\tt [5,14]} \\ \hline
-6 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\tt [6,13]} \\ \hline
-7 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\tt [7,16]} \\ \hline
-8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\tt [8,15]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 16g@4j}, bond symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\tt [2]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\tt [3]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\tt [4]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\tt [5]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\tt [6]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\tt [7]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\tt [8]} \\ \hline
-9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\tt [9]} \\ \hline
-10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\tt [10]} \\ \hline
-11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\tt [11]} \\ \hline
-12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\tt [12]} \\ \hline
-13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\tt [13]} \\ \hline
-14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\tt [14]} \\ \hline
-15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\tt [15]} \\ \hline
-16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\tt [16]} \\
-\end{longtable}
-* Wyckoff site: {\tt 8k}, site symmetry: {\tt 2..}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8a@8k}, bond symmetry: {\tt 2..}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, z \right]$ & {\tt [1,-2]} \\ \hline
-2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, z + \frac{1}{2} \right]$ & {\tt [3,-4]} \\ \hline
-3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\tt [5,-6]} \\ \hline
-4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, - z \right]$ & {\tt [7,-8]} \\ \hline
-5 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, - z \right]$ & {\tt [9,-10]} \\ \hline
-6 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} - z \right]$ & {\tt [11,-12]} \\ \hline
-7 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [13,-14]} \\ \hline
-8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, z \right]$ & {\tt [15,-16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8b@8k}, bond symmetry: {\tt 2..}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, z \right]$ & {\tt [1,2]} \\ \hline
-2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, z + \frac{1}{2} \right]$ & {\tt [3,4]} \\ \hline
-3 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\tt [5,6]} \\ \hline
-4 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, - z \right]$ & {\tt [7,8]} \\ \hline
-5 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, - z \right]$ & {\tt [9,10]} \\ \hline
-6 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} - z \right]$ & {\tt [11,12]} \\ \hline
-7 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [13,14]} \\ \hline
-8 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, z \right]$ & {\tt [15,16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 16c@8k}, bond symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, z \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, z \right]$ & {\tt [2]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, z + \frac{1}{2} \right]$ & {\tt [3]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, z + \frac{1}{2} \right]$ & {\tt [4]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\tt [5]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\tt [6]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, - z \right]$ & {\tt [7]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, - z \right]$ & {\tt [8]} \\ \hline
-9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, - z \right]$ & {\tt [9]} \\ \hline
-10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, - z \right]$ & {\tt [10]} \\ \hline
-11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} - z \right]$ & {\tt [11]} \\ \hline
-12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} - z \right]$ & {\tt [12]} \\ \hline
-13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [13]} \\ \hline
-14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [14]} \\ \hline
-15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, z \right]$ & {\tt [15]} \\ \hline
-16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, z \right]$ & {\tt [16]} \\
-\end{longtable}
-* Wyckoff site: {\tt 8l}, site symmetry: {\tt .2.}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8a@8l}, bond symmetry: {\tt .2.}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, X,\, Z \right]$ & $\left[ x,\, 0,\, \frac{1}{4} \right]$ & {\tt [1,-6]} \\ \hline
-2 & $\left[ 0,\, - X,\, Z \right]$ & $\left[ - x,\, 0,\, \frac{1}{4} \right]$ & {\tt [2,-5]} \\ \hline
-3 & $\left[ - X,\, 0,\, Z \right]$ & $\left[ 0,\, x,\, \frac{3}{4} \right]$ & {\tt [3,-7]} \\ \hline
-4 & $\left[ X,\, 0,\, Z \right]$ & $\left[ 0,\, - x,\, \frac{3}{4} \right]$ & {\tt [4,-8]} \\ \hline
-5 & $\left[ 0,\, - X,\, - Z \right]$ & $\left[ - x,\, 0,\, \frac{3}{4} \right]$ & {\tt [9,-14]} \\ \hline
-6 & $\left[ 0,\, X,\, - Z \right]$ & $\left[ x,\, 0,\, \frac{3}{4} \right]$ & {\tt [10,-13]} \\ \hline
-7 & $\left[ X,\, 0,\, - Z \right]$ & $\left[ 0,\, - x,\, \frac{1}{4} \right]$ & {\tt [11,-15]} \\ \hline
-8 & $\left[ - X,\, 0,\, - Z \right]$ & $\left[ 0,\, x,\, \frac{1}{4} \right]$ & {\tt [12,-16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8b@8l}, bond symmetry: {\tt .2.}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ x,\, 0,\, \frac{1}{4} \right]$ & {\tt [1,6]} \\ \hline
-2 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ - x,\, 0,\, \frac{1}{4} \right]$ & {\tt [2,5]} \\ \hline
-3 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ 0,\, x,\, \frac{3}{4} \right]$ & {\tt [3,7]} \\ \hline
-4 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ 0,\, - x,\, \frac{3}{4} \right]$ & {\tt [4,8]} \\ \hline
-5 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ - x,\, 0,\, \frac{3}{4} \right]$ & {\tt [9,14]} \\ \hline
-6 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ x,\, 0,\, \frac{3}{4} \right]$ & {\tt [10,13]} \\ \hline
-7 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ 0,\, - x,\, \frac{1}{4} \right]$ & {\tt [11,15]} \\ \hline
-8 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ 0,\, x,\, \frac{1}{4} \right]$ & {\tt [12,16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 16c@8l}, bond symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ x,\, 0,\, \frac{1}{4} \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ - x,\, 0,\, \frac{1}{4} \right]$ & {\tt [2]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ 0,\, x,\, \frac{3}{4} \right]$ & {\tt [3]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ 0,\, - x,\, \frac{3}{4} \right]$ & {\tt [4]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ - x,\, 0,\, \frac{1}{4} \right]$ & {\tt [5]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ x,\, 0,\, \frac{1}{4} \right]$ & {\tt [6]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ 0,\, x,\, \frac{3}{4} \right]$ & {\tt [7]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ 0,\, - x,\, \frac{3}{4} \right]$ & {\tt [8]} \\ \hline
-9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ - x,\, 0,\, \frac{3}{4} \right]$ & {\tt [9]} \\ \hline
-10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ x,\, 0,\, \frac{3}{4} \right]$ & {\tt [10]} \\ \hline
-11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ 0,\, - x,\, \frac{1}{4} \right]$ & {\tt [11]} \\ \hline
-12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ 0,\, x,\, \frac{1}{4} \right]$ & {\tt [12]} \\ \hline
-13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ x,\, 0,\, \frac{3}{4} \right]$ & {\tt [13]} \\ \hline
-14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ - x,\, 0,\, \frac{3}{4} \right]$ & {\tt [14]} \\ \hline
-15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ 0,\, - x,\, \frac{1}{4} \right]$ & {\tt [15]} \\ \hline
-16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ 0,\, x,\, \frac{1}{4} \right]$ & {\tt [16]} \\
-\end{longtable}
-* Wyckoff site: {\tt 8m}, site symmetry: {\tt .2.}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8a@8m}, bond symmetry: {\tt .2.}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, X,\, Z \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1,-6]} \\ \hline
-2 & $\left[ 0,\, - X,\, Z \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [2,-5]} \\ \hline
-3 & $\left[ - X,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{3}{4} \right]$ & {\tt [3,-7]} \\ \hline
-4 & $\left[ X,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{3}{4} \right]$ & {\tt [4,-8]} \\ \hline
-5 & $\left[ 0,\, - X,\, - Z \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [9,-14]} \\ \hline
-6 & $\left[ 0,\, X,\, - Z \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [10,-13]} \\ \hline
-7 & $\left[ X,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{1}{4} \right]$ & {\tt [11,-15]} \\ \hline
-8 & $\left[ - X,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{1}{4} \right]$ & {\tt [12,-16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8b@8m}, bond symmetry: {\tt .2.}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1,6]} \\ \hline
-2 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [2,5]} \\ \hline
-3 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{3}{4} \right]$ & {\tt [3,7]} \\ \hline
-4 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{3}{4} \right]$ & {\tt [4,8]} \\ \hline
-5 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [9,14]} \\ \hline
-6 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [10,13]} \\ \hline
-7 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{1}{4} \right]$ & {\tt [11,15]} \\ \hline
-8 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{1}{4} \right]$ & {\tt [12,16]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 16c@8m}, bond symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [2]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{3}{4} \right]$ & {\tt [3]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{3}{4} \right]$ & {\tt [4]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [5]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [6]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{3}{4} \right]$ & {\tt [7]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{3}{4} \right]$ & {\tt [8]} \\ \hline
-9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [9]} \\ \hline
-10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [10]} \\ \hline
-11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{1}{4} \right]$ & {\tt [11]} \\ \hline
-12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{1}{4} \right]$ & {\tt [12]} \\ \hline
-13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [13]} \\ \hline
-14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [14]} \\ \hline
-15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{1}{4} \right]$ & {\tt [15]} \\ \hline
-16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{1}{4} \right]$ & {\tt [16]} \\
-\end{longtable}
-* Wyckoff site: {\tt 8n}, site symmetry: {\tt m..}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8a@8n}, bond symmetry: {\tt m..}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ x,\, y,\, 0 \right]$ & {\tt [1,10]} \\ \hline
-2 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ - x,\, - y,\, 0 \right]$ & {\tt [2,9]} \\ \hline
-3 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ - y,\, x,\, \frac{1}{2} \right]$ & {\tt [3,12]} \\ \hline
-4 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ y,\, - x,\, \frac{1}{2} \right]$ & {\tt [4,11]} \\ \hline
-5 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ - x,\, y,\, \frac{1}{2} \right]$ & {\tt [5,14]} \\ \hline
-6 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ x,\, - y,\, \frac{1}{2} \right]$ & {\tt [6,13]} \\ \hline
-7 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ y,\, x,\, 0 \right]$ & {\tt [7,16]} \\ \hline
-8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ - y,\, - x,\, 0 \right]$ & {\tt [8,15]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8b@8n}, bond symmetry: {\tt m..}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ x,\, y,\, 0 \right]$ & {\tt [1,-10]} \\ \hline
-2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ - x,\, - y,\, 0 \right]$ & {\tt [2,-9]} \\ \hline
-3 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ - y,\, x,\, \frac{1}{2} \right]$ & {\tt [3,-12]} \\ \hline
-4 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ y,\, - x,\, \frac{1}{2} \right]$ & {\tt [4,-11]} \\ \hline
-5 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ - x,\, y,\, \frac{1}{2} \right]$ & {\tt [5,-14]} \\ \hline
-6 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ x,\, - y,\, \frac{1}{2} \right]$ & {\tt [6,-13]} \\ \hline
-7 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ y,\, x,\, 0 \right]$ & {\tt [7,-16]} \\ \hline
-8 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ - y,\, - x,\, 0 \right]$ & {\tt [8,-15]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 16c@8n}, bond symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ x,\, y,\, 0 \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ - x,\, - y,\, 0 \right]$ & {\tt [2]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ - y,\, x,\, \frac{1}{2} \right]$ & {\tt [3]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ y,\, - x,\, \frac{1}{2} \right]$ & {\tt [4]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ - x,\, y,\, \frac{1}{2} \right]$ & {\tt [5]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ x,\, - y,\, \frac{1}{2} \right]$ & {\tt [6]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ y,\, x,\, 0 \right]$ & {\tt [7]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ - y,\, - x,\, 0 \right]$ & {\tt [8]} \\ \hline
-9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ - x,\, - y,\, 0 \right]$ & {\tt [9]} \\ \hline
-10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ x,\, y,\, 0 \right]$ & {\tt [10]} \\ \hline
-11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ y,\, - x,\, \frac{1}{2} \right]$ & {\tt [11]} \\ \hline
-12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ - y,\, x,\, \frac{1}{2} \right]$ & {\tt [12]} \\ \hline
-13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ x,\, - y,\, \frac{1}{2} \right]$ & {\tt [13]} \\ \hline
-14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ - x,\, y,\, \frac{1}{2} \right]$ & {\tt [14]} \\ \hline
-15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ - y,\, - x,\, 0 \right]$ & {\tt [15]} \\ \hline
-16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ y,\, x,\, 0 \right]$ & {\tt [16]} \\
-\end{longtable}
-* Wyckoff site: {\tt 8o}, site symmetry: {\tt ..m}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8a@8o}, bond symmetry: {\tt ..m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, X,\, Z \right]$ & $\left[ x,\, x,\, z \right]$ & {\tt [1,16]} \\ \hline
-2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ - x,\, - x,\, z \right]$ & {\tt [2,15]} \\ \hline
-3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ - x,\, x,\, z + \frac{1}{2} \right]$ & {\tt [3,14]} \\ \hline
-4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, z + \frac{1}{2} \right]$ & {\tt [4,13]} \\ \hline
-5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} - z \right]$ & {\tt [5,12]} \\ \hline
-6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} - z \right]$ & {\tt [6,11]} \\ \hline
-7 & $\left[ X,\, X,\, - Z \right]$ & $\left[ x,\, x,\, - z \right]$ & {\tt [7,10]} \\ \hline
-8 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ - x,\, - x,\, - z \right]$ & {\tt [8,9]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 8b@8o}, bond symmetry: {\tt ..m}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ x,\, x,\, z \right]$ & {\tt [1,-16]} \\ \hline
-2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ - x,\, - x,\, z \right]$ & {\tt [2,-15]} \\ \hline
-3 & $\left[ X,\, X,\, 0 \right]$ & $\left[ - x,\, x,\, z + \frac{1}{2} \right]$ & {\tt [3,-14]} \\ \hline
-4 & $\left[ - X,\, - X,\, 0 \right]$ & $\left[ x,\, - x,\, z + \frac{1}{2} \right]$ & {\tt [4,-13]} \\ \hline
-5 & $\left[ - X,\, - X,\, 0 \right]$ & $\left[ - x,\, x,\, \frac{1}{2} - z \right]$ & {\tt [5,-12]} \\ \hline
-6 & $\left[ X,\, X,\, 0 \right]$ & $\left[ x,\, - x,\, \frac{1}{2} - z \right]$ & {\tt [6,-11]} \\ \hline
-7 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ x,\, x,\, - z \right]$ & {\tt [7,-10]} \\ \hline
-8 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ - x,\, - x,\, - z \right]$ & {\tt [8,-9]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 16c@8o}, bond symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ x,\, x,\, z \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ - x,\, - x,\, z \right]$ & {\tt [2]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ - x,\, x,\, z + \frac{1}{2} \right]$ & {\tt [3]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, z + \frac{1}{2} \right]$ & {\tt [4]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} - z \right]$ & {\tt [5]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} - z \right]$ & {\tt [6]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ x,\, x,\, - z \right]$ & {\tt [7]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ - x,\, - x,\, - z \right]$ & {\tt [8]} \\ \hline
-9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ - x,\, - x,\, - z \right]$ & {\tt [9]} \\ \hline
-10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ x,\, x,\, - z \right]$ & {\tt [10]} \\ \hline
-11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} - z \right]$ & {\tt [11]} \\ \hline
-12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} - z \right]$ & {\tt [12]} \\ \hline
-13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ x,\, - x,\, z + \frac{1}{2} \right]$ & {\tt [13]} \\ \hline
-14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ - x,\, x,\, z + \frac{1}{2} \right]$ & {\tt [14]} \\ \hline
-15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ - x,\, - x,\, z \right]$ & {\tt [15]} \\ \hline
-16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ x,\, x,\, z \right]$ & {\tt [16]} \\
-\end{longtable}
-* Wyckoff site: {\tt 16p}, site symmetry: {\tt 1}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{cccc}
-\caption{Wyckoff bond: {\tt 16a@16p}, bond symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & vector & center & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{3}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{3}{r}{} \\ \endlastfoot
-
-1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ x,\, y,\, z \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ - x,\, - y,\, z \right]$ & {\tt [2]} \\ \hline
-3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ - y,\, x,\, z + \frac{1}{2} \right]$ & {\tt [3]} \\ \hline
-4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ y,\, - x,\, z + \frac{1}{2} \right]$ & {\tt [4]} \\ \hline
-5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ - x,\, y,\, \frac{1}{2} - z \right]$ & {\tt [5]} \\ \hline
-6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ x,\, - y,\, \frac{1}{2} - z \right]$ & {\tt [6]} \\ \hline
-7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ y,\, x,\, - z \right]$ & {\tt [7]} \\ \hline
-8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ - y,\, - x,\, - z \right]$ & {\tt [8]} \\ \hline
-9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ - x,\, - y,\, - z \right]$ & {\tt [9]} \\ \hline
-10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ x,\, y,\, - z \right]$ & {\tt [10]} \\ \hline
-11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ y,\, - x,\, \frac{1}{2} - z \right]$ & {\tt [11]} \\ \hline
-12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ - y,\, x,\, \frac{1}{2} - z \right]$ & {\tt [12]} \\ \hline
-13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ x,\, - y,\, z + \frac{1}{2} \right]$ & {\tt [13]} \\ \hline
-14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ - x,\, y,\, z + \frac{1}{2} \right]$ & {\tt [14]} \\ \hline
-15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ - y,\, - x,\, z \right]$ & {\tt [15]} \\ \hline
-16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ y,\, x,\, z \right]$ & {\tt [16]} \\
-\end{longtable}
+%%% MultiPieGen style
+\definecolor{mpmain}{HTML}{1F4E79}
+\definecolor{mpsub}{HTML}{2E75B6}
+\definecolor{mplight}{HTML}{EAF1F8}
+\definecolor{mprow}{HTML}{F4F6F9}
+\definecolor{mpgroup}{HTML}{DCE6F1}
+\definecolor{mpgray}{HTML}{666666}
+\hypersetup{linkcolor=mpsub,urlcolor=mpsub}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTpost}{6pt}
+\setlength{\tabcolsep}{5pt}
+\captionsetup{font=small,labelformat=empty}
+\setcounter{LTchunksize}{4}
+\newcounter{mpbm}
+\newsavebox{\mphead}
+% dotted line between rows (\mpdash{number of columns}, or \mpdashsep{space above and below}{number of columns}): a zero-height row filled with pieces
+% of 20bp, each drawn as one dashed stroke (dashes drawn one by one, as by arydshln, make the PDFs several times
+% larger). The dots are in @{...}, since the cell itself is boxed to its natural width.
+\makeatletter
+\newcommand{\mpdots}{\@arstrut\xleaders\hbox to 20bp{\raise\ht\@arstrutbox\hbox{%
+\special{pdf:content 0.46 G 0.4 w [1 1.5] 0 d 0 0 m 20 0 l S}}\hss}\hskip\z@\@plus1filll}
+\newcommand{\mpdash}[1]{\mpdashsep{0pt}{#1}}
+\newcommand{\mpdashsep}[2]{\noalign{\vskip#1}\multicolumn{#2}{@{}l@{\mpdots}}{}\\
+\noalign{\nobreak\vskip\dimexpr#1-\ht\@arstrutbox-\dp\@arstrutbox\relax}}
+\makeatother
+
+\pdfbookmark[0]{Wyckoff bonds}{top}
+\noindent\colorbox{mpmain}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{3pt}%
+{\color{white}\Large\bfseries SG No. 132\quad $D_{\rm 4h}^{10}$\quad $P4_2/mcm$}\hfill{\color{white}\large tetragonal}\\[3pt]
+{\color{mplight}\large Wyckoff bonds}\vspace{3pt}}}
+\par\vspace{6pt}
+\noindent\fcolorbox{mpsub!60}{mplight}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\vspace{2pt}Wyckoff bonds. For each Wyckoff site and each bond class from it (bond symmetry): the bond vector (tail $\to$ head; $X, Y, Z$ are its free parameters), the bond center, and the mapping as for the Wyckoff sites.\hfill\href{https://cmt-mu.github.io/MultiPieGen/src/sg_pdf.html}{list of the PDFs\,$\rightarrow$}\vspace{2pt}}}
+\par\vspace{4pt}
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{{\small\color{mpgray}plus set: $+$ $\left[ 0,\, 0,\, 0 \right]$}\par\vspace{2pt}}\par\nobreak\vspace{2pt}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 2aquad mdseriesnormalsize site symmetry: ttfamily m.mm}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 2a}\quad {\mdseries\normalsize site symmetry: {\ttfamily m.mm}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 2a@2a}\quad bond symmetry: {\ttfamily m.mm}} \\
+1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\ttfamily 1,-2,7,-8,-9,10,-15,16} \\ \mpdash{4}
+2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 3,-4,5,-6,-11,12,-13,14} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 2b@2a}\quad bond symmetry: {\ttfamily m.mm}} \\
+1 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\ttfamily 1,-2,-7,8,-9,10,15,-16} \\ \mpdash{4}
+2 & $\left[ X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 3,-4,-5,6,-11,12,13,-14} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 2c@2a}\quad bond symmetry: {\ttfamily m.mm}} \\
+1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\ttfamily 1,2,-7,-8,-9,-10,15,16} \\ \mpdash{4}
+2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 3,4,-5,-6,-11,-12,13,14} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4d@2a}\quad bond symmetry: {\ttfamily ..2/m}} \\
+1 & $\left[ X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\ttfamily 1,-8,-9,16} \\ \mpdash{4}
+2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\ttfamily 2,-7,-10,15} \\ \mpdash{4}
+3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 3,-6,-11,14} \\ \mpdash{4}
+4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 4,-5,-12,13} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4e@2a}\quad bond symmetry: {\ttfamily ..2/m}} \\
+1 & $\left[ X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\ttfamily 1,-7,-9,15} \\ \mpdash{4}
+2 & $\left[ - X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\ttfamily 2,-8,-10,16} \\ \mpdash{4}
+3 & $\left[ X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 3,-5,-11,13} \\ \mpdash{4}
+4 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 4,-6,-12,14} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4f@2a}\quad bond symmetry: {\ttfamily 2/m..}} \\
+1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\ttfamily 1,-2,-9,10} \\ \mpdash{4}
+2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 3,-4,-11,12} \\ \mpdash{4}
+3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 5,-6,-13,14} \\ \mpdash{4}
+4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\ttfamily 7,-8,-15,16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8g@2a}\quad bond symmetry: {\ttfamily -1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\ttfamily 1,-9} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\ttfamily 2,-10} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 3,-11} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 4,-12} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 5,-13} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 6,-14} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\ttfamily 7,-15} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, 0 \right]$ & {\ttfamily 8,-16} \\
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 2bquad mdseriesnormalsize site symmetry: ttfamily -42m}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 2b}\quad {\mdseries\normalsize site symmetry: {\ttfamily -42m}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 2a@2b}\quad bond symmetry: {\ttfamily -42m}} \\
+1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 1,2,-5,-6,-11,-12,15,16} \\ \mpdash{4}
+2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 3,4,-7,-8,-9,-10,13,14} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4b@2b}\quad bond symmetry: {\ttfamily 222.}} \\
+1 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 1,-2,-5,6} \\ \mpdash{4}
+2 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 3,-4,7,-8} \\ \mpdash{4}
+3 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 9,-10,-13,14} \\ \mpdash{4}
+4 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 11,-12,15,-16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4c@2b}\quad bond symmetry: {\ttfamily 2.mm}} \\
+1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 1,-2,-15,16} \\ \mpdash{4}
+2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 3,-4,-13,14} \\ \mpdash{4}
+3 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 5,-6,-11,12} \\ \mpdash{4}
+4 & $\left[ X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 7,-8,-9,10} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8d@2b}\quad bond symmetry: {\ttfamily .2.}} \\
+1 & $\left[ X,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 1,-5} \\ \mpdash{4}
+2 & $\left[ - X,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 2,-6} \\ \mpdash{4}
+3 & $\left[ 0,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 3,-8} \\ \mpdash{4}
+4 & $\left[ 0,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 4,-7} \\ \mpdash{4}
+5 & $\left[ - X,\, 0,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 9,-13} \\ \mpdash{4}
+6 & $\left[ X,\, 0,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 10,-14} \\ \mpdash{4}
+7 & $\left[ 0,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 11,-16} \\ \mpdash{4}
+8 & $\left[ 0,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 12,-15} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8e@2b}\quad bond symmetry: {\ttfamily ..m}} \\
+1 & $\left[ X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 1,16} \\ \mpdash{4}
+2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 2,15} \\ \mpdash{4}
+3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 3,14} \\ \mpdash{4}
+4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 4,13} \\ \mpdash{4}
+5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 5,12} \\ \mpdash{4}
+6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 6,11} \\ \mpdash{4}
+7 & $\left[ X,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 7,10} \\ \mpdash{4}
+8 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 8,9} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8f@2b}\quad bond symmetry: {\ttfamily 2..}} \\
+1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 1,-2} \\ \mpdash{4}
+2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 3,-4} \\ \mpdash{4}
+3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 5,-6} \\ \mpdash{4}
+4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 7,-8} \\ \mpdash{4}
+5 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 9,-10} \\ \mpdash{4}
+6 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 11,-12} \\ \mpdash{4}
+7 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 13,-14} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 15,-16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 16g@2b}\quad bond symmetry: {\ttfamily 1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 1} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 2} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 3} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 4} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 5} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 6} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 7} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 8} \\ \mpdash{4}
+9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 9} \\ \mpdash{4}
+10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 10} \\ \mpdash{4}
+11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 11} \\ \mpdash{4}
+12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 12} \\ \mpdash{4}
+13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 13} \\ \mpdash{4}
+14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 14} \\ \mpdash{4}
+15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 15} \\ \mpdash{4}
+16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 16} \\
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 2cquad mdseriesnormalsize site symmetry: ttfamily m.mm}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 2c}\quad {\mdseries\normalsize site symmetry: {\ttfamily m.mm}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 2a@2c}\quad bond symmetry: {\ttfamily m.mm}} \\
+1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 1,-2,7,-8,-9,10,-15,16} \\ \mpdash{4}
+2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 3,-4,5,-6,-11,12,-13,14} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 2b@2c}\quad bond symmetry: {\ttfamily m.mm}} \\
+1 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 1,-2,-7,8,-9,10,15,-16} \\ \mpdash{4}
+2 & $\left[ X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 3,-4,-5,6,-11,12,13,-14} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 2c@2c}\quad bond symmetry: {\ttfamily m.mm}} \\
+1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 1,2,-7,-8,-9,-10,15,16} \\ \mpdash{4}
+2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 3,4,-5,-6,-11,-12,13,14} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4d@2c}\quad bond symmetry: {\ttfamily ..2/m}} \\
+1 & $\left[ X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 1,-8,-9,16} \\ \mpdash{4}
+2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 2,-7,-10,15} \\ \mpdash{4}
+3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 3,-6,-11,14} \\ \mpdash{4}
+4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 4,-5,-12,13} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4e@2c}\quad bond symmetry: {\ttfamily ..2/m}} \\
+1 & $\left[ X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 1,-7,-9,15} \\ \mpdash{4}
+2 & $\left[ - X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 2,-8,-10,16} \\ \mpdash{4}
+3 & $\left[ X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 3,-5,-11,13} \\ \mpdash{4}
+4 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 4,-6,-12,14} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4f@2c}\quad bond symmetry: {\ttfamily 2/m..}} \\
+1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 1,-2,-9,10} \\ \mpdash{4}
+2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 3,-4,-11,12} \\ \mpdash{4}
+3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 5,-6,-13,14} \\ \mpdash{4}
+4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 7,-8,-15,16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8g@2c}\quad bond symmetry: {\ttfamily -1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 1,-9} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 2,-10} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 3,-11} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 4,-12} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 5,-13} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 6,-14} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 7,-15} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 8,-16} \\
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 2dquad mdseriesnormalsize site symmetry: ttfamily -42m}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 2d}\quad {\mdseries\normalsize site symmetry: {\ttfamily -42m}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 2a@2d}\quad bond symmetry: {\ttfamily -42m}} \\
+1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1,2,-5,-6,-11,-12,15,16} \\ \mpdash{4}
+2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 3,4,-7,-8,-9,-10,13,14} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4b@2d}\quad bond symmetry: {\ttfamily 222.}} \\
+1 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1,-2,-5,6} \\ \mpdash{4}
+2 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 3,-4,7,-8} \\ \mpdash{4}
+3 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 9,-10,-13,14} \\ \mpdash{4}
+4 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 11,-12,15,-16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4c@2d}\quad bond symmetry: {\ttfamily 2.mm}} \\
+1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1,-2,-15,16} \\ \mpdash{4}
+2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 3,-4,-13,14} \\ \mpdash{4}
+3 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 5,-6,-11,12} \\ \mpdash{4}
+4 & $\left[ X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 7,-8,-9,10} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8d@2d}\quad bond symmetry: {\ttfamily .2.}} \\
+1 & $\left[ X,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1,-5} \\ \mpdash{4}
+2 & $\left[ - X,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 2,-6} \\ \mpdash{4}
+3 & $\left[ 0,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 3,-8} \\ \mpdash{4}
+4 & $\left[ 0,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 4,-7} \\ \mpdash{4}
+5 & $\left[ - X,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 9,-13} \\ \mpdash{4}
+6 & $\left[ X,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 10,-14} \\ \mpdash{4}
+7 & $\left[ 0,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 11,-16} \\ \mpdash{4}
+8 & $\left[ 0,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 12,-15} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8e@2d}\quad bond symmetry: {\ttfamily ..m}} \\
+1 & $\left[ X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1,16} \\ \mpdash{4}
+2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 2,15} \\ \mpdash{4}
+3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 3,14} \\ \mpdash{4}
+4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 4,13} \\ \mpdash{4}
+5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 5,12} \\ \mpdash{4}
+6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 6,11} \\ \mpdash{4}
+7 & $\left[ X,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 7,10} \\ \mpdash{4}
+8 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 8,9} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8f@2d}\quad bond symmetry: {\ttfamily 2..}} \\
+1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1,-2} \\ \mpdash{4}
+2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 3,-4} \\ \mpdash{4}
+3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 5,-6} \\ \mpdash{4}
+4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 7,-8} \\ \mpdash{4}
+5 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 9,-10} \\ \mpdash{4}
+6 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 11,-12} \\ \mpdash{4}
+7 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 13,-14} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 15,-16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 16g@2d}\quad bond symmetry: {\ttfamily 1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 2} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 3} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 4} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 5} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 6} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 7} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 8} \\ \mpdash{4}
+9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 9} \\ \mpdash{4}
+10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 10} \\ \mpdash{4}
+11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 11} \\ \mpdash{4}
+12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 12} \\ \mpdash{4}
+13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 13} \\ \mpdash{4}
+14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 14} \\ \mpdash{4}
+15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 15} \\ \mpdash{4}
+16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 16} \\
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 4equad mdseriesnormalsize site symmetry: ttfamily 222.}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 4e}\quad {\mdseries\normalsize site symmetry: {\ttfamily 222.}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4a@4e}\quad bond symmetry: {\ttfamily 222.}} \\
+1 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1,-2,-5,6} \\ \mpdash{4}
+2 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 3,-4,7,-8} \\ \mpdash{4}
+3 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 9,-10,-13,14} \\ \mpdash{4}
+4 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 11,-12,15,-16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4b@4e}\quad bond symmetry: {\ttfamily 222.}} \\
+1 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1,-2,5,-6} \\ \mpdash{4}
+2 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 3,-4,-7,8} \\ \mpdash{4}
+3 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 9,-10,13,-14} \\ \mpdash{4}
+4 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 11,-12,-15,16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4c@4e}\quad bond symmetry: {\ttfamily 222.}} \\
+1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1,2,-5,-6} \\ \mpdash{4}
+2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 3,4,-7,-8} \\ \mpdash{4}
+3 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 9,10,-13,-14} \\ \mpdash{4}
+4 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 11,12,-15,-16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8d@4e}\quad bond symmetry: {\ttfamily .2.}} \\
+1 & $\left[ X,\, 0,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1,-5} \\ \mpdash{4}
+2 & $\left[ - X,\, 0,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 2,-6} \\ \mpdash{4}
+3 & $\left[ 0,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 3,-8} \\ \mpdash{4}
+4 & $\left[ 0,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 4,-7} \\ \mpdash{4}
+5 & $\left[ - X,\, 0,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 9,-13} \\ \mpdash{4}
+6 & $\left[ X,\, 0,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 10,-14} \\ \mpdash{4}
+7 & $\left[ 0,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 11,-16} \\ \mpdash{4}
+8 & $\left[ 0,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 12,-15} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8e@4e}\quad bond symmetry: {\ttfamily .2.}} \\
+1 & $\left[ 0,\, X,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1,-6} \\ \mpdash{4}
+2 & $\left[ 0,\, - X,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 2,-5} \\ \mpdash{4}
+3 & $\left[ - X,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 3,-7} \\ \mpdash{4}
+4 & $\left[ X,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 4,-8} \\ \mpdash{4}
+5 & $\left[ 0,\, - X,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 9,-14} \\ \mpdash{4}
+6 & $\left[ 0,\, X,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 10,-13} \\ \mpdash{4}
+7 & $\left[ X,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 11,-15} \\ \mpdash{4}
+8 & $\left[ - X,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 12,-16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8f@4e}\quad bond symmetry: {\ttfamily 2..}} \\
+1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1,-2} \\ \mpdash{4}
+2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 3,-4} \\ \mpdash{4}
+3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 5,-6} \\ \mpdash{4}
+4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 7,-8} \\ \mpdash{4}
+5 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 9,-10} \\ \mpdash{4}
+6 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 11,-12} \\ \mpdash{4}
+7 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 13,-14} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 15,-16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 16g@4e}\quad bond symmetry: {\ttfamily 1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 2} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 3} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 4} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 5} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 6} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 7} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 8} \\ \mpdash{4}
+9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 9} \\ \mpdash{4}
+10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 10} \\ \mpdash{4}
+11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 11} \\ \mpdash{4}
+12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 12} \\ \mpdash{4}
+13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 13} \\ \mpdash{4}
+14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 14} \\ \mpdash{4}
+15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 15} \\ \mpdash{4}
+16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 16} \\
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 4fquad mdseriesnormalsize site symmetry: ttfamily 2/m..}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 4f}\quad {\mdseries\normalsize site symmetry: {\ttfamily 2/m..}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4a@4f}\quad bond symmetry: {\ttfamily 2/m..}} \\
+1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 1,-2,-9,10} \\ \mpdash{4}
+2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 3,-4,-11,12} \\ \mpdash{4}
+3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 5,-6,-13,14} \\ \mpdash{4}
+4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, 0 \right]$ & {\ttfamily 7,-8,-15,16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4b@4f}\quad bond symmetry: {\ttfamily 2/m..}} \\
+1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 1,2,-9,-10} \\ \mpdash{4}
+2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 3,4,-11,-12} \\ \mpdash{4}
+3 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 5,6,-13,-14} \\ \mpdash{4}
+4 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, 0 \right]$ & {\ttfamily 7,8,-15,-16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8c@4f}\quad bond symmetry: {\ttfamily -1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 1,-9} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 2,-10} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 3,-11} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 4,-12} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 5,-13} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 6,-14} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, 0 \right]$ & {\ttfamily 7,-15} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, 0 \right]$ & {\ttfamily 8,-16} \\
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 4gquad mdseriesnormalsize site symmetry: ttfamily 2.mm}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 4g}\quad {\mdseries\normalsize site symmetry: {\ttfamily 2.mm}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4a@4g}\quad bond symmetry: {\ttfamily 2.mm}} \\
+1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\ttfamily 1,-2,-15,16} \\ \mpdash{4}
+2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\ttfamily 3,-4,-13,14} \\ \mpdash{4}
+3 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\ttfamily 5,-6,-11,12} \\ \mpdash{4}
+4 & $\left[ X,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\ttfamily 7,-8,-9,10} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4b@4g}\quad bond symmetry: {\ttfamily 2.mm}} \\
+1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\ttfamily 1,2,15,16} \\ \mpdash{4}
+2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\ttfamily 3,4,13,14} \\ \mpdash{4}
+3 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\ttfamily 5,6,11,12} \\ \mpdash{4}
+4 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\ttfamily 7,8,9,10} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8c@4g}\quad bond symmetry: {\ttfamily ..m}} \\
+1 & $\left[ X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\ttfamily 1,16} \\ \mpdash{4}
+2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\ttfamily 2,15} \\ \mpdash{4}
+3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\ttfamily 3,14} \\ \mpdash{4}
+4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\ttfamily 4,13} \\ \mpdash{4}
+5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\ttfamily 5,12} \\ \mpdash{4}
+6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\ttfamily 6,11} \\ \mpdash{4}
+7 & $\left[ X,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\ttfamily 7,10} \\ \mpdash{4}
+8 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\ttfamily 8,9} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8d@4g}\quad bond symmetry: {\ttfamily 2..}} \\
+1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\ttfamily 1,-2} \\ \mpdash{4}
+2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\ttfamily 3,-4} \\ \mpdash{4}
+3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\ttfamily 5,-6} \\ \mpdash{4}
+4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\ttfamily 7,-8} \\ \mpdash{4}
+5 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\ttfamily 9,-10} \\ \mpdash{4}
+6 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\ttfamily 11,-12} \\ \mpdash{4}
+7 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\ttfamily 13,-14} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\ttfamily 15,-16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 16e@4g}\quad bond symmetry: {\ttfamily 1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\ttfamily 1} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\ttfamily 2} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\ttfamily 3} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\ttfamily 4} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\ttfamily 5} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\ttfamily 6} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\ttfamily 7} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\ttfamily 8} \\ \mpdash{4}
+9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\ttfamily 9} \\ \mpdash{4}
+10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ 0,\, 0,\, - z \right]$ & {\ttfamily 10} \\ \mpdash{4}
+11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\ttfamily 11} \\ \mpdash{4}
+12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ 0,\, 0,\, \frac{1}{2} - z \right]$ & {\ttfamily 12} \\ \mpdash{4}
+13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\ttfamily 13} \\ \mpdash{4}
+14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ 0,\, 0,\, z + \frac{1}{2} \right]$ & {\ttfamily 14} \\ \mpdash{4}
+15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\ttfamily 15} \\ \mpdash{4}
+16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ 0,\, 0,\, z \right]$ & {\ttfamily 16} \\
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 4hquad mdseriesnormalsize site symmetry: ttfamily 2.mm}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 4h}\quad {\mdseries\normalsize site symmetry: {\ttfamily 2.mm}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4a@4h}\quad bond symmetry: {\ttfamily 2.mm}} \\
+1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\ttfamily 1,-2,-15,16} \\ \mpdash{4}
+2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 3,-4,-13,14} \\ \mpdash{4}
+3 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\ttfamily 5,-6,-11,12} \\ \mpdash{4}
+4 & $\left[ X,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\ttfamily 7,-8,-9,10} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4b@4h}\quad bond symmetry: {\ttfamily 2.mm}} \\
+1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\ttfamily 1,2,15,16} \\ \mpdash{4}
+2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 3,4,13,14} \\ \mpdash{4}
+3 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\ttfamily 5,6,11,12} \\ \mpdash{4}
+4 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\ttfamily 7,8,9,10} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8c@4h}\quad bond symmetry: {\ttfamily ..m}} \\
+1 & $\left[ X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\ttfamily 1,16} \\ \mpdash{4}
+2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\ttfamily 2,15} \\ \mpdash{4}
+3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 3,14} \\ \mpdash{4}
+4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 4,13} \\ \mpdash{4}
+5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\ttfamily 5,12} \\ \mpdash{4}
+6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\ttfamily 6,11} \\ \mpdash{4}
+7 & $\left[ X,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\ttfamily 7,10} \\ \mpdash{4}
+8 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\ttfamily 8,9} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8d@4h}\quad bond symmetry: {\ttfamily 2..}} \\
+1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\ttfamily 1,-2} \\ \mpdash{4}
+2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 3,-4} \\ \mpdash{4}
+3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\ttfamily 5,-6} \\ \mpdash{4}
+4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\ttfamily 7,-8} \\ \mpdash{4}
+5 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\ttfamily 9,-10} \\ \mpdash{4}
+6 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\ttfamily 11,-12} \\ \mpdash{4}
+7 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 13,-14} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\ttfamily 15,-16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 16e@4h}\quad bond symmetry: {\ttfamily 1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\ttfamily 1} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\ttfamily 2} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 3} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 4} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\ttfamily 5} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\ttfamily 6} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\ttfamily 7} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\ttfamily 8} \\ \mpdash{4}
+9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\ttfamily 9} \\ \mpdash{4}
+10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\ttfamily 10} \\ \mpdash{4}
+11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\ttfamily 11} \\ \mpdash{4}
+12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\ttfamily 12} \\ \mpdash{4}
+13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 13} \\ \mpdash{4}
+14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 14} \\ \mpdash{4}
+15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\ttfamily 15} \\ \mpdash{4}
+16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\ttfamily 16} \\
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 4iquad mdseriesnormalsize site symmetry: ttfamily m.2m}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 4i}\quad {\mdseries\normalsize site symmetry: {\ttfamily m.2m}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4a@4i}\quad bond symmetry: {\ttfamily m.2m}} \\
+1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\ttfamily 1,7,10,16} \\ \mpdash{4}
+2 & $\left[ - X,\, - X,\, 0 \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\ttfamily 2,8,9,15} \\ \mpdash{4}
+3 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 3,5,12,14} \\ \mpdash{4}
+4 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 4,6,11,13} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4b@4i}\quad bond symmetry: {\ttfamily m.2m}} \\
+1 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\ttfamily 1,-7,10,-16} \\ \mpdash{4}
+2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\ttfamily 2,-8,9,-15} \\ \mpdash{4}
+3 & $\left[ X,\, X,\, 0 \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 3,-5,12,-14} \\ \mpdash{4}
+4 & $\left[ - X,\, - X,\, 0 \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 4,-6,11,-13} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4c@4i}\quad bond symmetry: {\ttfamily m.2m}} \\
+1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\ttfamily 1,-7,-10,16} \\ \mpdash{4}
+2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\ttfamily 2,-8,-9,15} \\ \mpdash{4}
+3 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 3,-5,-12,14} \\ \mpdash{4}
+4 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 4,-6,-11,13} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8d@4i}\quad bond symmetry: {\ttfamily ..m}} \\
+1 & $\left[ X,\, X,\, Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\ttfamily 1,16} \\ \mpdash{4}
+2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\ttfamily 2,15} \\ \mpdash{4}
+3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 3,14} \\ \mpdash{4}
+4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 4,13} \\ \mpdash{4}
+5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 5,12} \\ \mpdash{4}
+6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 6,11} \\ \mpdash{4}
+7 & $\left[ X,\, X,\, - Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\ttfamily 7,10} \\ \mpdash{4}
+8 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\ttfamily 8,9} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8e@4i}\quad bond symmetry: {\ttfamily ..2}} \\
+1 & $\left[ X,\, - X,\, Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\ttfamily 1,-7} \\ \mpdash{4}
+2 & $\left[ - X,\, X,\, Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\ttfamily 2,-8} \\ \mpdash{4}
+3 & $\left[ X,\, X,\, Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 3,-5} \\ \mpdash{4}
+4 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 4,-6} \\ \mpdash{4}
+5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\ttfamily 9,-15} \\ \mpdash{4}
+6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\ttfamily 10,-16} \\ \mpdash{4}
+7 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 11,-13} \\ \mpdash{4}
+8 & $\left[ X,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 12,-14} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8f@4i}\quad bond symmetry: {\ttfamily m..}} \\
+1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\ttfamily 1,10} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\ttfamily 2,9} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 3,12} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 4,11} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 5,14} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 6,13} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\ttfamily 7,16} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\ttfamily 8,15} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 16g@4i}\quad bond symmetry: {\ttfamily 1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\ttfamily 1} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\ttfamily 2} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 3} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 4} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 5} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 6} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\ttfamily 7} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\ttfamily 8} \\ \mpdash{4}
+9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\ttfamily 9} \\ \mpdash{4}
+10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\ttfamily 10} \\ \mpdash{4}
+11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 11} \\ \mpdash{4}
+12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 12} \\ \mpdash{4}
+13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 13} \\ \mpdash{4}
+14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 14} \\ \mpdash{4}
+15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ - x,\, - x,\, 0 \right]$ & {\ttfamily 15} \\ \mpdash{4}
+16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ x,\, x,\, 0 \right]$ & {\ttfamily 16} \\
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 4jquad mdseriesnormalsize site symmetry: ttfamily m.2m}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 4j}\quad {\mdseries\normalsize site symmetry: {\ttfamily m.2m}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4a@4j}\quad bond symmetry: {\ttfamily m.2m}} \\
+1 & $\left[ X,\, X,\, 0 \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 1,7,10,16} \\ \mpdash{4}
+2 & $\left[ - X,\, - X,\, 0 \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 2,8,9,15} \\ \mpdash{4}
+3 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\ttfamily 3,5,12,14} \\ \mpdash{4}
+4 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\ttfamily 4,6,11,13} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4b@4j}\quad bond symmetry: {\ttfamily m.2m}} \\
+1 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 1,-7,10,-16} \\ \mpdash{4}
+2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 2,-8,9,-15} \\ \mpdash{4}
+3 & $\left[ X,\, X,\, 0 \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\ttfamily 3,-5,12,-14} \\ \mpdash{4}
+4 & $\left[ - X,\, - X,\, 0 \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\ttfamily 4,-6,11,-13} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 4c@4j}\quad bond symmetry: {\ttfamily m.2m}} \\
+1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 1,-7,-10,16} \\ \mpdash{4}
+2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 2,-8,-9,15} \\ \mpdash{4}
+3 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\ttfamily 3,-5,-12,14} \\ \mpdash{4}
+4 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\ttfamily 4,-6,-11,13} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8d@4j}\quad bond symmetry: {\ttfamily ..m}} \\
+1 & $\left[ X,\, X,\, Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 1,16} \\ \mpdash{4}
+2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 2,15} \\ \mpdash{4}
+3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\ttfamily 3,14} \\ \mpdash{4}
+4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\ttfamily 4,13} \\ \mpdash{4}
+5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\ttfamily 5,12} \\ \mpdash{4}
+6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\ttfamily 6,11} \\ \mpdash{4}
+7 & $\left[ X,\, X,\, - Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 7,10} \\ \mpdash{4}
+8 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 8,9} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8e@4j}\quad bond symmetry: {\ttfamily ..2}} \\
+1 & $\left[ X,\, - X,\, Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 1,-7} \\ \mpdash{4}
+2 & $\left[ - X,\, X,\, Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 2,-8} \\ \mpdash{4}
+3 & $\left[ X,\, X,\, Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\ttfamily 3,-5} \\ \mpdash{4}
+4 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\ttfamily 4,-6} \\ \mpdash{4}
+5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 9,-15} \\ \mpdash{4}
+6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 10,-16} \\ \mpdash{4}
+7 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\ttfamily 11,-13} \\ \mpdash{4}
+8 & $\left[ X,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\ttfamily 12,-14} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8f@4j}\quad bond symmetry: {\ttfamily m..}} \\
+1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 1,10} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 2,9} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\ttfamily 3,12} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\ttfamily 4,11} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\ttfamily 5,14} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\ttfamily 6,13} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 7,16} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 8,15} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 16g@4j}\quad bond symmetry: {\ttfamily 1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 1} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 2} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\ttfamily 3} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\ttfamily 4} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\ttfamily 5} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\ttfamily 6} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 7} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 8} \\ \mpdash{4}
+9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 9} \\ \mpdash{4}
+10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 10} \\ \mpdash{4}
+11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\ttfamily 11} \\ \mpdash{4}
+12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\ttfamily 12} \\ \mpdash{4}
+13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ x,\, - x,\, 0 \right]$ & {\ttfamily 13} \\ \mpdash{4}
+14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ - x,\, x,\, 0 \right]$ & {\ttfamily 14} \\ \mpdash{4}
+15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 15} \\ \mpdash{4}
+16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 16} \\
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 8kquad mdseriesnormalsize site symmetry: ttfamily 2..}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 8k}\quad {\mdseries\normalsize site symmetry: {\ttfamily 2..}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8a@8k}\quad bond symmetry: {\ttfamily 2..}} \\
+1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, z \right]$ & {\ttfamily 1,-2} \\ \mpdash{4}
+2 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, z + \frac{1}{2} \right]$ & {\ttfamily 3,-4} \\ \mpdash{4}
+3 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\ttfamily 5,-6} \\ \mpdash{4}
+4 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, - z \right]$ & {\ttfamily 7,-8} \\ \mpdash{4}
+5 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, - z \right]$ & {\ttfamily 9,-10} \\ \mpdash{4}
+6 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} - z \right]$ & {\ttfamily 11,-12} \\ \mpdash{4}
+7 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ 0,\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 13,-14} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, 0,\, z \right]$ & {\ttfamily 15,-16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8b@8k}\quad bond symmetry: {\ttfamily 2..}} \\
+1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, z \right]$ & {\ttfamily 1,2} \\ \mpdash{4}
+2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, z + \frac{1}{2} \right]$ & {\ttfamily 3,4} \\ \mpdash{4}
+3 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\ttfamily 5,6} \\ \mpdash{4}
+4 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, - z \right]$ & {\ttfamily 7,8} \\ \mpdash{4}
+5 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, - z \right]$ & {\ttfamily 9,10} \\ \mpdash{4}
+6 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} - z \right]$ & {\ttfamily 11,12} \\ \mpdash{4}
+7 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 13,14} \\ \mpdash{4}
+8 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, z \right]$ & {\ttfamily 15,16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 16c@8k}\quad bond symmetry: {\ttfamily 1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, z \right]$ & {\ttfamily 1} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, z \right]$ & {\ttfamily 2} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, z + \frac{1}{2} \right]$ & {\ttfamily 3} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, z + \frac{1}{2} \right]$ & {\ttfamily 4} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\ttfamily 5} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} - z \right]$ & {\ttfamily 6} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, - z \right]$ & {\ttfamily 7} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, - z \right]$ & {\ttfamily 8} \\ \mpdash{4}
+9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, - z \right]$ & {\ttfamily 9} \\ \mpdash{4}
+10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ 0,\, \frac{1}{2},\, - z \right]$ & {\ttfamily 10} \\ \mpdash{4}
+11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} - z \right]$ & {\ttfamily 11} \\ \mpdash{4}
+12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} - z \right]$ & {\ttfamily 12} \\ \mpdash{4}
+13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 13} \\ \mpdash{4}
+14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ 0,\, \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 14} \\ \mpdash{4}
+15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, z \right]$ & {\ttfamily 15} \\ \mpdash{4}
+16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, 0,\, z \right]$ & {\ttfamily 16} \\
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 8lquad mdseriesnormalsize site symmetry: ttfamily .2.}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 8l}\quad {\mdseries\normalsize site symmetry: {\ttfamily .2.}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8a@8l}\quad bond symmetry: {\ttfamily .2.}} \\
+1 & $\left[ 0,\, X,\, Z \right]$ & $\left[ x,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 1,-6} \\ \mpdash{4}
+2 & $\left[ 0,\, - X,\, Z \right]$ & $\left[ - x,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 2,-5} \\ \mpdash{4}
+3 & $\left[ - X,\, 0,\, Z \right]$ & $\left[ 0,\, x,\, \frac{3}{4} \right]$ & {\ttfamily 3,-7} \\ \mpdash{4}
+4 & $\left[ X,\, 0,\, Z \right]$ & $\left[ 0,\, - x,\, \frac{3}{4} \right]$ & {\ttfamily 4,-8} \\ \mpdash{4}
+5 & $\left[ 0,\, - X,\, - Z \right]$ & $\left[ - x,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 9,-14} \\ \mpdash{4}
+6 & $\left[ 0,\, X,\, - Z \right]$ & $\left[ x,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 10,-13} \\ \mpdash{4}
+7 & $\left[ X,\, 0,\, - Z \right]$ & $\left[ 0,\, - x,\, \frac{1}{4} \right]$ & {\ttfamily 11,-15} \\ \mpdash{4}
+8 & $\left[ - X,\, 0,\, - Z \right]$ & $\left[ 0,\, x,\, \frac{1}{4} \right]$ & {\ttfamily 12,-16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8b@8l}\quad bond symmetry: {\ttfamily .2.}} \\
+1 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ x,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 1,6} \\ \mpdash{4}
+2 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ - x,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 2,5} \\ \mpdash{4}
+3 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ 0,\, x,\, \frac{3}{4} \right]$ & {\ttfamily 3,7} \\ \mpdash{4}
+4 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ 0,\, - x,\, \frac{3}{4} \right]$ & {\ttfamily 4,8} \\ \mpdash{4}
+5 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ - x,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 9,14} \\ \mpdash{4}
+6 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ x,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 10,13} \\ \mpdash{4}
+7 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ 0,\, - x,\, \frac{1}{4} \right]$ & {\ttfamily 11,15} \\ \mpdash{4}
+8 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ 0,\, x,\, \frac{1}{4} \right]$ & {\ttfamily 12,16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 16c@8l}\quad bond symmetry: {\ttfamily 1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ x,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 1} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ - x,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 2} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ 0,\, x,\, \frac{3}{4} \right]$ & {\ttfamily 3} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ 0,\, - x,\, \frac{3}{4} \right]$ & {\ttfamily 4} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ - x,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 5} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ x,\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 6} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ 0,\, x,\, \frac{3}{4} \right]$ & {\ttfamily 7} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ 0,\, - x,\, \frac{3}{4} \right]$ & {\ttfamily 8} \\ \mpdash{4}
+9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ - x,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 9} \\ \mpdash{4}
+10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ x,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 10} \\ \mpdash{4}
+11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ 0,\, - x,\, \frac{1}{4} \right]$ & {\ttfamily 11} \\ \mpdash{4}
+12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ 0,\, x,\, \frac{1}{4} \right]$ & {\ttfamily 12} \\ \mpdash{4}
+13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ x,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 13} \\ \mpdash{4}
+14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ - x,\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 14} \\ \mpdash{4}
+15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ 0,\, - x,\, \frac{1}{4} \right]$ & {\ttfamily 15} \\ \mpdash{4}
+16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ 0,\, x,\, \frac{1}{4} \right]$ & {\ttfamily 16} \\
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 8mquad mdseriesnormalsize site symmetry: ttfamily .2.}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 8m}\quad {\mdseries\normalsize site symmetry: {\ttfamily .2.}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8a@8m}\quad bond symmetry: {\ttfamily .2.}} \\
+1 & $\left[ 0,\, X,\, Z \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1,-6} \\ \mpdash{4}
+2 & $\left[ 0,\, - X,\, Z \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 2,-5} \\ \mpdash{4}
+3 & $\left[ - X,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{3}{4} \right]$ & {\ttfamily 3,-7} \\ \mpdash{4}
+4 & $\left[ X,\, 0,\, Z \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{3}{4} \right]$ & {\ttfamily 4,-8} \\ \mpdash{4}
+5 & $\left[ 0,\, - X,\, - Z \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 9,-14} \\ \mpdash{4}
+6 & $\left[ 0,\, X,\, - Z \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 10,-13} \\ \mpdash{4}
+7 & $\left[ X,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{1}{4} \right]$ & {\ttfamily 11,-15} \\ \mpdash{4}
+8 & $\left[ - X,\, 0,\, - Z \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{1}{4} \right]$ & {\ttfamily 12,-16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8b@8m}\quad bond symmetry: {\ttfamily .2.}} \\
+1 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1,6} \\ \mpdash{4}
+2 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 2,5} \\ \mpdash{4}
+3 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{3}{4} \right]$ & {\ttfamily 3,7} \\ \mpdash{4}
+4 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{3}{4} \right]$ & {\ttfamily 4,8} \\ \mpdash{4}
+5 & $\left[ - X,\, 0,\, 0 \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 9,14} \\ \mpdash{4}
+6 & $\left[ X,\, 0,\, 0 \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 10,13} \\ \mpdash{4}
+7 & $\left[ 0,\, - X,\, 0 \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{1}{4} \right]$ & {\ttfamily 11,15} \\ \mpdash{4}
+8 & $\left[ 0,\, X,\, 0 \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{1}{4} \right]$ & {\ttfamily 12,16} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 16c@8m}\quad bond symmetry: {\ttfamily 1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 1} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 2} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{3}{4} \right]$ & {\ttfamily 3} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{3}{4} \right]$ & {\ttfamily 4} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 5} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 6} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{3}{4} \right]$ & {\ttfamily 7} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{3}{4} \right]$ & {\ttfamily 8} \\ \mpdash{4}
+9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 9} \\ \mpdash{4}
+10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 10} \\ \mpdash{4}
+11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{1}{4} \right]$ & {\ttfamily 11} \\ \mpdash{4}
+12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{1}{4} \right]$ & {\ttfamily 12} \\ \mpdash{4}
+13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 13} \\ \mpdash{4}
+14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ - x,\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 14} \\ \mpdash{4}
+15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ \frac{1}{2},\, - x,\, \frac{1}{4} \right]$ & {\ttfamily 15} \\ \mpdash{4}
+16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ \frac{1}{2},\, x,\, \frac{1}{4} \right]$ & {\ttfamily 16} \\
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 8nquad mdseriesnormalsize site symmetry: ttfamily m..}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 8n}\quad {\mdseries\normalsize site symmetry: {\ttfamily m..}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8a@8n}\quad bond symmetry: {\ttfamily m..}} \\
+1 & $\left[ X,\, Y,\, 0 \right]$ & $\left[ x,\, y,\, 0 \right]$ & {\ttfamily 1,10} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, 0 \right]$ & $\left[ - x,\, - y,\, 0 \right]$ & {\ttfamily 2,9} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, 0 \right]$ & $\left[ - y,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 3,12} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, 0 \right]$ & $\left[ y,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 4,11} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, 0 \right]$ & $\left[ - x,\, y,\, \frac{1}{2} \right]$ & {\ttfamily 5,14} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, 0 \right]$ & $\left[ x,\, - y,\, \frac{1}{2} \right]$ & {\ttfamily 6,13} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, 0 \right]$ & $\left[ y,\, x,\, 0 \right]$ & {\ttfamily 7,16} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, 0 \right]$ & $\left[ - y,\, - x,\, 0 \right]$ & {\ttfamily 8,15} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8b@8n}\quad bond symmetry: {\ttfamily m..}} \\
+1 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ x,\, y,\, 0 \right]$ & {\ttfamily 1,-10} \\ \mpdash{4}
+2 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ - x,\, - y,\, 0 \right]$ & {\ttfamily 2,-9} \\ \mpdash{4}
+3 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ - y,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 3,-12} \\ \mpdash{4}
+4 & $\left[ 0,\, 0,\, Z \right]$ & $\left[ y,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 4,-11} \\ \mpdash{4}
+5 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ - x,\, y,\, \frac{1}{2} \right]$ & {\ttfamily 5,-14} \\ \mpdash{4}
+6 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ x,\, - y,\, \frac{1}{2} \right]$ & {\ttfamily 6,-13} \\ \mpdash{4}
+7 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ y,\, x,\, 0 \right]$ & {\ttfamily 7,-16} \\ \mpdash{4}
+8 & $\left[ 0,\, 0,\, - Z \right]$ & $\left[ - y,\, - x,\, 0 \right]$ & {\ttfamily 8,-15} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 16c@8n}\quad bond symmetry: {\ttfamily 1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ x,\, y,\, 0 \right]$ & {\ttfamily 1} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ - x,\, - y,\, 0 \right]$ & {\ttfamily 2} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ - y,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 3} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ y,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 4} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ - x,\, y,\, \frac{1}{2} \right]$ & {\ttfamily 5} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ x,\, - y,\, \frac{1}{2} \right]$ & {\ttfamily 6} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ y,\, x,\, 0 \right]$ & {\ttfamily 7} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ - y,\, - x,\, 0 \right]$ & {\ttfamily 8} \\ \mpdash{4}
+9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ - x,\, - y,\, 0 \right]$ & {\ttfamily 9} \\ \mpdash{4}
+10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ x,\, y,\, 0 \right]$ & {\ttfamily 10} \\ \mpdash{4}
+11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ y,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 11} \\ \mpdash{4}
+12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ - y,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 12} \\ \mpdash{4}
+13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ x,\, - y,\, \frac{1}{2} \right]$ & {\ttfamily 13} \\ \mpdash{4}
+14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ - x,\, y,\, \frac{1}{2} \right]$ & {\ttfamily 14} \\ \mpdash{4}
+15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ - y,\, - x,\, 0 \right]$ & {\ttfamily 15} \\ \mpdash{4}
+16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ y,\, x,\, 0 \right]$ & {\ttfamily 16} \\
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 8oquad mdseriesnormalsize site symmetry: ttfamily ..m}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 8o}\quad {\mdseries\normalsize site symmetry: {\ttfamily ..m}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8a@8o}\quad bond symmetry: {\ttfamily ..m}} \\
+1 & $\left[ X,\, X,\, Z \right]$ & $\left[ x,\, x,\, z \right]$ & {\ttfamily 1,16} \\ \mpdash{4}
+2 & $\left[ - X,\, - X,\, Z \right]$ & $\left[ - x,\, - x,\, z \right]$ & {\ttfamily 2,15} \\ \mpdash{4}
+3 & $\left[ - X,\, X,\, Z \right]$ & $\left[ - x,\, x,\, z + \frac{1}{2} \right]$ & {\ttfamily 3,14} \\ \mpdash{4}
+4 & $\left[ X,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, z + \frac{1}{2} \right]$ & {\ttfamily 4,13} \\ \mpdash{4}
+5 & $\left[ - X,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} - z \right]$ & {\ttfamily 5,12} \\ \mpdash{4}
+6 & $\left[ X,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} - z \right]$ & {\ttfamily 6,11} \\ \mpdash{4}
+7 & $\left[ X,\, X,\, - Z \right]$ & $\left[ x,\, x,\, - z \right]$ & {\ttfamily 7,10} \\ \mpdash{4}
+8 & $\left[ - X,\, - X,\, - Z \right]$ & $\left[ - x,\, - x,\, - z \right]$ & {\ttfamily 8,9} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 8b@8o}\quad bond symmetry: {\ttfamily ..m}} \\
+1 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ x,\, x,\, z \right]$ & {\ttfamily 1,-16} \\ \mpdash{4}
+2 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ - x,\, - x,\, z \right]$ & {\ttfamily 2,-15} \\ \mpdash{4}
+3 & $\left[ X,\, X,\, 0 \right]$ & $\left[ - x,\, x,\, z + \frac{1}{2} \right]$ & {\ttfamily 3,-14} \\ \mpdash{4}
+4 & $\left[ - X,\, - X,\, 0 \right]$ & $\left[ x,\, - x,\, z + \frac{1}{2} \right]$ & {\ttfamily 4,-13} \\ \mpdash{4}
+5 & $\left[ - X,\, - X,\, 0 \right]$ & $\left[ - x,\, x,\, \frac{1}{2} - z \right]$ & {\ttfamily 5,-12} \\ \mpdash{4}
+6 & $\left[ X,\, X,\, 0 \right]$ & $\left[ x,\, - x,\, \frac{1}{2} - z \right]$ & {\ttfamily 6,-11} \\ \mpdash{4}
+7 & $\left[ - X,\, X,\, 0 \right]$ & $\left[ x,\, x,\, - z \right]$ & {\ttfamily 7,-10} \\ \mpdash{4}
+8 & $\left[ X,\, - X,\, 0 \right]$ & $\left[ - x,\, - x,\, - z \right]$ & {\ttfamily 8,-9} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 16c@8o}\quad bond symmetry: {\ttfamily 1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ x,\, x,\, z \right]$ & {\ttfamily 1} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ - x,\, - x,\, z \right]$ & {\ttfamily 2} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ - x,\, x,\, z + \frac{1}{2} \right]$ & {\ttfamily 3} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ x,\, - x,\, z + \frac{1}{2} \right]$ & {\ttfamily 4} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} - z \right]$ & {\ttfamily 5} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} - z \right]$ & {\ttfamily 6} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ x,\, x,\, - z \right]$ & {\ttfamily 7} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ - x,\, - x,\, - z \right]$ & {\ttfamily 8} \\ \mpdash{4}
+9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ - x,\, - x,\, - z \right]$ & {\ttfamily 9} \\ \mpdash{4}
+10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ x,\, x,\, - z \right]$ & {\ttfamily 10} \\ \mpdash{4}
+11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ x,\, - x,\, \frac{1}{2} - z \right]$ & {\ttfamily 11} \\ \mpdash{4}
+12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ - x,\, x,\, \frac{1}{2} - z \right]$ & {\ttfamily 12} \\ \mpdash{4}
+13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ x,\, - x,\, z + \frac{1}{2} \right]$ & {\ttfamily 13} \\ \mpdash{4}
+14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ - x,\, x,\, z + \frac{1}{2} \right]$ & {\ttfamily 14} \\ \mpdash{4}
+15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ - x,\, - x,\, z \right]$ & {\ttfamily 15} \\ \mpdash{4}
+16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ x,\, x,\, z \right]$ & {\ttfamily 16} \\
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Wyckoff site ttfamily 16pquad mdseriesnormalsize site symmetry: ttfamily 1}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Wyckoff site {\ttfamily 16p}\quad {\mdseries\normalsize site symmetry: {\ttfamily 1}}}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{rccl}
+\multicolumn{4}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{4}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries vector} & {\bfseries center} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{4}{l}{{\bfseries\ttfamily 16a@16p}\quad bond symmetry: {\ttfamily 1}} \\
+1 & $\left[ X,\, Y,\, Z \right]$ & $\left[ x,\, y,\, z \right]$ & {\ttfamily 1} \\ \mpdash{4}
+2 & $\left[ - X,\, - Y,\, Z \right]$ & $\left[ - x,\, - y,\, z \right]$ & {\ttfamily 2} \\ \mpdash{4}
+3 & $\left[ - Y,\, X,\, Z \right]$ & $\left[ - y,\, x,\, z + \frac{1}{2} \right]$ & {\ttfamily 3} \\ \mpdash{4}
+4 & $\left[ Y,\, - X,\, Z \right]$ & $\left[ y,\, - x,\, z + \frac{1}{2} \right]$ & {\ttfamily 4} \\ \mpdash{4}
+5 & $\left[ - X,\, Y,\, - Z \right]$ & $\left[ - x,\, y,\, \frac{1}{2} - z \right]$ & {\ttfamily 5} \\ \mpdash{4}
+6 & $\left[ X,\, - Y,\, - Z \right]$ & $\left[ x,\, - y,\, \frac{1}{2} - z \right]$ & {\ttfamily 6} \\ \mpdash{4}
+7 & $\left[ Y,\, X,\, - Z \right]$ & $\left[ y,\, x,\, - z \right]$ & {\ttfamily 7} \\ \mpdash{4}
+8 & $\left[ - Y,\, - X,\, - Z \right]$ & $\left[ - y,\, - x,\, - z \right]$ & {\ttfamily 8} \\ \mpdash{4}
+9 & $\left[ - X,\, - Y,\, - Z \right]$ & $\left[ - x,\, - y,\, - z \right]$ & {\ttfamily 9} \\ \mpdash{4}
+10 & $\left[ X,\, Y,\, - Z \right]$ & $\left[ x,\, y,\, - z \right]$ & {\ttfamily 10} \\ \mpdash{4}
+11 & $\left[ Y,\, - X,\, - Z \right]$ & $\left[ y,\, - x,\, \frac{1}{2} - z \right]$ & {\ttfamily 11} \\ \mpdash{4}
+12 & $\left[ - Y,\, X,\, - Z \right]$ & $\left[ - y,\, x,\, \frac{1}{2} - z \right]$ & {\ttfamily 12} \\ \mpdash{4}
+13 & $\left[ X,\, - Y,\, Z \right]$ & $\left[ x,\, - y,\, z + \frac{1}{2} \right]$ & {\ttfamily 13} \\ \mpdash{4}
+14 & $\left[ - X,\, Y,\, Z \right]$ & $\left[ - x,\, y,\, z + \frac{1}{2} \right]$ & {\ttfamily 14} \\ \mpdash{4}
+15 & $\left[ - Y,\, - X,\, Z \right]$ & $\left[ - y,\, - x,\, z \right]$ & {\ttfamily 15} \\ \mpdash{4}
+16 & $\left[ Y,\, X,\, Z \right]$ & $\left[ y,\, x,\, z \right]$ & {\ttfamily 16} \\
+\end{longtable}}
 
 \end{document}

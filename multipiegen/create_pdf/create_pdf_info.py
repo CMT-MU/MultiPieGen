@@ -24,10 +24,10 @@ import random
 
 import sympy as sp
 from multipie.util.util import str_to_sympy, to_latex
-from multipie.util.util_pdf_latex import PDFviaLaTeX
 from multipie.util.util_tag import TagIrrep
 
 from multipiegen import __top_dir__
+from multipiegen.create_pdf.pdf_style import DOCS_URL, GroupPDF
 from multipiegen.util.util_harmonics_mapping import data_harmonics_mapping
 from multipiegen.util.util_top_harmonics import top_harmonics_symmetry
 from multipiegen.util.util_group import load_group
@@ -40,6 +40,51 @@ component_name = "xyz"
 _x, _y, _z = sp.symbols("x y z", real=True)
 
 
+_DESCRIPTION = {
+    "PG": r"The crystallographic point groups, with the extra settings (tag ending in -1) and the complex groups (tag "
+    r"ending in -c): tag, ID, Sch\"onflies and international symbols, setting, and crystal system. Rules separate the "
+    r"crystal systems.",
+    "SG": r"The space groups (with the extra settings): tag, ID, number, Sch\"onflies and international symbols, setting, "
+    r"crystal system, and point group. Rules separate the point groups.",
+    "MPG": r"The magnetic point groups: tag, international symbol, setting, crystal system, point group, and type. Rules "
+    r"separate the point groups.",
+    "MSG": r"The magnetic space groups: tag, BNS and OG symbols, crystal system, point group, space group, magnetic point "
+    r"group, and type. Rules separate the space groups.",
+    "compatibility_relation": r"Compatibility relations of the subgroups of $O_{\rm h}$ and $D_{\rm 6h}$: each column is "
+    r"an irrep (component) of the top group, and each row gives the irrep of a subgroup that it reduces to. The first two "
+    r"rows give the polar (Q) and axial (G) orbitals of the column. The last table lists the orbitals and their "
+    r"expressions.",
+    "active_multipole": r"Multipoles of the response tensors (first table), and the active ones ($\bullet$) in each "
+    r"magnetic point group for each type: electric (Q), electric toroidal (G), magnetic toroidal (T), and magnetic (M). "
+    r"The columns are grouped by the harmonics of the top group.",
+}
+
+_TITLE = {
+    "PG": ("Point groups", "Group information"),
+    "SG": ("Space groups", "Group information"),
+    "MPG": ("Magnetic point groups", "Group information"),
+    "MSG": ("Magnetic space groups", "Group information"),
+    "compatibility_relation": ("Compatibility relation", "Subgroups of $O_{\\rm h}$ and $D_{\\rm 6h}$, and orbitals"),
+    "active_multipole": ("Active multipoles", "Magnetic point groups"),
+}
+
+
+# ==================================================
+def _pdf(name, landscape=False, pt=9):
+    """PDF with the header band and the description."""
+    pdf = GroupPDF(name, pdfdir, landscape=landscape, pt=pt)
+    title, subtitle = _TITLE[name]
+    pdf.header(title, "MultiPieGen", subtitle)
+    pdf.description(_DESCRIPTION[name], (f"{DOCS_URL}/info_pdf.html", "list of the PDFs"))
+    return pdf
+
+
+# ==================================================
+def _rows(row, tbl):
+    """Rows with the row labels in front."""
+    return [[r] + t for r, t in zip(row, tbl)]
+
+
 # ==================================================
 def _changes(keys):
     """Row indices after which the key changes (horizontal lines of a table)."""
@@ -48,7 +93,7 @@ def _changes(keys):
 
 # ==================================================
 def create_group_info_pg(info, group):
-    pdf = PDFviaLaTeX("PG", dir=pdfdir, pt=10, style="narrowest", english=True)
+    pdf = _pdf("PG")
 
     ids = info["id_set"]["PG"]["all"] + info["id_set"]["PG"]["complex"]
     col = ["tag", "", r"Sch\"onflies", "international", "setting", "crystal"]
@@ -61,15 +106,13 @@ def create_group_info_pg(info, group):
         )
     hl = _changes([group[i]["info"].crystal for i in ids])
 
-    pdf.text(r"\begin{center}")
-    pdf.table(tbl, row, col, "ID", caption="Point group information.", stretch=1.0, long=True, hl=hl, cpos="lllllll")
-    pdf.text(r"\end{center}")
+    pdf.table(_rows(row, tbl), ["ID"] + col, "lllllll", rule_after=hl, zebra=False, stretch=1.1)
     pdf.build()
 
 
 # ==================================================
 def create_group_info_sg(info, group):
-    pdf = PDFviaLaTeX("SG", dir=pdfdir, pt=10, style="narrowest", english=True)
+    pdf = _pdf("SG")
 
     ids = info["id_set"]["SG"]["all"]
     col = ["tag", "", "", r"Sch\"onflies", "international", "setting", "crystal", "PG"]
@@ -94,15 +137,13 @@ def create_group_info_sg(info, group):
     # lines between point groups (settings "-1" are not separated).
     hl = _changes([group[group[i]["info"].PG]["info"].tag.split("-")[0] for i in ids])
 
-    pdf.text(r"\begin{center}")
-    pdf.table(tbl, row, col, "ID", caption="Space group information.", stretch=1.0, long=True, hl=hl, cpos="lllllllll")
-    pdf.text(r"\end{center}")
+    pdf.table(_rows(row, tbl), ["ID"] + col, "lllllllll", rule_after=hl, zebra=False, stretch=1.1)
     pdf.build()
 
 
 # ==================================================
 def create_group_info_mpg(info, group):
-    pdf = PDFviaLaTeX("MPG", dir=pdfdir, pt=10, style="narrowest", english=True)
+    pdf = _pdf("MPG")
 
     ids = info["id_set"]["MPG"]["all"]
     col = ["tag", "international", "setting", "crystal", "PG", "type"]
@@ -114,15 +155,13 @@ def create_group_info_mpg(info, group):
         tbl.append([r"\texttt{MPG:" + g.tag + "}", f"${g.international}$", f"${g.setting}$", g.crystal, pg, g.type])
     hl = _changes([group[i]["info"].PG for i in ids])
 
-    pdf.text(r"\begin{center}")
-    pdf.table(tbl, row, col, "ID", caption="Magnetic point group information.", stretch=1.0, long=True, hl=hl, cpos="lllllll")
-    pdf.text(r"\end{center}")
+    pdf.table(_rows(row, tbl), ["ID"] + col, "lllllll", rule_after=hl, zebra=False, stretch=1.1)
     pdf.build()
 
 
 # ==================================================
 def create_group_info_msg(info, group):
-    pdf = PDFviaLaTeX("MSG", dir=pdfdir, pt=10, style="narrowest", english=True)
+    pdf = _pdf("MSG")
 
     ids = info["id_set"]["MSG"]["all"]
     col = ["tag", "BNS", "OG", "crystal", "PG", "SG", "MPG", "type"]
@@ -136,9 +175,7 @@ def create_group_info_msg(info, group):
         tbl.append([r"\texttt{MSG:" + g.tag + "}", f"${g.BNS}$", f"${g.OG}$", g.crystal, pg, sg, mpg, g.type])
     hl = _changes([group[i]["info"].SG for i in ids])
 
-    pdf.text(r"\begin{center}")
-    pdf.table(tbl, row, col, "ID", caption="Magnetic space group information.", stretch=1.0, long=True, hl=hl, cpos="lllllllll")
-    pdf.text(r"\end{center}")
+    pdf.table(_rows(row, tbl), ["ID"] + col, "lllllllll", rule_after=hl, zebra=False, stretch=1.1)
     pdf.build()
 
 
@@ -238,8 +275,7 @@ def _orbitals(X, top, irrep, comp, top_key, latex):
 def create_compatibility_relation(info, group, top_key):
     cr = info["character"]["compatibility_relation"]
     latex = info["harmonics"]["latex"]["orbital"]
-    pdf = PDFviaLaTeX("compatibility_relation", dir=pdfdir, pt=9, landscape=True, style="narrowest", english=True)
-    pdf.title("Compatibility Relation for Point Groups")
+    pdf = _pdf("compatibility_relation", landscape=True)
 
     for top in top_group:
         cols = [i[0] for i in cr[(top, top)]]
@@ -257,13 +293,13 @@ def create_compatibility_relation(info, group, top_key):
         # vertical line between g and u.
         parity = [_column_key(c)[0][-1] for c in cols]
         cpos = "c|" + "".join("c" + ("|" if i in _changes(parity) else "") for i in range(len(cols)))
-        cap = _tag_latex(top) + " subgroup."
-        pdf.table(tbl, row, col, _tag_latex(top), caption=cap, stretch=1.0, cmath=False, tmath=False, hl=hl, cpos=cpos)
+        pdf.heading(_tag_latex(top) + " subgroups")
+        pdf.table(_rows(row, tbl), [_tag_latex(top)] + col, cpos, rule_after=hl, zebra=False, stretch=1.1)
         pdf.text(r"\newpage")
 
     bf = info["harmonics"]["basis_function"]
     names = sorted(latex.keys(), key=lambda n: sp.Poly(bf[n][0], _x, _y, _z).total_degree())
-    orbital_table(pdf, info, names, "Orbitals (harmonics).")
+    orbital_table(pdf, info, names, "Orbitals (harmonics)")
     pdf.build()
 
 
@@ -275,8 +311,8 @@ def orbital_table(pdf, info, names, caption):
     rank = [sp.Poly(bf[n][0], _x, _y, _z).total_degree() for n in names]
     row = [str(r) if i == 0 or r != rank[i - 1] else "" for i, r in enumerate(rank)]
     tbl = [[r"$\mathbb{X}" + latex[n] + "$", "$" + to_latex(bf[n][0]) + "$"] for n in names]
-    col = ["symbol", "expression"]
-    pdf.table(tbl, row, col, "rank", cpos="cll", long=True, stretch=1.6, caption=caption, hl=_changes(rank))
+    pdf.heading(caption)
+    pdf.table(_rows(row, tbl), ["rank", "symbol", "expression"], "cll", rule_after=_changes(rank), zebra=False, stretch=1.5)
 
 
 # ==================================================
@@ -287,13 +323,12 @@ def _active_list(active, order):
 # ==================================================
 def create_active_multipole(info, group, top_key):
     basis = info["response_tensor"]["multipole"]
-    pdf = PDFviaLaTeX("active_multipole", dir=pdfdir, landscape=True, style="narrow", pt=9, english=True)
-    pdf.title("Active Multipoles in Magnetic Point Groups")
+    pdf = _pdf("active_multipole", landscape=True)
 
     names = list(dict.fromkeys(basis["cubic"] + basis["hexagonal"]))
     bf = info["harmonics"]["basis_function"]
     names.sort(key=lambda n: sp.Poly(bf[n][0], _x, _y, _z).total_degree())
-    orbital_table(pdf, info, names, "Multipoles in response tensor.")
+    orbital_table(pdf, info, names, "Multipoles of the response tensors")
 
     for crystal, top, cap in [("cubic", "Oh", "cubic subgroups"), ("hexagonal", "D6h", "hexagonal subgroups")]:
         order = basis[crystal]
@@ -319,7 +354,8 @@ def create_active_multipole(info, group, top_key):
             tbl.append(["", "", "", "M"] + _active_list(active["M"], order))
             hl.append(len(tbl) - 1)
 
-        pdf.table(tbl, row, lbl, r"\#", cpos=cpos, long=True, stretch=1.6, hl=hl[:-1], caption=f"Active Multipole ({cap})")
+        pdf.heading(f"Active multipoles ({cap})")
+        pdf.table(_rows(row, tbl), [r"\#"] + lbl, cpos, rule_after=hl[:-1], zebra=False, stretch=1.3)
 
     pdf.build()
 

@@ -1,5 +1,4 @@
-\documentclass[fleqn,8pt,landscape]{jsarticle}
-\special{papersize=\the\paperwidth,\the\paperheight}
+\documentclass[fleqn,9pt]{jsarticle}
 
 %%% package
 
@@ -15,15 +14,21 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{caption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage[dvipdfmx,bookmarks=true,bookmarksopen=true,colorlinks=true,pdfborder={0 0 0}]{hyperref}
 
 %%% layout setting
 
-\paperwidth=356.4truemm
-\paperheight=252.0truemm
-\textwidth=335.59999999999997truemm
-\textheight=224.2truemm
-\oddsidemargin=-15truemm
-\topmargin=-15truemm
+\paperwidth=210truemm
+\paperheight=297truemm
+\textwidth=169.2truemm
+\textheight=249.2truemm
+\oddsidemargin=-5truemm
+\topmargin=-5truemm
 \footskip=7truemm
 
 %%% fixed
@@ -43,47 +48,71 @@
 
 \renewcommand{\tablename}{Table~}
 \renewcommand{\figurename}{Figure~}
-\begin{center}
-\LARGE
-PG No. 10\quad$S_{\rm 4}$\quad$\bar{4}$\quad[ tetragonal ]
-\end{center}
 
-* character table
-\begin{quote}
-\begin{tabular}{crrr} \hline \hline
-$ S_{\rm 4} $ & $ 1(1) $ & $ 2{}_{001}(1) $ & $ -4^{+}_{\,\,001}(2) $ \\ \hline
-$ A $ & $ 1 $ & $ 1 $ & $ 1 $ \\
-$ B $ & $ 1 $ & $ 1 $ & $ -1 $ \\
-$ E $ & $ 2 $ & $ -2 $ & $ 0 $ \\
- \hline \hline
-\end{tabular}
-\end{quote}
+%%% MultiPieGen style
+\definecolor{mpmain}{HTML}{1F4E79}
+\definecolor{mpsub}{HTML}{2E75B6}
+\definecolor{mplight}{HTML}{EAF1F8}
+\definecolor{mprow}{HTML}{F4F6F9}
+\definecolor{mpgroup}{HTML}{DCE6F1}
+\definecolor{mpgray}{HTML}{666666}
+\hypersetup{linkcolor=mpsub,urlcolor=mpsub}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTpost}{6pt}
+\setlength{\tabcolsep}{5pt}
+\captionsetup{font=small,labelformat=empty}
+\setcounter{LTchunksize}{4}
+\newcounter{mpbm}
+\newsavebox{\mphead}
+% dotted line between rows (\mpdash{number of columns}, or \mpdashsep{space above and below}{number of columns}): a zero-height row filled with pieces
+% of 20bp, each drawn as one dashed stroke (dashes drawn one by one, as by arydshln, make the PDFs several times
+% larger). The dots are in @{...}, since the cell itself is boxed to its natural width.
+\makeatletter
+\newcommand{\mpdots}{\@arstrut\xleaders\hbox to 20bp{\raise\ht\@arstrutbox\hbox{%
+\special{pdf:content 0.46 G 0.4 w [1 1.5] 0 d 0 0 m 20 0 l S}}\hss}\hskip\z@\@plus1filll}
+\newcommand{\mpdash}[1]{\mpdashsep{0pt}{#1}}
+\newcommand{\mpdashsep}[2]{\noalign{\vskip#1}\multicolumn{#2}{@{}l@{\mpdots}}{}\\
+\noalign{\nobreak\vskip\dimexpr#1-\ht\@arstrutbox-\dp\@arstrutbox\relax}}
+\makeatother
 
-* polar $\leftrightarrow$ axial conversion
-\begin{quote}
-\begin{tabular}{ccc}
-$ A\,\,(B) $ & $ B\,\,(A) $ & $ E\,\,(E) $
-\end{tabular}
-\end{quote}
-
-* symmetric product
-\begin{quote}
-\begin{tabular}{c|ccc} \hline \hline
- & $ A $ & $ B $ & $ E $ \\ \hline
-$ A $ & $ A $ & $ B $ & $ E $ \\
-$ B $ & $  $ & $ A $ & $ E $ \\
-$ E $ & $  $ & $  $ & $ A + 2 B $ \\
- \hline \hline
-\end{tabular}
-\end{quote}
-
-* anti-symmetric product
-\begin{quote}
-\begin{tabular}{cccc} \hline \hline
- & $ A $ & $ B $ & $ E $ \\ \hline
-$  $ & $ - $ & $ - $ & $ A $ \\
- \hline \hline
-\end{tabular}
-\end{quote}
+\pdfbookmark[0]{Character table}{top}
+\noindent\colorbox{mpmain}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{3pt}%
+{\color{white}\Large\bfseries PG No. 10\quad $S_{\rm 4}$\quad $\bar{4}$}\hfill{\color{white}\large tetragonal}\\[3pt]
+{\color{mplight}\large Character table}\vspace{3pt}}}
+\par\vspace{6pt}
+\noindent\fcolorbox{mpsub!60}{mplight}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\vspace{2pt}Characters of the irreducible representations (rows) for the conjugacy classes (columns: a representative operation and, in parentheses, the number of operations in the class). Below the table: the pairs of polar and axial irreps (axial = polar $\times$ the irrep of an axial scalar), and the decompositions of the symmetric and antisymmetric products of two irreps.\hfill\href{https://cmt-mu.github.io/MultiPieGen/src/pg_pdf.html}{list of the PDFs\,$\rightarrow$}\vspace{2pt}}}
+\par\vspace{4pt}
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Character table}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Character table}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
+{\renewcommand{\arraystretch}{1.25}
+\par\noindent\begin{tabular}{crrr}\toprule
+\rowcolor{white}{\bfseries $S_{\rm 4}$} & {\bfseries $1$\,(1)} & {\bfseries $2{}_{001}$\,(1)} & {\bfseries $-4^{+}_{\,\,001}$\,(2)} \\ \midrule
+$A$ & $1$ & $1$ & $1$ \\
+\rowcolor{mprow}$B$ & $1$ & $1$ & $-1$ \\
+$E$ & $2$ & $-2$ & $0$ \\
+\bottomrule\end{tabular}\par\vspace{4pt}}
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Polar leftrightarrow axial irreps}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Polar $\leftrightarrow$ axial irreps}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
+{\renewcommand{\arraystretch}{1.25}
+\par\noindent\begin{tabular}{l|ccc}\toprule
+{\bfseries polar} & $A$ & $B$ & $E$ \\
+{\bfseries axial} & $B$ & $A$ & $E$ \\
+\bottomrule\end{tabular}\par\vspace{4pt}}
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Symmetric products [Gamma1timesGamma2]}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Symmetric products $[\Gamma_1\times\Gamma_2]$}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
+{\renewcommand{\arraystretch}{1.35}
+\par\noindent\begin{tabular}{cccc}\toprule
+\rowcolor{white} & {\bfseries $A$} & {\bfseries $B$} & {\bfseries $E$} \\ \midrule
+$A$ & $A$ & $B$ & $E$ \\
+\rowcolor{mprow}$B$ &  & $A$ & $E$ \\
+$E$ &  &  & $A + 2 B$ \\
+\bottomrule\end{tabular}\par\vspace{4pt}}
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Antisymmetric products GammatimesGamma}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Antisymmetric products $\{\Gamma\times\Gamma\}$}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
+{\renewcommand{\arraystretch}{1.25}
+\par\noindent\begin{tabular}{l|ccc}\toprule
+{\bfseries $\Gamma$} & $A$ & $B$ & $E$ \\
+{\bfseries $\{\Gamma\times\Gamma\}$} & -- & -- & $A$ \\
+\bottomrule\end{tabular}\par\vspace{4pt}}
 
 \end{document}

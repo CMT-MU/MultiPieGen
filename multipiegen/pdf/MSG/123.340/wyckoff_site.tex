@@ -1,4 +1,4 @@
-\documentclass[fleqn,8pt]{jsarticle}
+\documentclass[fleqn,9pt]{jsarticle}
 
 %%% package
 
@@ -14,15 +14,21 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{caption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage[dvipdfmx,bookmarks=true,bookmarksopen=true,colorlinks=true,pdfborder={0 0 0}]{hyperref}
 
 %%% layout setting
 
 \paperwidth=210truemm
 \paperheight=297truemm
-\textwidth=189.2truemm
-\textheight=269.2truemm
-\oddsidemargin=-15truemm
-\topmargin=-15truemm
+\textwidth=169.2truemm
+\textheight=249.2truemm
+\oddsidemargin=-5truemm
+\topmargin=-5truemm
 \footskip=7truemm
 
 %%% fixed
@@ -42,487 +48,190 @@
 
 \renewcommand{\tablename}{Table~}
 \renewcommand{\figurename}{Figure~}
-\begin{center}
-\LARGE
-MSG No. 123.340\quad$P4/mmm1'$\quad[ Type II, tetragonal ]
-\end{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 1a}, site symmetry: {\tt 4/mmm1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
 
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, 0 \right]$ & {\tt [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,} \\ \hline
- &  & {\tt 25,26,27,28,29,30,31,32]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 1b}, site symmetry: {\tt 4/mmm1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\tt [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,} \\ \hline
- &  & {\tt 25,26,27,28,29,30,31,32]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 1c}, site symmetry: {\tt 4/mmm1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\tt [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,} \\ \hline
- &  & {\tt 25,26,27,28,29,30,31,32]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 1d}, site symmetry: {\tt 4/mmm1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,} \\ \hline
- &  & {\tt 25,26,27,28,29,30,31,32]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 2e}, site symmetry: {\tt mmm.1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [1,4,5,6,9,12,13,14,17,20,21,22,25,28,29,30]} \\ \hline
-2 & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} \right]$ & {\tt [2,3,7,8,10,11,15,16,18,19,23,24,26,27,31,32]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 2f}, site symmetry: {\tt mmm.1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, \frac{1}{2},\, 0 \right]$ & {\tt [1,4,5,6,9,12,13,14,17,20,21,22,25,28,29,30]} \\ \hline
-2 & $\left[ \frac{1}{2},\, 0,\, 0 \right]$ & {\tt [2,3,7,8,10,11,15,16,18,19,23,24,26,27,31,32]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 2g}, site symmetry: {\tt 4mm1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, z \right]$ & {\tt [1,2,3,6,12,13,15,16,17,18,19,22,28,29,31,32]} \\ \hline
-2 & $\left[ 0,\, 0,\, - z \right]$ & {\tt [4,5,7,8,9,10,11,14,20,21,23,24,25,26,27,30]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 2h}, site symmetry: {\tt 4mm1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\tt [1,2,3,6,12,13,15,16,17,18,19,22,28,29,31,32]} \\ \hline
-2 & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\tt [4,5,7,8,9,10,11,14,20,21,23,24,25,26,27,30]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 4i}, site symmetry: {\tt 2mm.1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, \frac{1}{2},\, z \right]$ & {\tt [1,6,12,13,17,22,28,29]} \\ \hline
-2 & $\left[ \frac{1}{2},\, 0,\, z \right]$ & {\tt [2,3,15,16,18,19,31,32]} \\ \hline
-3 & $\left[ 0,\, \frac{1}{2},\, - z \right]$ & {\tt [4,5,9,14,20,21,25,30]} \\ \hline
-4 & $\left[ \frac{1}{2},\, 0,\, - z \right]$ & {\tt [7,8,10,11,23,24,26,27]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 4j}, site symmetry: {\tt m.2m1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, x,\, 0 \right]$ & {\tt [1,7,14,16,17,23,30,32]} \\ \hline
-2 & $\left[ - x,\, x,\, 0 \right]$ & {\tt [2,5,11,12,18,21,27,28]} \\ \hline
-3 & $\left[ x,\, - x,\, 0 \right]$ & {\tt [3,4,10,13,19,20,26,29]} \\ \hline
-4 & $\left[ - x,\, - x,\, 0 \right]$ & {\tt [6,8,9,15,22,24,25,31]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 4k}, site symmetry: {\tt m.2m1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\tt [1,7,14,16,17,23,30,32]} \\ \hline
-2 & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\tt [2,5,11,12,18,21,27,28]} \\ \hline
-3 & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\tt [3,4,10,13,19,20,26,29]} \\ \hline
-4 & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\tt [6,8,9,15,22,24,25,31]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 4l}, site symmetry: {\tt m2m.1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, 0,\, 0 \right]$ & {\tt [1,4,13,14,17,20,29,30]} \\ \hline
-2 & $\left[ 0,\, x,\, 0 \right]$ & {\tt [2,7,11,16,18,23,27,32]} \\ \hline
-3 & $\left[ 0,\, - x,\, 0 \right]$ & {\tt [3,8,10,15,19,24,26,31]} \\ \hline
-4 & $\left[ - x,\, 0,\, 0 \right]$ & {\tt [5,6,9,12,21,22,25,28]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 4m}, site symmetry: {\tt m2m.1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, 0,\, \frac{1}{2} \right]$ & {\tt [1,4,13,14,17,20,29,30]} \\ \hline
-2 & $\left[ 0,\, x,\, \frac{1}{2} \right]$ & {\tt [2,7,11,16,18,23,27,32]} \\ \hline
-3 & $\left[ 0,\, - x,\, \frac{1}{2} \right]$ & {\tt [3,8,10,15,19,24,26,31]} \\ \hline
-4 & $\left[ - x,\, 0,\, \frac{1}{2} \right]$ & {\tt [5,6,9,12,21,22,25,28]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 4n}, site symmetry: {\tt m2m.1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, \frac{1}{2},\, 0 \right]$ & {\tt [1,4,13,14,17,20,29,30]} \\ \hline
-2 & $\left[ \frac{1}{2},\, x,\, 0 \right]$ & {\tt [2,7,11,16,18,23,27,32]} \\ \hline
-3 & $\left[ \frac{1}{2},\, - x,\, 0 \right]$ & {\tt [3,8,10,15,19,24,26,31]} \\ \hline
-4 & $\left[ - x,\, \frac{1}{2},\, 0 \right]$ & {\tt [5,6,9,12,21,22,25,28]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 4o}, site symmetry: {\tt m2m.1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [1,4,13,14,17,20,29,30]} \\ \hline
-2 & $\left[ \frac{1}{2},\, x,\, \frac{1}{2} \right]$ & {\tt [2,7,11,16,18,23,27,32]} \\ \hline
-3 & $\left[ \frac{1}{2},\, - x,\, \frac{1}{2} \right]$ & {\tt [3,8,10,15,19,24,26,31]} \\ \hline
-4 & $\left[ - x,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [5,6,9,12,21,22,25,28]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 8p}, site symmetry: {\tt m..1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, y,\, 0 \right]$ & {\tt [1,14,17,30]} \\ \hline
-2 & $\left[ - y,\, x,\, 0 \right]$ & {\tt [2,11,18,27]} \\ \hline
-3 & $\left[ y,\, - x,\, 0 \right]$ & {\tt [3,10,19,26]} \\ \hline
-4 & $\left[ x,\, - y,\, 0 \right]$ & {\tt [4,13,20,29]} \\ \hline
-5 & $\left[ - x,\, y,\, 0 \right]$ & {\tt [5,12,21,28]} \\ \hline
-6 & $\left[ - x,\, - y,\, 0 \right]$ & {\tt [6,9,22,25]} \\ \hline
-7 & $\left[ y,\, x,\, 0 \right]$ & {\tt [7,16,23,32]} \\ \hline
-8 & $\left[ - y,\, - x,\, 0 \right]$ & {\tt [8,15,24,31]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 8q}, site symmetry: {\tt m..1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, y,\, \frac{1}{2} \right]$ & {\tt [1,14,17,30]} \\ \hline
-2 & $\left[ - y,\, x,\, \frac{1}{2} \right]$ & {\tt [2,11,18,27]} \\ \hline
-3 & $\left[ y,\, - x,\, \frac{1}{2} \right]$ & {\tt [3,10,19,26]} \\ \hline
-4 & $\left[ x,\, - y,\, \frac{1}{2} \right]$ & {\tt [4,13,20,29]} \\ \hline
-5 & $\left[ - x,\, y,\, \frac{1}{2} \right]$ & {\tt [5,12,21,28]} \\ \hline
-6 & $\left[ - x,\, - y,\, \frac{1}{2} \right]$ & {\tt [6,9,22,25]} \\ \hline
-7 & $\left[ y,\, x,\, \frac{1}{2} \right]$ & {\tt [7,16,23,32]} \\ \hline
-8 & $\left[ - y,\, - x,\, \frac{1}{2} \right]$ & {\tt [8,15,24,31]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 8r}, site symmetry: {\tt ..m1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, x,\, z \right]$ & {\tt [1,16,17,32]} \\ \hline
-2 & $\left[ - x,\, x,\, z \right]$ & {\tt [2,12,18,28]} \\ \hline
-3 & $\left[ x,\, - x,\, z \right]$ & {\tt [3,13,19,29]} \\ \hline
-4 & $\left[ x,\, - x,\, - z \right]$ & {\tt [4,10,20,26]} \\ \hline
-5 & $\left[ - x,\, x,\, - z \right]$ & {\tt [5,11,21,27]} \\ \hline
-6 & $\left[ - x,\, - x,\, z \right]$ & {\tt [6,15,22,31]} \\ \hline
-7 & $\left[ x,\, x,\, - z \right]$ & {\tt [7,14,23,30]} \\ \hline
-8 & $\left[ - x,\, - x,\, - z \right]$ & {\tt [8,9,24,25]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 8s}, site symmetry: {\tt .m.1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, 0,\, z \right]$ & {\tt [1,13,17,29]} \\ \hline
-2 & $\left[ 0,\, x,\, z \right]$ & {\tt [2,16,18,32]} \\ \hline
-3 & $\left[ 0,\, - x,\, z \right]$ & {\tt [3,15,19,31]} \\ \hline
-4 & $\left[ x,\, 0,\, - z \right]$ & {\tt [4,14,20,30]} \\ \hline
-5 & $\left[ - x,\, 0,\, - z \right]$ & {\tt [5,9,21,25]} \\ \hline
-6 & $\left[ - x,\, 0,\, z \right]$ & {\tt [6,12,22,28]} \\ \hline
-7 & $\left[ 0,\, x,\, - z \right]$ & {\tt [7,11,23,27]} \\ \hline
-8 & $\left[ 0,\, - x,\, - z \right]$ & {\tt [8,10,24,26]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 8t}, site symmetry: {\tt .m.1'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, \frac{1}{2},\, z \right]$ & {\tt [1,13,17,29]} \\ \hline
-2 & $\left[ \frac{1}{2},\, x,\, z \right]$ & {\tt [2,16,18,32]} \\ \hline
-3 & $\left[ \frac{1}{2},\, - x,\, z \right]$ & {\tt [3,15,19,31]} \\ \hline
-4 & $\left[ x,\, \frac{1}{2},\, - z \right]$ & {\tt [4,14,20,30]} \\ \hline
-5 & $\left[ - x,\, \frac{1}{2},\, - z \right]$ & {\tt [5,9,21,25]} \\ \hline
-6 & $\left[ - x,\, \frac{1}{2},\, z \right]$ & {\tt [6,12,22,28]} \\ \hline
-7 & $\left[ \frac{1}{2},\, x,\, - z \right]$ & {\tt [7,11,23,27]} \\ \hline
-8 & $\left[ \frac{1}{2},\, - x,\, - z \right]$ & {\tt [8,10,24,26]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 16u}, site symmetry: {\tt 11'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, y,\, z \right]$ & {\tt [1,17]} \\ \hline
-2 & $\left[ - y,\, x,\, z \right]$ & {\tt [2,18]} \\ \hline
-3 & $\left[ y,\, - x,\, z \right]$ & {\tt [3,19]} \\ \hline
-4 & $\left[ x,\, - y,\, - z \right]$ & {\tt [4,20]} \\ \hline
-5 & $\left[ - x,\, y,\, - z \right]$ & {\tt [5,21]} \\ \hline
-6 & $\left[ - x,\, - y,\, z \right]$ & {\tt [6,22]} \\ \hline
-7 & $\left[ y,\, x,\, - z \right]$ & {\tt [7,23]} \\ \hline
-8 & $\left[ - y,\, - x,\, - z \right]$ & {\tt [8,24]} \\ \hline
-9 & $\left[ - x,\, - y,\, - z \right]$ & {\tt [9,25]} \\ \hline
-10 & $\left[ y,\, - x,\, - z \right]$ & {\tt [10,26]} \\ \hline
-11 & $\left[ - y,\, x,\, - z \right]$ & {\tt [11,27]} \\ \hline
-12 & $\left[ - x,\, y,\, z \right]$ & {\tt [12,28]} \\ \hline
-13 & $\left[ x,\, - y,\, z \right]$ & {\tt [13,29]} \\ \hline
-14 & $\left[ x,\, y,\, - z \right]$ & {\tt [14,30]} \\ \hline
-15 & $\left[ - y,\, - x,\, z \right]$ & {\tt [15,31]} \\ \hline
-16 & $\left[ y,\, x,\, z \right]$ & {\tt [16,32]} \\
-\end{longtable}
+%%% MultiPieGen style
+\definecolor{mpmain}{HTML}{1F4E79}
+\definecolor{mpsub}{HTML}{2E75B6}
+\definecolor{mplight}{HTML}{EAF1F8}
+\definecolor{mprow}{HTML}{F4F6F9}
+\definecolor{mpgroup}{HTML}{DCE6F1}
+\definecolor{mpgray}{HTML}{666666}
+\hypersetup{linkcolor=mpsub,urlcolor=mpsub}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTpost}{6pt}
+\setlength{\tabcolsep}{5pt}
+\captionsetup{font=small,labelformat=empty}
+\setcounter{LTchunksize}{4}
+\newcounter{mpbm}
+\newsavebox{\mphead}
+% dotted line between rows (\mpdash{number of columns}, or \mpdashsep{space above and below}{number of columns}): a zero-height row filled with pieces
+% of 20bp, each drawn as one dashed stroke (dashes drawn one by one, as by arydshln, make the PDFs several times
+% larger). The dots are in @{...}, since the cell itself is boxed to its natural width.
+\makeatletter
+\newcommand{\mpdots}{\@arstrut\xleaders\hbox to 20bp{\raise\ht\@arstrutbox\hbox{%
+\special{pdf:content 0.46 G 0.4 w [1 1.5] 0 d 0 0 m 20 0 l S}}\hss}\hskip\z@\@plus1filll}
+\newcommand{\mpdash}[1]{\mpdashsep{0pt}{#1}}
+\newcommand{\mpdashsep}[2]{\noalign{\vskip#1}\multicolumn{#2}{@{}l@{\mpdots}}{}\\
+\noalign{\nobreak\vskip\dimexpr#1-\ht\@arstrutbox-\dp\@arstrutbox\relax}}
+\makeatother
+
+\pdfbookmark[0]{Wyckoff sites}{top}
+\noindent\colorbox{mpmain}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{3pt}%
+{\color{white}\Large\bfseries MSG No. 123.340\quad $P4/mmm1'$}\hfill{\color{white}\large Type II, tetragonal}\\[3pt]
+{\color{mplight}\large Wyckoff sites}\vspace{3pt}}}
+\par\vspace{6pt}
+\noindent\fcolorbox{mpsub!60}{mplight}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\vspace{2pt}Wyckoff sites. For each Wyckoff position (multiplicity and letter) with its site symmetry: the equivalent positions, and the numbers of the symmetry operations (in the order of the symmetry operations of this group) that map the first position to each of them.\hfill\href{https://cmt-mu.github.io/MultiPieGen/src/msg_pdf.html}{list of the PDFs\,$\rightarrow$}\vspace{2pt}}}
+\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\begin{longtable}[l]{rcl}
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries position} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{3}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries position} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{3}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 1a}\quad site symmetry: {\ttfamily 4/mmm1'}} \\
+1 & $\left[ 0,\, 0,\, 0 \right]$ & \begin{tabular}[t]{@{}l@{}}{\ttfamily 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24},\\{\ttfamily 25,26,27,28,29,30,31,32}\end{tabular} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 1b}\quad site symmetry: {\ttfamily 4/mmm1'}} \\
+1 & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & \begin{tabular}[t]{@{}l@{}}{\ttfamily 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24},\\{\ttfamily 25,26,27,28,29,30,31,32}\end{tabular} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 1c}\quad site symmetry: {\ttfamily 4/mmm1'}} \\
+1 & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & \begin{tabular}[t]{@{}l@{}}{\ttfamily 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24},\\{\ttfamily 25,26,27,28,29,30,31,32}\end{tabular} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 1d}\quad site symmetry: {\ttfamily 4/mmm1'}} \\
+1 & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & \begin{tabular}[t]{@{}l@{}}{\ttfamily 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24},\\{\ttfamily 25,26,27,28,29,30,31,32}\end{tabular} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 2e}\quad site symmetry: {\ttfamily mmm.1'}} \\
+1 & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 1,4,5,6,9,12,13,14,17,20,21,22,25,28,29,30} \\ \mpdash{3}
+2 & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 2,3,7,8,10,11,15,16,18,19,23,24,26,27,31,32} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 2f}\quad site symmetry: {\ttfamily mmm.1'}} \\
+1 & $\left[ 0,\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 1,4,5,6,9,12,13,14,17,20,21,22,25,28,29,30} \\ \mpdash{3}
+2 & $\left[ \frac{1}{2},\, 0,\, 0 \right]$ & {\ttfamily 2,3,7,8,10,11,15,16,18,19,23,24,26,27,31,32} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 2g}\quad site symmetry: {\ttfamily 4mm1'}} \\
+1 & $\left[ 0,\, 0,\, z \right]$ & {\ttfamily 1,2,3,6,12,13,15,16,17,18,19,22,28,29,31,32} \\ \mpdash{3}
+2 & $\left[ 0,\, 0,\, - z \right]$ & {\ttfamily 4,5,7,8,9,10,11,14,20,21,23,24,25,26,27,30} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 2h}\quad site symmetry: {\ttfamily 4mm1'}} \\
+1 & $\left[ \frac{1}{2},\, \frac{1}{2},\, z \right]$ & {\ttfamily 1,2,3,6,12,13,15,16,17,18,19,22,28,29,31,32} \\ \mpdash{3}
+2 & $\left[ \frac{1}{2},\, \frac{1}{2},\, - z \right]$ & {\ttfamily 4,5,7,8,9,10,11,14,20,21,23,24,25,26,27,30} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 4i}\quad site symmetry: {\ttfamily 2mm.1'}} \\
+1 & $\left[ 0,\, \frac{1}{2},\, z \right]$ & {\ttfamily 1,6,12,13,17,22,28,29} \\ \mpdash{3}
+2 & $\left[ \frac{1}{2},\, 0,\, z \right]$ & {\ttfamily 2,3,15,16,18,19,31,32} \\ \mpdash{3}
+3 & $\left[ 0,\, \frac{1}{2},\, - z \right]$ & {\ttfamily 4,5,9,14,20,21,25,30} \\ \mpdash{3}
+4 & $\left[ \frac{1}{2},\, 0,\, - z \right]$ & {\ttfamily 7,8,10,11,23,24,26,27} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 4j}\quad site symmetry: {\ttfamily m.2m1'}} \\
+1 & $\left[ x,\, x,\, 0 \right]$ & {\ttfamily 1,7,14,16,17,23,30,32} \\ \mpdash{3}
+2 & $\left[ - x,\, x,\, 0 \right]$ & {\ttfamily 2,5,11,12,18,21,27,28} \\ \mpdash{3}
+3 & $\left[ x,\, - x,\, 0 \right]$ & {\ttfamily 3,4,10,13,19,20,26,29} \\ \mpdash{3}
+4 & $\left[ - x,\, - x,\, 0 \right]$ & {\ttfamily 6,8,9,15,22,24,25,31} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 4k}\quad site symmetry: {\ttfamily m.2m1'}} \\
+1 & $\left[ x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 1,7,14,16,17,23,30,32} \\ \mpdash{3}
+2 & $\left[ - x,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 2,5,11,12,18,21,27,28} \\ \mpdash{3}
+3 & $\left[ x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 3,4,10,13,19,20,26,29} \\ \mpdash{3}
+4 & $\left[ - x,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 6,8,9,15,22,24,25,31} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 4l}\quad site symmetry: {\ttfamily m2m.1'}} \\
+1 & $\left[ x,\, 0,\, 0 \right]$ & {\ttfamily 1,4,13,14,17,20,29,30} \\ \mpdash{3}
+2 & $\left[ 0,\, x,\, 0 \right]$ & {\ttfamily 2,7,11,16,18,23,27,32} \\ \mpdash{3}
+3 & $\left[ 0,\, - x,\, 0 \right]$ & {\ttfamily 3,8,10,15,19,24,26,31} \\ \mpdash{3}
+4 & $\left[ - x,\, 0,\, 0 \right]$ & {\ttfamily 5,6,9,12,21,22,25,28} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 4m}\quad site symmetry: {\ttfamily m2m.1'}} \\
+1 & $\left[ x,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 1,4,13,14,17,20,29,30} \\ \mpdash{3}
+2 & $\left[ 0,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 2,7,11,16,18,23,27,32} \\ \mpdash{3}
+3 & $\left[ 0,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 3,8,10,15,19,24,26,31} \\ \mpdash{3}
+4 & $\left[ - x,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 5,6,9,12,21,22,25,28} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 4n}\quad site symmetry: {\ttfamily m2m.1'}} \\
+1 & $\left[ x,\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 1,4,13,14,17,20,29,30} \\ \mpdash{3}
+2 & $\left[ \frac{1}{2},\, x,\, 0 \right]$ & {\ttfamily 2,7,11,16,18,23,27,32} \\ \mpdash{3}
+3 & $\left[ \frac{1}{2},\, - x,\, 0 \right]$ & {\ttfamily 3,8,10,15,19,24,26,31} \\ \mpdash{3}
+4 & $\left[ - x,\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 5,6,9,12,21,22,25,28} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 4o}\quad site symmetry: {\ttfamily m2m.1'}} \\
+1 & $\left[ x,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 1,4,13,14,17,20,29,30} \\ \mpdash{3}
+2 & $\left[ \frac{1}{2},\, x,\, \frac{1}{2} \right]$ & {\ttfamily 2,7,11,16,18,23,27,32} \\ \mpdash{3}
+3 & $\left[ \frac{1}{2},\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 3,8,10,15,19,24,26,31} \\ \mpdash{3}
+4 & $\left[ - x,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 5,6,9,12,21,22,25,28} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 8p}\quad site symmetry: {\ttfamily m..1'}} \\
+1 & $\left[ x,\, y,\, 0 \right]$ & {\ttfamily 1,14,17,30} \\ \mpdash{3}
+2 & $\left[ - y,\, x,\, 0 \right]$ & {\ttfamily 2,11,18,27} \\ \mpdash{3}
+3 & $\left[ y,\, - x,\, 0 \right]$ & {\ttfamily 3,10,19,26} \\ \mpdash{3}
+4 & $\left[ x,\, - y,\, 0 \right]$ & {\ttfamily 4,13,20,29} \\ \mpdash{3}
+5 & $\left[ - x,\, y,\, 0 \right]$ & {\ttfamily 5,12,21,28} \\ \mpdash{3}
+6 & $\left[ - x,\, - y,\, 0 \right]$ & {\ttfamily 6,9,22,25} \\ \mpdash{3}
+7 & $\left[ y,\, x,\, 0 \right]$ & {\ttfamily 7,16,23,32} \\ \mpdash{3}
+8 & $\left[ - y,\, - x,\, 0 \right]$ & {\ttfamily 8,15,24,31} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 8q}\quad site symmetry: {\ttfamily m..1'}} \\
+1 & $\left[ x,\, y,\, \frac{1}{2} \right]$ & {\ttfamily 1,14,17,30} \\ \mpdash{3}
+2 & $\left[ - y,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 2,11,18,27} \\ \mpdash{3}
+3 & $\left[ y,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 3,10,19,26} \\ \mpdash{3}
+4 & $\left[ x,\, - y,\, \frac{1}{2} \right]$ & {\ttfamily 4,13,20,29} \\ \mpdash{3}
+5 & $\left[ - x,\, y,\, \frac{1}{2} \right]$ & {\ttfamily 5,12,21,28} \\ \mpdash{3}
+6 & $\left[ - x,\, - y,\, \frac{1}{2} \right]$ & {\ttfamily 6,9,22,25} \\ \mpdash{3}
+7 & $\left[ y,\, x,\, \frac{1}{2} \right]$ & {\ttfamily 7,16,23,32} \\ \mpdash{3}
+8 & $\left[ - y,\, - x,\, \frac{1}{2} \right]$ & {\ttfamily 8,15,24,31} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 8r}\quad site symmetry: {\ttfamily ..m1'}} \\
+1 & $\left[ x,\, x,\, z \right]$ & {\ttfamily 1,16,17,32} \\ \mpdash{3}
+2 & $\left[ - x,\, x,\, z \right]$ & {\ttfamily 2,12,18,28} \\ \mpdash{3}
+3 & $\left[ x,\, - x,\, z \right]$ & {\ttfamily 3,13,19,29} \\ \mpdash{3}
+4 & $\left[ x,\, - x,\, - z \right]$ & {\ttfamily 4,10,20,26} \\ \mpdash{3}
+5 & $\left[ - x,\, x,\, - z \right]$ & {\ttfamily 5,11,21,27} \\ \mpdash{3}
+6 & $\left[ - x,\, - x,\, z \right]$ & {\ttfamily 6,15,22,31} \\ \mpdash{3}
+7 & $\left[ x,\, x,\, - z \right]$ & {\ttfamily 7,14,23,30} \\ \mpdash{3}
+8 & $\left[ - x,\, - x,\, - z \right]$ & {\ttfamily 8,9,24,25} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 8s}\quad site symmetry: {\ttfamily .m.1'}} \\
+1 & $\left[ x,\, 0,\, z \right]$ & {\ttfamily 1,13,17,29} \\ \mpdash{3}
+2 & $\left[ 0,\, x,\, z \right]$ & {\ttfamily 2,16,18,32} \\ \mpdash{3}
+3 & $\left[ 0,\, - x,\, z \right]$ & {\ttfamily 3,15,19,31} \\ \mpdash{3}
+4 & $\left[ x,\, 0,\, - z \right]$ & {\ttfamily 4,14,20,30} \\ \mpdash{3}
+5 & $\left[ - x,\, 0,\, - z \right]$ & {\ttfamily 5,9,21,25} \\ \mpdash{3}
+6 & $\left[ - x,\, 0,\, z \right]$ & {\ttfamily 6,12,22,28} \\ \mpdash{3}
+7 & $\left[ 0,\, x,\, - z \right]$ & {\ttfamily 7,11,23,27} \\ \mpdash{3}
+8 & $\left[ 0,\, - x,\, - z \right]$ & {\ttfamily 8,10,24,26} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 8t}\quad site symmetry: {\ttfamily .m.1'}} \\
+1 & $\left[ x,\, \frac{1}{2},\, z \right]$ & {\ttfamily 1,13,17,29} \\ \mpdash{3}
+2 & $\left[ \frac{1}{2},\, x,\, z \right]$ & {\ttfamily 2,16,18,32} \\ \mpdash{3}
+3 & $\left[ \frac{1}{2},\, - x,\, z \right]$ & {\ttfamily 3,15,19,31} \\ \mpdash{3}
+4 & $\left[ x,\, \frac{1}{2},\, - z \right]$ & {\ttfamily 4,14,20,30} \\ \mpdash{3}
+5 & $\left[ - x,\, \frac{1}{2},\, - z \right]$ & {\ttfamily 5,9,21,25} \\ \mpdash{3}
+6 & $\left[ - x,\, \frac{1}{2},\, z \right]$ & {\ttfamily 6,12,22,28} \\ \mpdash{3}
+7 & $\left[ \frac{1}{2},\, x,\, - z \right]$ & {\ttfamily 7,11,23,27} \\ \mpdash{3}
+8 & $\left[ \frac{1}{2},\, - x,\, - z \right]$ & {\ttfamily 8,10,24,26} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 16u}\quad site symmetry: {\ttfamily 11'}} \\
+1 & $\left[ x,\, y,\, z \right]$ & {\ttfamily 1,17} \\ \mpdash{3}
+2 & $\left[ - y,\, x,\, z \right]$ & {\ttfamily 2,18} \\ \mpdash{3}
+3 & $\left[ y,\, - x,\, z \right]$ & {\ttfamily 3,19} \\ \mpdash{3}
+4 & $\left[ x,\, - y,\, - z \right]$ & {\ttfamily 4,20} \\ \mpdash{3}
+5 & $\left[ - x,\, y,\, - z \right]$ & {\ttfamily 5,21} \\ \mpdash{3}
+6 & $\left[ - x,\, - y,\, z \right]$ & {\ttfamily 6,22} \\ \mpdash{3}
+7 & $\left[ y,\, x,\, - z \right]$ & {\ttfamily 7,23} \\ \mpdash{3}
+8 & $\left[ - y,\, - x,\, - z \right]$ & {\ttfamily 8,24} \\ \mpdash{3}
+9 & $\left[ - x,\, - y,\, - z \right]$ & {\ttfamily 9,25} \\ \mpdash{3}
+10 & $\left[ y,\, - x,\, - z \right]$ & {\ttfamily 10,26} \\ \mpdash{3}
+11 & $\left[ - y,\, x,\, - z \right]$ & {\ttfamily 11,27} \\ \mpdash{3}
+12 & $\left[ - x,\, y,\, z \right]$ & {\ttfamily 12,28} \\ \mpdash{3}
+13 & $\left[ x,\, - y,\, z \right]$ & {\ttfamily 13,29} \\ \mpdash{3}
+14 & $\left[ x,\, y,\, - z \right]$ & {\ttfamily 14,30} \\ \mpdash{3}
+15 & $\left[ - y,\, - x,\, z \right]$ & {\ttfamily 15,31} \\ \mpdash{3}
+16 & $\left[ y,\, x,\, z \right]$ & {\ttfamily 16,32} \\
+\end{longtable}}
 
 \end{document}

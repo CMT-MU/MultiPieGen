@@ -1,4 +1,4 @@
-\documentclass[fleqn,10pt]{jsarticle}
+\documentclass[fleqn,9pt]{jsarticle}
 
 %%% package
 
@@ -14,15 +14,21 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{caption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage[dvipdfmx,bookmarks=true,bookmarksopen=true,colorlinks=true,pdfborder={0 0 0}]{hyperref}
 
 %%% layout setting
 
 \paperwidth=210truemm
 \paperheight=297truemm
-\textwidth=189.2truemm
-\textheight=269.2truemm
-\oddsidemargin=-15truemm
-\topmargin=-15truemm
+\textwidth=169.2truemm
+\textheight=249.2truemm
+\oddsidemargin=-5truemm
+\topmargin=-5truemm
 \footskip=7truemm
 
 %%% fixed
@@ -42,72 +48,100 @@
 
 \renewcommand{\tablename}{Table~}
 \renewcommand{\figurename}{Figure~}
-\begin{center}
-\renewcommand{\arraystretch}{1.0}
-\begin{longtable}{lllllll}
-\caption{Point group information.}
- \\
- \hline \hline
-ID & tag &  & Sch\"onflies & international & setting & crystal \\ \hline \endfirsthead
 
-\multicolumn{6}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-ID & tag &  & Sch\"onflies & international & setting & crystal \\ \hline \endhead
+%%% MultiPieGen style
+\definecolor{mpmain}{HTML}{1F4E79}
+\definecolor{mpsub}{HTML}{2E75B6}
+\definecolor{mplight}{HTML}{EAF1F8}
+\definecolor{mprow}{HTML}{F4F6F9}
+\definecolor{mpgroup}{HTML}{DCE6F1}
+\definecolor{mpgray}{HTML}{666666}
+\hypersetup{linkcolor=mpsub,urlcolor=mpsub}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTpost}{6pt}
+\setlength{\tabcolsep}{5pt}
+\captionsetup{font=small,labelformat=empty}
+\setcounter{LTchunksize}{4}
+\newcounter{mpbm}
+\newsavebox{\mphead}
+% dotted line between rows (\mpdash{number of columns}, or \mpdashsep{space above and below}{number of columns}): a zero-height row filled with pieces
+% of 20bp, each drawn as one dashed stroke (dashes drawn one by one, as by arydshln, make the PDFs several times
+% larger). The dots are in @{...}, since the cell itself is boxed to its natural width.
+\makeatletter
+\newcommand{\mpdots}{\@arstrut\xleaders\hbox to 20bp{\raise\ht\@arstrutbox\hbox{%
+\special{pdf:content 0.46 G 0.4 w [1 1.5] 0 d 0 0 m 20 0 l S}}\hss}\hskip\z@\@plus1filll}
+\newcommand{\mpdash}[1]{\mpdashsep{0pt}{#1}}
+\newcommand{\mpdashsep}[2]{\noalign{\vskip#1}\multicolumn{#2}{@{}l@{\mpdots}}{}\\
+\noalign{\nobreak\vskip\dimexpr#1-\ht\@arstrutbox-\dp\@arstrutbox\relax}}
+\makeatother
 
- \hline \hline
-\multicolumn{6}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{6}{r}{} \\ \endlastfoot
-
+\pdfbookmark[0]{Group information}{top}
+\noindent\colorbox{mpmain}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{3pt}%
+{\color{white}\Large\bfseries Point groups}\hfill{\color{white}\large MultiPieGen}\\[3pt]
+{\color{mplight}\large Group information}\vspace{3pt}}}
+\par\vspace{6pt}
+\noindent\fcolorbox{mpsub!60}{mplight}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\vspace{2pt}The crystallographic point groups, with the extra settings (tag ending in -1) and the complex groups (tag ending in -c): tag, ID, Sch\"onflies and international symbols, setting, and crystal system. Rules separate the crystal systems.\hfill\href{https://cmt-mu.github.io/MultiPieGen/src/info_pdf.html}{list of the PDFs\,$\rightarrow$}\vspace{2pt}}}
+\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.1}
+\par\addvspace{12pt}
+\begin{longtable}[l]{lllllll}
+\toprule
+\rowcolor{white}{\bfseries ID} & {\bfseries tag} &  & {\bfseries Sch\"onflies} & {\bfseries international} & {\bfseries setting} & {\bfseries crystal} \\ \midrule \endfirsthead
+\multicolumn{7}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries ID} & {\bfseries tag} &  & {\bfseries Sch\"onflies} & {\bfseries international} & {\bfseries setting} & {\bfseries crystal} \\ \midrule \endhead
+\midrule \multicolumn{7}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
 \texttt{1} & \texttt{C1} & \texttt{PG:1} & $C_{\rm 1}$ & $1$ &  & triclinic \\
-\texttt{2} & \texttt{Ci} & \texttt{PG:2} & $C_{\rm i}$ & $\bar{1}$ &  & triclinic \\ \hline
+\texttt{2} & \texttt{Ci} & \texttt{PG:2} & $C_{\rm i}$ & $\bar{1}$ &  & triclinic \\ \midrule
 \texttt{3} & \texttt{C2} & \texttt{PG:3} & $C_{\rm 2}$ & $2$ & b-axis & monoclinic \\
 \texttt{4} & \texttt{Cs} & \texttt{PG:4} & $C_{\rm s}$ & $m$ & b-axis & monoclinic \\
-\texttt{5} & \texttt{C2h} & \texttt{PG:5} & $C_{\rm 2h}$ & $2/m$ & b-axis & monoclinic \\ \hline
+\texttt{5} & \texttt{C2h} & \texttt{PG:5} & $C_{\rm 2h}$ & $2/m$ & b-axis & monoclinic \\ \midrule
 \texttt{6} & \texttt{D2} & \texttt{PG:6} & $D_{\rm 2}$ & $222$ &  & orthorhombic \\
 \texttt{7} & \texttt{C2v} & \texttt{PG:7} & $C_{\rm 2v}$ & $mm2$ &  & orthorhombic \\
-\texttt{8} & \texttt{D2h} & \texttt{PG:8} & $D_{\rm 2h}$ & $mmm$ &  & orthorhombic \\ \hline
+\texttt{8} & \texttt{D2h} & \texttt{PG:8} & $D_{\rm 2h}$ & $mmm$ &  & orthorhombic \\ \midrule
 \texttt{9} & \texttt{C4} & \texttt{PG:9} & $C_{\rm 4}$ & $4$ &  & tetragonal \\
 \texttt{10} & \texttt{S4} & \texttt{PG:10} & $S_{\rm 4}$ & $\bar{4}$ &  & tetragonal \\
 \texttt{11} & \texttt{C4h} & \texttt{PG:11} & $C_{\rm 4h}$ & $4/m$ &  & tetragonal \\
 \texttt{12} & \texttt{D4} & \texttt{PG:12} & $D_{\rm 4}$ & $422$ &  & tetragonal \\
 \texttt{13} & \texttt{C4v} & \texttt{PG:13} & $C_{\rm 4v}$ & $4mm$ &  & tetragonal \\
 \texttt{14} & \texttt{D2d} & \texttt{PG:14} & $D_{\rm 2d}$ & $\bar{4}2m$ & -42m & tetragonal \\
-\texttt{15} & \texttt{D4h} & \texttt{PG:15} & $D_{\rm 4h}$ & $4/mmm$ &  & tetragonal \\ \hline
+\texttt{15} & \texttt{D4h} & \texttt{PG:15} & $D_{\rm 4h}$ & $4/mmm$ &  & tetragonal \\ \midrule
 \texttt{16} & \texttt{C3} & \texttt{PG:16} & $C_{\rm 3}$ & $3$ &  & trigonal \\
 \texttt{17} & \texttt{C3i} & \texttt{PG:17} & $C_{\rm 3i}$ & $\bar{3}$ &  & trigonal \\
 \texttt{18} & \texttt{D3} & \texttt{PG:18} & $D_{\rm 3}$ & $32$ & 321 & trigonal \\
 \texttt{19} & \texttt{C3v} & \texttt{PG:19} & $C_{\rm 3v}$ & $3m$ & 3m1 & trigonal \\
-\texttt{20} & \texttt{D3d} & \texttt{PG:20} & $D_{\rm 3d}$ & $\bar{3}m$ & -3m1 & trigonal \\ \hline
+\texttt{20} & \texttt{D3d} & \texttt{PG:20} & $D_{\rm 3d}$ & $\bar{3}m$ & -3m1 & trigonal \\ \midrule
 \texttt{21} & \texttt{C6} & \texttt{PG:21} & $C_{\rm 6}$ & $6$ &  & hexagonal \\
 \texttt{22} & \texttt{C3h} & \texttt{PG:22} & $C_{\rm 3h}$ & $\bar{6}$ &  & hexagonal \\
 \texttt{23} & \texttt{C6h} & \texttt{PG:23} & $C_{\rm 6h}$ & $6/m$ &  & hexagonal \\
 \texttt{24} & \texttt{D6} & \texttt{PG:24} & $D_{\rm 6}$ & $622$ &  & hexagonal \\
 \texttt{25} & \texttt{C6v} & \texttt{PG:25} & $C_{\rm 6v}$ & $6mm$ &  & hexagonal \\
 \texttt{26} & \texttt{D3h} & \texttt{PG:26} & $D_{\rm 3h}$ & $\bar{6}m2$ & -6m2 & hexagonal \\
-\texttt{27} & \texttt{D6h} & \texttt{PG:27} & $D_{\rm 6h}$ & $6/mmm$ &  & hexagonal \\ \hline
+\texttt{27} & \texttt{D6h} & \texttt{PG:27} & $D_{\rm 6h}$ & $6/mmm$ &  & hexagonal \\ \midrule
 \texttt{28} & \texttt{T} & \texttt{PG:28} & $T_{\rm }$ & $23$ &  & cubic \\
 \texttt{29} & \texttt{Th} & \texttt{PG:29} & $T_{\rm h}$ & $m\bar{3}$ &  & cubic \\
 \texttt{30} & \texttt{O} & \texttt{PG:30} & $O_{\rm }$ & $432$ &  & cubic \\
 \texttt{31} & \texttt{Td} & \texttt{PG:31} & $T_{\rm d}$ & $\bar{4}3m$ &  & cubic \\
-\texttt{32} & \texttt{Oh} & \texttt{PG:32} & $O_{\rm h}$ & $m\bar{3}m$ &  & cubic \\ \hline
-\texttt{33} & \texttt{D2d-1} & \texttt{PG:33} & $D_{\rm 2d}(1)$ & $\bar{4}2m$ & -4m2 & tetragonal \\ \hline
+\texttt{32} & \texttt{Oh} & \texttt{PG:32} & $O_{\rm h}$ & $m\bar{3}m$ &  & cubic \\ \midrule
+\texttt{33} & \texttt{D2d-1} & \texttt{PG:33} & $D_{\rm 2d}(1)$ & $\bar{4}2m$ & -4m2 & tetragonal \\ \midrule
 \texttt{34} & \texttt{D3-1} & \texttt{PG:34} & $D_{\rm 3}(1)$ & $32$ & 312 & trigonal \\
 \texttt{35} & \texttt{C3v-1} & \texttt{PG:35} & $C_{\rm 3v}(1)$ & $3m$ & 31m & trigonal \\
-\texttt{36} & \texttt{D3d-1} & \texttt{PG:36} & $D_{\rm 3d}(1)$ & $\bar{3}m$ & -31m & trigonal \\ \hline
-\texttt{37} & \texttt{D3h-1} & \texttt{PG:37} & $D_{\rm 3h}(1)$ & $\bar{6}m2$ & -62m & hexagonal \\ \hline
+\texttt{36} & \texttt{D3d-1} & \texttt{PG:36} & $D_{\rm 3d}(1)$ & $\bar{3}m$ & -31m & trigonal \\ \midrule
+\texttt{37} & \texttt{D3h-1} & \texttt{PG:37} & $D_{\rm 3h}(1)$ & $\bar{6}m2$ & -62m & hexagonal \\ \midrule
 \texttt{38} & \texttt{C4-c} & \texttt{PG:38} & $C_{\rm 4}(c)$ & $4$ &  & tetragonal \\
 \texttt{39} & \texttt{S4-c} & \texttt{PG:39} & $S_{\rm 4}(c)$ & $\bar{4}$ &  & tetragonal \\
-\texttt{40} & \texttt{C4h-c} & \texttt{PG:40} & $C_{\rm 4h}(c)$ & $4/m$ &  & tetragonal \\ \hline
+\texttt{40} & \texttt{C4h-c} & \texttt{PG:40} & $C_{\rm 4h}(c)$ & $4/m$ &  & tetragonal \\ \midrule
 \texttt{41} & \texttt{C3-c} & \texttt{PG:41} & $C_{\rm 3}(c)$ & $3$ &  & trigonal \\
-\texttt{42} & \texttt{C3i-c} & \texttt{PG:42} & $C_{\rm 3i}(c)$ & $\bar{3}$ &  & trigonal \\ \hline
+\texttt{42} & \texttt{C3i-c} & \texttt{PG:42} & $C_{\rm 3i}(c)$ & $\bar{3}$ &  & trigonal \\ \midrule
 \texttt{43} & \texttt{C6-c} & \texttt{PG:43} & $C_{\rm 6}(c)$ & $6$ &  & hexagonal \\
 \texttt{44} & \texttt{C3h-c} & \texttt{PG:44} & $C_{\rm 3h}(c)$ & $\bar{6}$ &  & hexagonal \\
-\texttt{45} & \texttt{C6h-c} & \texttt{PG:45} & $C_{\rm 6h}(c)$ & $6/m$ &  & hexagonal \\ \hline
+\texttt{45} & \texttt{C6h-c} & \texttt{PG:45} & $C_{\rm 6h}(c)$ & $6/m$ &  & hexagonal \\ \midrule
 \texttt{46} & \texttt{T-c} & \texttt{PG:46} & $T_{\rm }(c)$ & $23$ &  & cubic \\
 \texttt{47} & \texttt{Th-c} & \texttt{PG:47} & $T_{\rm h}(c)$ & $m\bar{3}$ &  & cubic \\
-\end{longtable}
-\end{center}
+\end{longtable}}
 
 \end{document}

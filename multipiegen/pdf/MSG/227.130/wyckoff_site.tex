@@ -1,4 +1,4 @@
-\documentclass[fleqn,8pt]{jsarticle}
+\documentclass[fleqn,9pt]{jsarticle}
 
 %%% package
 
@@ -14,15 +14,21 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{caption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage[dvipdfmx,bookmarks=true,bookmarksopen=true,colorlinks=true,pdfborder={0 0 0}]{hyperref}
 
 %%% layout setting
 
 \paperwidth=210truemm
 \paperheight=297truemm
-\textwidth=189.2truemm
-\textheight=269.2truemm
-\oddsidemargin=-15truemm
-\topmargin=-15truemm
+\textwidth=169.2truemm
+\textheight=249.2truemm
+\oddsidemargin=-5truemm
+\topmargin=-5truemm
 \footskip=7truemm
 
 %%% fixed
@@ -42,683 +48,582 @@
 
 \renewcommand{\tablename}{Table~}
 \renewcommand{\figurename}{Figure~}
-\begin{center}
-\LARGE
-MSG No. 227.130\quad$Fd'\bar{3}'m$\quad[ Type III, cubic ]
-\end{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 8a}, site symmetry: {\tt -43m}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
 
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
+%%% MultiPieGen style
+\definecolor{mpmain}{HTML}{1F4E79}
+\definecolor{mpsub}{HTML}{2E75B6}
+\definecolor{mplight}{HTML}{EAF1F8}
+\definecolor{mprow}{HTML}{F4F6F9}
+\definecolor{mpgroup}{HTML}{DCE6F1}
+\definecolor{mpgray}{HTML}{666666}
+\hypersetup{linkcolor=mpsub,urlcolor=mpsub}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTpost}{6pt}
+\setlength{\tabcolsep}{5pt}
+\captionsetup{font=small,labelformat=empty}
+\setcounter{LTchunksize}{4}
+\newcounter{mpbm}
+\newsavebox{\mphead}
+% dotted line between rows (\mpdash{number of columns}, or \mpdashsep{space above and below}{number of columns}): a zero-height row filled with pieces
+% of 20bp, each drawn as one dashed stroke (dashes drawn one by one, as by arydshln, make the PDFs several times
+% larger). The dots are in @{...}, since the cell itself is boxed to its natural width.
+\makeatletter
+\newcommand{\mpdots}{\@arstrut\xleaders\hbox to 20bp{\raise\ht\@arstrutbox\hbox{%
+\special{pdf:content 0.46 G 0.4 w [1 1.5] 0 d 0 0 m 20 0 l S}}\hss}\hskip\z@\@plus1filll}
+\newcommand{\mpdash}[1]{\mpdashsep{0pt}{#1}}
+\newcommand{\mpdashsep}[2]{\noalign{\vskip#1}\multicolumn{#2}{@{}l@{\mpdots}}{}\\
+\noalign{\nobreak\vskip\dimexpr#1-\ht\@arstrutbox-\dp\@arstrutbox\relax}}
+\makeatother
 
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ \frac{1}{8},\, \frac{1}{8},\, \frac{1}{8} \right]$ & {\tt [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]} \\ \hline
-2 & $\left[ \frac{3}{8},\, \frac{7}{8},\, \frac{3}{8} \right]$ & {\tt [25,30,35,39,43,48,74,75,79,88,92,93,128,130,132,133,137,138,172,173,177,182,190,191]} \\ \hline
-3 & $\left[ \frac{3}{8},\, \frac{3}{8},\, \frac{7}{8} \right]$ & {\tt [26,27,31,40,44,45,73,78,83,87,91,96,124,125,129,134,142,143,176,178,180,181,185,186]} \\ \hline
-4 & $\left[ \frac{7}{8},\, \frac{3}{8},\, \frac{3}{8} \right]$ & {\tt [28,29,33,38,46,47,80,82,84,85,89,90,122,123,127,136,140,141,169,174,179,183,187,192]} \\ \hline
-5 & $\left[ \frac{7}{8},\, \frac{7}{8},\, \frac{7}{8} \right]$ & {\tt [32,34,36,37,41,42,76,77,81,86,94,95,121,126,131,135,139,144,170,171,175,184,188,189]} \\ \hline
-6 & $\left[ \frac{1}{8},\, \frac{5}{8},\, \frac{5}{8} \right]$ & {\tt [49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72]} \\ \hline
-7 & $\left[ \frac{5}{8},\, \frac{1}{8},\, \frac{5}{8} \right]$ & {\tt [97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120]} \\ \hline
-8 & $\left[ \frac{5}{8},\, \frac{5}{8},\, \frac{1}{8} \right]$ & {\tt [145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 8b}, site symmetry: {\tt -43m}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ \frac{3}{8},\, \frac{3}{8},\, \frac{3}{8} \right]$ & {\tt [1,5,6,20,22,24,50,58,59,64,65,69,99,103,108,109,114,119,148,152,153,158,159,163]} \\ \hline
-2 & $\left[ \frac{3}{8},\, \frac{7}{8},\, \frac{7}{8} \right]$ & {\tt [2,10,11,16,17,21,49,53,54,68,70,72,100,104,105,110,111,115,147,151,156,157,162,167]} \\ \hline
-3 & $\left[ \frac{7}{8},\, \frac{3}{8},\, \frac{7}{8} \right]$ & {\tt [3,7,12,13,18,23,52,56,57,62,63,67,97,101,102,116,118,120,146,154,155,160,161,165]} \\ \hline
-4 & $\left[ \frac{7}{8},\, \frac{7}{8},\, \frac{3}{8} \right]$ & {\tt [4,8,9,14,15,19,51,55,60,61,66,71,98,106,107,112,113,117,145,149,150,164,166,168]} \\ \hline
-5 & $\left[ \frac{5}{8},\, \frac{5}{8},\, \frac{5}{8} \right]$ & {\tt [25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48]} \\ \hline
-6 & $\left[ \frac{5}{8},\, \frac{1}{8},\, \frac{1}{8} \right]$ & {\tt [73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96]} \\ \hline
-7 & $\left[ \frac{1}{8},\, \frac{5}{8},\, \frac{1}{8} \right]$ & {\tt [121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144]} \\ \hline
-8 & $\left[ \frac{1}{8},\, \frac{1}{8},\, \frac{5}{8} \right]$ & {\tt [169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 16c}, site symmetry: {\tt .-3'm}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, 0 \right]$ & {\tt [1,5,6,20,22,24,32,34,36,37,41,42]} \\ \hline
-2 & $\left[ 0,\, \frac{1}{4},\, \frac{1}{4} \right]$ & {\tt [2,10,11,16,17,21,28,29,33,38,46,47]} \\ \hline
-3 & $\left[ \frac{1}{4},\, 0,\, \frac{1}{4} \right]$ & {\tt [3,7,12,13,18,23,25,30,35,39,43,48]} \\ \hline
-4 & $\left[ \frac{1}{4},\, \frac{1}{4},\, 0 \right]$ & {\tt [4,8,9,14,15,19,26,27,31,40,44,45]} \\ \hline
-5 & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [49,53,54,68,70,72,80,82,84,85,89,90]} \\ \hline
-6 & $\left[ 0,\, \frac{3}{4},\, \frac{3}{4} \right]$ & {\tt [50,58,59,64,65,69,76,77,81,86,94,95]} \\ \hline
-7 & $\left[ \frac{1}{4},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [51,55,60,61,66,71,73,78,83,87,91,96]} \\ \hline
-8 & $\left[ \frac{1}{4},\, \frac{3}{4},\, \frac{1}{2} \right]$ & {\tt [52,56,57,62,63,67,74,75,79,88,92,93]} \\ \hline
-9 & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} \right]$ & {\tt [97,101,102,116,118,120,128,130,132,133,137,138]} \\ \hline
-10 & $\left[ \frac{1}{2},\, \frac{1}{4},\, \frac{3}{4} \right]$ & {\tt [98,106,107,112,113,117,124,125,129,134,142,143]} \\ \hline
-11 & $\left[ \frac{3}{4},\, 0,\, \frac{3}{4} \right]$ & {\tt [99,103,108,109,114,119,121,126,131,135,139,144]} \\ \hline
-12 & $\left[ \frac{3}{4},\, \frac{1}{4},\, \frac{1}{2} \right]$ & {\tt [100,104,105,110,111,115,122,123,127,136,140,141]} \\ \hline
-13 & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\tt [145,149,150,164,166,168,176,178,180,181,185,186]} \\ \hline
-14 & $\left[ \frac{1}{2},\, \frac{3}{4},\, \frac{1}{4} \right]$ & {\tt [146,154,155,160,161,165,172,173,177,182,190,191]} \\ \hline
-15 & $\left[ \frac{3}{4},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [147,151,156,157,162,167,169,174,179,183,187,192]} \\ \hline
-16 & $\left[ \frac{3}{4},\, \frac{3}{4},\, 0 \right]$ & {\tt [148,152,153,158,159,163,170,171,175,184,188,189]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 16d}, site symmetry: {\tt .-3'm}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [1,5,6,20,22,24,32,34,36,37,41,42]} \\ \hline
-2 & $\left[ \frac{1}{2},\, \frac{3}{4},\, \frac{3}{4} \right]$ & {\tt [2,10,11,16,17,21,28,29,33,38,46,47]} \\ \hline
-3 & $\left[ \frac{3}{4},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [3,7,12,13,18,23,25,30,35,39,43,48]} \\ \hline
-4 & $\left[ \frac{3}{4},\, \frac{3}{4},\, \frac{1}{2} \right]$ & {\tt [4,8,9,14,15,19,26,27,31,40,44,45]} \\ \hline
-5 & $\left[ \frac{1}{2},\, 0,\, 0 \right]$ & {\tt [49,53,54,68,70,72,80,82,84,85,89,90]} \\ \hline
-6 & $\left[ \frac{1}{2},\, \frac{1}{4},\, \frac{1}{4} \right]$ & {\tt [50,58,59,64,65,69,76,77,81,86,94,95]} \\ \hline
-7 & $\left[ \frac{3}{4},\, 0,\, \frac{1}{4} \right]$ & {\tt [51,55,60,61,66,71,73,78,83,87,91,96]} \\ \hline
-8 & $\left[ \frac{3}{4},\, \frac{1}{4},\, 0 \right]$ & {\tt [52,56,57,62,63,67,74,75,79,88,92,93]} \\ \hline
-9 & $\left[ 0,\, \frac{1}{2},\, 0 \right]$ & {\tt [97,101,102,116,118,120,128,130,132,133,137,138]} \\ \hline
-10 & $\left[ 0,\, \frac{3}{4},\, \frac{1}{4} \right]$ & {\tt [98,106,107,112,113,117,124,125,129,134,142,143]} \\ \hline
-11 & $\left[ \frac{1}{4},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [99,103,108,109,114,119,121,126,131,135,139,144]} \\ \hline
-12 & $\left[ \frac{1}{4},\, \frac{3}{4},\, 0 \right]$ & {\tt [100,104,105,110,111,115,122,123,127,136,140,141]} \\ \hline
-13 & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\tt [145,149,150,164,166,168,176,178,180,181,185,186]} \\ \hline
-14 & $\left[ 0,\, \frac{1}{4},\, \frac{3}{4} \right]$ & {\tt [146,154,155,160,161,165,172,173,177,182,190,191]} \\ \hline
-15 & $\left[ \frac{1}{4},\, 0,\, \frac{3}{4} \right]$ & {\tt [147,151,156,157,162,167,169,174,179,183,187,192]} \\ \hline
-16 & $\left[ \frac{1}{4},\, \frac{1}{4},\, \frac{1}{2} \right]$ & {\tt [148,152,153,158,159,163,170,171,175,184,188,189]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 32e}, site symmetry: {\tt .3m}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, x,\, x \right]$ & {\tt [1,5,6,20,22,24]} \\ \hline
-2 & $\left[ x,\, \frac{1}{4} - x,\, \frac{1}{4} - x \right]$ & {\tt [2,10,11,16,17,21]} \\ \hline
-3 & $\left[ \frac{1}{4} - x,\, x,\, \frac{1}{4} - x \right]$ & {\tt [3,7,12,13,18,23]} \\ \hline
-4 & $\left[ \frac{1}{4} - x,\, \frac{1}{4} - x,\, x \right]$ & {\tt [4,8,9,14,15,19]} \\ \hline
-5 & $\left[ x + \frac{1}{4},\, - x,\, x + \frac{1}{4} \right]$ & {\tt [25,30,35,39,43,48]} \\ \hline
-6 & $\left[ x + \frac{1}{4},\, x + \frac{1}{4},\, - x \right]$ & {\tt [26,27,31,40,44,45]} \\ \hline
-7 & $\left[ - x,\, x + \frac{1}{4},\, x + \frac{1}{4} \right]$ & {\tt [28,29,33,38,46,47]} \\ \hline
-8 & $\left[ - x,\, - x,\, - x \right]$ & {\tt [32,34,36,37,41,42]} \\ \hline
-9 & $\left[ x,\, x + \frac{1}{2},\, x + \frac{1}{2} \right]$ & {\tt [49,53,54,68,70,72]} \\ \hline
-10 & $\left[ x,\, \frac{3}{4} - x,\, \frac{3}{4} - x \right]$ & {\tt [50,58,59,64,65,69]} \\ \hline
-11 & $\left[ \frac{1}{4} - x,\, x + \frac{1}{2},\, \frac{3}{4} - x \right]$ & {\tt [51,55,60,61,66,71]} \\ \hline
-12 & $\left[ \frac{1}{4} - x,\, \frac{3}{4} - x,\, x + \frac{1}{2} \right]$ & {\tt [52,56,57,62,63,67]} \\ \hline
-13 & $\left[ x + \frac{1}{4},\, \frac{1}{2} - x,\, x + \frac{3}{4} \right]$ & {\tt [73,78,83,87,91,96]} \\ \hline
-14 & $\left[ x + \frac{1}{4},\, x + \frac{3}{4},\, \frac{1}{2} - x \right]$ & {\tt [74,75,79,88,92,93]} \\ \hline
-15 & $\left[ - x,\, x + \frac{3}{4},\, x + \frac{3}{4} \right]$ & {\tt [76,77,81,86,94,95]} \\ \hline
-16 & $\left[ - x,\, \frac{1}{2} - x,\, \frac{1}{2} - x \right]$ & {\tt [80,82,84,85,89,90]} \\ \hline
-17 & $\left[ x + \frac{1}{2},\, x,\, x + \frac{1}{2} \right]$ & {\tt [97,101,102,116,118,120]} \\ \hline
-18 & $\left[ x + \frac{1}{2},\, \frac{1}{4} - x,\, \frac{3}{4} - x \right]$ & {\tt [98,106,107,112,113,117]} \\ \hline
-19 & $\left[ \frac{3}{4} - x,\, x,\, \frac{3}{4} - x \right]$ & {\tt [99,103,108,109,114,119]} \\ \hline
-20 & $\left[ \frac{3}{4} - x,\, \frac{1}{4} - x,\, x + \frac{1}{2} \right]$ & {\tt [100,104,105,110,111,115]} \\ \hline
-21 & $\left[ x + \frac{3}{4},\, - x,\, x + \frac{3}{4} \right]$ & {\tt [121,126,131,135,139,144]} \\ \hline
-22 & $\left[ x + \frac{3}{4},\, x + \frac{1}{4},\, \frac{1}{2} - x \right]$ & {\tt [122,123,127,136,140,141]} \\ \hline
-23 & $\left[ \frac{1}{2} - x,\, x + \frac{1}{4},\, x + \frac{3}{4} \right]$ & {\tt [124,125,129,134,142,143]} \\ \hline
-24 & $\left[ \frac{1}{2} - x,\, - x,\, \frac{1}{2} - x \right]$ & {\tt [128,130,132,133,137,138]} \\ \hline
-25 & $\left[ x + \frac{1}{2},\, x + \frac{1}{2},\, x \right]$ & {\tt [145,149,150,164,166,168]} \\ \hline
-26 & $\left[ x + \frac{1}{2},\, \frac{3}{4} - x,\, \frac{1}{4} - x \right]$ & {\tt [146,154,155,160,161,165]} \\ \hline
-27 & $\left[ \frac{3}{4} - x,\, x + \frac{1}{2},\, \frac{1}{4} - x \right]$ & {\tt [147,151,156,157,162,167]} \\ \hline
-28 & $\left[ \frac{3}{4} - x,\, \frac{3}{4} - x,\, x \right]$ & {\tt [148,152,153,158,159,163]} \\ \hline
-29 & $\left[ x + \frac{3}{4},\, \frac{1}{2} - x,\, x + \frac{1}{4} \right]$ & {\tt [169,174,179,183,187,192]} \\ \hline
-30 & $\left[ x + \frac{3}{4},\, x + \frac{3}{4},\, - x \right]$ & {\tt [170,171,175,184,188,189]} \\ \hline
-31 & $\left[ \frac{1}{2} - x,\, x + \frac{3}{4},\, x + \frac{1}{4} \right]$ & {\tt [172,173,177,182,190,191]} \\ \hline
-32 & $\left[ \frac{1}{2} - x,\, \frac{1}{2} - x,\, - x \right]$ & {\tt [176,178,180,181,185,186]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 48f}, site symmetry: {\tt 2.mm}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, \frac{1}{8},\, \frac{1}{8} \right]$ & {\tt [1,2,21,22]} \\ \hline
-2 & $\left[ \frac{1}{4} - x,\, \frac{1}{8},\, \frac{1}{8} \right]$ & {\tt [3,4,13,14]} \\ \hline
-3 & $\left[ \frac{1}{8},\, x,\, \frac{1}{8} \right]$ & {\tt [5,12,18,20]} \\ \hline
-4 & $\left[ \frac{1}{8},\, \frac{1}{8},\, x \right]$ & {\tt [6,9,15,24]} \\ \hline
-5 & $\left[ \frac{1}{8},\, \frac{1}{8},\, \frac{1}{4} - x \right]$ & {\tt [7,11,16,23]} \\ \hline
-6 & $\left[ \frac{1}{8},\, \frac{1}{4} - x,\, \frac{1}{8} \right]$ & {\tt [8,10,17,19]} \\ \hline
-7 & $\left[ x + \frac{1}{4},\, \frac{7}{8},\, \frac{3}{8} \right]$ & {\tt [25,39,74,88]} \\ \hline
-8 & $\left[ x + \frac{1}{4},\, \frac{3}{8},\, \frac{7}{8} \right]$ & {\tt [26,40,73,87]} \\ \hline
-9 & $\left[ \frac{3}{8},\, \frac{3}{8},\, - x \right]$ & {\tt [27,45,180,186]} \\ \hline
-10 & $\left[ \frac{7}{8},\, \frac{3}{8},\, x + \frac{1}{4} \right]$ & {\tt [28,47,179,187]} \\ \hline
-11 & $\left[ \frac{7}{8},\, x + \frac{1}{4},\, \frac{3}{8} \right]$ & {\tt [29,46,127,140]} \\ \hline
-12 & $\left[ \frac{3}{8},\, - x,\, \frac{3}{8} \right]$ & {\tt [30,48,128,137]} \\ \hline
-13 & $\left[ \frac{3}{8},\, x + \frac{1}{4},\, \frac{7}{8} \right]$ & {\tt [31,44,125,142]} \\ \hline
-14 & $\left[ \frac{7}{8},\, - x,\, \frac{7}{8} \right]$ & {\tt [32,41,126,144]} \\ \hline
-15 & $\left[ - x,\, \frac{3}{8},\, \frac{3}{8} \right]$ & {\tt [33,38,82,85]} \\ \hline
-16 & $\left[ - x,\, \frac{7}{8},\, \frac{7}{8} \right]$ & {\tt [34,37,81,86]} \\ \hline
-17 & $\left[ \frac{3}{8},\, \frac{7}{8},\, x + \frac{1}{4} \right]$ & {\tt [35,43,172,191]} \\ \hline
-18 & $\left[ \frac{7}{8},\, \frac{7}{8},\, - x \right]$ & {\tt [36,42,171,189]} \\ \hline
-19 & $\left[ x,\, \frac{5}{8},\, \frac{5}{8} \right]$ & {\tt [49,50,69,70]} \\ \hline
-20 & $\left[ \frac{1}{4} - x,\, \frac{5}{8},\, \frac{5}{8} \right]$ & {\tt [51,52,61,62]} \\ \hline
-21 & $\left[ \frac{1}{8},\, x + \frac{1}{2},\, \frac{5}{8} \right]$ & {\tt [53,60,66,68]} \\ \hline
-22 & $\left[ \frac{1}{8},\, \frac{5}{8},\, x + \frac{1}{2} \right]$ & {\tt [54,57,63,72]} \\ \hline
-23 & $\left[ \frac{1}{8},\, \frac{5}{8},\, \frac{3}{4} - x \right]$ & {\tt [55,59,64,71]} \\ \hline
-24 & $\left[ \frac{1}{8},\, \frac{3}{4} - x,\, \frac{5}{8} \right]$ & {\tt [56,58,65,67]} \\ \hline
-25 & $\left[ \frac{3}{8},\, \frac{7}{8},\, \frac{1}{2} - x \right]$ & {\tt [75,93,132,138]} \\ \hline
-26 & $\left[ \frac{7}{8},\, \frac{7}{8},\, x + \frac{3}{4} \right]$ & {\tt [76,95,131,139]} \\ \hline
-27 & $\left[ \frac{7}{8},\, x + \frac{3}{4},\, \frac{7}{8} \right]$ & {\tt [77,94,175,188]} \\ \hline
-28 & $\left[ \frac{3}{8},\, \frac{1}{2} - x,\, \frac{7}{8} \right]$ & {\tt [78,96,176,185]} \\ \hline
-29 & $\left[ \frac{3}{8},\, x + \frac{3}{4},\, \frac{3}{8} \right]$ & {\tt [79,92,173,190]} \\ \hline
-30 & $\left[ \frac{7}{8},\, \frac{1}{2} - x,\, \frac{3}{8} \right]$ & {\tt [80,89,174,192]} \\ \hline
-31 & $\left[ \frac{3}{8},\, \frac{3}{8},\, x + \frac{3}{4} \right]$ & {\tt [83,91,124,143]} \\ \hline
-32 & $\left[ \frac{7}{8},\, \frac{3}{8},\, \frac{1}{2} - x \right]$ & {\tt [84,90,123,141]} \\ \hline
-33 & $\left[ x + \frac{1}{2},\, \frac{1}{8},\, \frac{5}{8} \right]$ & {\tt [97,98,117,118]} \\ \hline
-34 & $\left[ \frac{3}{4} - x,\, \frac{1}{8},\, \frac{5}{8} \right]$ & {\tt [99,100,109,110]} \\ \hline
-35 & $\left[ \frac{5}{8},\, x,\, \frac{5}{8} \right]$ & {\tt [101,108,114,116]} \\ \hline
-36 & $\left[ \frac{5}{8},\, \frac{1}{8},\, x + \frac{1}{2} \right]$ & {\tt [102,105,111,120]} \\ \hline
-37 & $\left[ \frac{5}{8},\, \frac{1}{8},\, \frac{3}{4} - x \right]$ & {\tt [103,107,112,119]} \\ \hline
-38 & $\left[ \frac{5}{8},\, \frac{1}{4} - x,\, \frac{5}{8} \right]$ & {\tt [104,106,113,115]} \\ \hline
-39 & $\left[ x + \frac{3}{4},\, \frac{7}{8},\, \frac{7}{8} \right]$ & {\tt [121,135,170,184]} \\ \hline
-40 & $\left[ x + \frac{3}{4},\, \frac{3}{8},\, \frac{3}{8} \right]$ & {\tt [122,136,169,183]} \\ \hline
-41 & $\left[ \frac{1}{2} - x,\, \frac{3}{8},\, \frac{7}{8} \right]$ & {\tt [129,134,178,181]} \\ \hline
-42 & $\left[ \frac{1}{2} - x,\, \frac{7}{8},\, \frac{3}{8} \right]$ & {\tt [130,133,177,182]} \\ \hline
-43 & $\left[ x + \frac{1}{2},\, \frac{5}{8},\, \frac{1}{8} \right]$ & {\tt [145,146,165,166]} \\ \hline
-44 & $\left[ \frac{3}{4} - x,\, \frac{5}{8},\, \frac{1}{8} \right]$ & {\tt [147,148,157,158]} \\ \hline
-45 & $\left[ \frac{5}{8},\, x + \frac{1}{2},\, \frac{1}{8} \right]$ & {\tt [149,156,162,164]} \\ \hline
-46 & $\left[ \frac{5}{8},\, \frac{5}{8},\, x \right]$ & {\tt [150,153,159,168]} \\ \hline
-47 & $\left[ \frac{5}{8},\, \frac{5}{8},\, \frac{1}{4} - x \right]$ & {\tt [151,155,160,167]} \\ \hline
-48 & $\left[ \frac{5}{8},\, \frac{3}{4} - x,\, \frac{1}{8} \right]$ & {\tt [152,154,161,163]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 96g}, site symmetry: {\tt ..m}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, x,\, z \right]$ & {\tt [1,20]} \\ \hline
-2 & $\left[ x,\, \frac{1}{4} - x,\, \frac{1}{4} - z \right]$ & {\tt [2,17]} \\ \hline
-3 & $\left[ \frac{1}{4} - x,\, x,\, \frac{1}{4} - z \right]$ & {\tt [3,18]} \\ \hline
-4 & $\left[ \frac{1}{4} - x,\, \frac{1}{4} - x,\, z \right]$ & {\tt [4,19]} \\ \hline
-5 & $\left[ z,\, x,\, x \right]$ & {\tt [5,24]} \\ \hline
-6 & $\left[ x,\, z,\, x \right]$ & {\tt [6,22]} \\ \hline
-7 & $\left[ \frac{1}{4} - x,\, z,\, \frac{1}{4} - x \right]$ & {\tt [7,13]} \\ \hline
-8 & $\left[ \frac{1}{4} - z,\, \frac{1}{4} - x,\, x \right]$ & {\tt [8,15]} \\ \hline
-9 & $\left[ \frac{1}{4} - x,\, \frac{1}{4} - z,\, x \right]$ & {\tt [9,14]} \\ \hline
-10 & $\left[ z,\, \frac{1}{4} - x,\, \frac{1}{4} - x \right]$ & {\tt [10,16]} \\ \hline
-11 & $\left[ x,\, \frac{1}{4} - z,\, \frac{1}{4} - x \right]$ & {\tt [11,21]} \\ \hline
-12 & $\left[ \frac{1}{4} - z,\, x,\, \frac{1}{4} - x \right]$ & {\tt [12,23]} \\ \hline
-13 & $\left[ x + \frac{1}{4},\, - z,\, x + \frac{1}{4} \right]$ & {\tt [25,43]} \\ \hline
-14 & $\left[ x + \frac{1}{4},\, z + \frac{1}{4},\, - x \right]$ & {\tt [26,45]} \\ \hline
-15 & $\left[ z + \frac{1}{4},\, x + \frac{1}{4},\, - x \right]$ & {\tt [27,44]} \\ \hline
-16 & $\left[ - z,\, x + \frac{1}{4},\, x + \frac{1}{4} \right]$ & {\tt [28,46]} \\ \hline
-17 & $\left[ - x,\, x + \frac{1}{4},\, z + \frac{1}{4} \right]$ & {\tt [29,38]} \\ \hline
-18 & $\left[ x + \frac{1}{4},\, - x,\, z + \frac{1}{4} \right]$ & {\tt [30,39]} \\ \hline
-19 & $\left[ x + \frac{1}{4},\, x + \frac{1}{4},\, - z \right]$ & {\tt [31,40]} \\ \hline
-20 & $\left[ - x,\, - x,\, - z \right]$ & {\tt [32,37]} \\ \hline
-21 & $\left[ - x,\, z + \frac{1}{4},\, x + \frac{1}{4} \right]$ & {\tt [33,47]} \\ \hline
-22 & $\left[ - x,\, - z,\, - x \right]$ & {\tt [34,42]} \\ \hline
-23 & $\left[ z + \frac{1}{4},\, - x,\, x + \frac{1}{4} \right]$ & {\tt [35,48]} \\ \hline
-24 & $\left[ - z,\, - x,\, - x \right]$ & {\tt [36,41]} \\ \hline
-25 & $\left[ x,\, x + \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [49,68]} \\ \hline
-26 & $\left[ x,\, \frac{3}{4} - x,\, \frac{3}{4} - z \right]$ & {\tt [50,65]} \\ \hline
-27 & $\left[ \frac{1}{4} - x,\, x + \frac{1}{2},\, \frac{3}{4} - z \right]$ & {\tt [51,66]} \\ \hline
-28 & $\left[ \frac{1}{4} - x,\, \frac{3}{4} - x,\, z + \frac{1}{2} \right]$ & {\tt [52,67]} \\ \hline
-29 & $\left[ z,\, x + \frac{1}{2},\, x + \frac{1}{2} \right]$ & {\tt [53,72]} \\ \hline
-30 & $\left[ x,\, z + \frac{1}{2},\, x + \frac{1}{2} \right]$ & {\tt [54,70]} \\ \hline
-31 & $\left[ \frac{1}{4} - x,\, z + \frac{1}{2},\, \frac{3}{4} - x \right]$ & {\tt [55,61]} \\ \hline
-32 & $\left[ \frac{1}{4} - z,\, \frac{3}{4} - x,\, x + \frac{1}{2} \right]$ & {\tt [56,63]} \\ \hline
-33 & $\left[ \frac{1}{4} - x,\, \frac{3}{4} - z,\, x + \frac{1}{2} \right]$ & {\tt [57,62]} \\ \hline
-34 & $\left[ z,\, \frac{3}{4} - x,\, \frac{3}{4} - x \right]$ & {\tt [58,64]} \\ \hline
-35 & $\left[ x,\, \frac{3}{4} - z,\, \frac{3}{4} - x \right]$ & {\tt [59,69]} \\ \hline
-36 & $\left[ \frac{1}{4} - z,\, x + \frac{1}{2},\, \frac{3}{4} - x \right]$ & {\tt [60,71]} \\ \hline
-37 & $\left[ x + \frac{1}{4},\, \frac{1}{2} - z,\, x + \frac{3}{4} \right]$ & {\tt [73,91]} \\ \hline
-38 & $\left[ x + \frac{1}{4},\, z + \frac{3}{4},\, \frac{1}{2} - x \right]$ & {\tt [74,93]} \\ \hline
-39 & $\left[ z + \frac{1}{4},\, x + \frac{3}{4},\, \frac{1}{2} - x \right]$ & {\tt [75,92]} \\ \hline
-40 & $\left[ - z,\, x + \frac{3}{4},\, x + \frac{3}{4} \right]$ & {\tt [76,94]} \\ \hline
-41 & $\left[ - x,\, x + \frac{3}{4},\, z + \frac{3}{4} \right]$ & {\tt [77,86]} \\ \hline
-42 & $\left[ x + \frac{1}{4},\, \frac{1}{2} - x,\, z + \frac{3}{4} \right]$ & {\tt [78,87]} \\ \hline
-43 & $\left[ x + \frac{1}{4},\, x + \frac{3}{4},\, \frac{1}{2} - z \right]$ & {\tt [79,88]} \\ \hline
-44 & $\left[ - x,\, \frac{1}{2} - x,\, \frac{1}{2} - z \right]$ & {\tt [80,85]} \\ \hline
-45 & $\left[ - x,\, z + \frac{3}{4},\, x + \frac{3}{4} \right]$ & {\tt [81,95]} \\ \hline
-46 & $\left[ - x,\, \frac{1}{2} - z,\, \frac{1}{2} - x \right]$ & {\tt [82,90]} \\ \hline
-47 & $\left[ z + \frac{1}{4},\, \frac{1}{2} - x,\, x + \frac{3}{4} \right]$ & {\tt [83,96]} \\ \hline
-48 & $\left[ - z,\, \frac{1}{2} - x,\, \frac{1}{2} - x \right]$ & {\tt [84,89]} \\ \hline
-49 & $\left[ x + \frac{1}{2},\, x,\, z + \frac{1}{2} \right]$ & {\tt [97,116]} \\ \hline
-50 & $\left[ x + \frac{1}{2},\, \frac{1}{4} - x,\, \frac{3}{4} - z \right]$ & {\tt [98,113]} \\ \hline
-51 & $\left[ \frac{3}{4} - x,\, x,\, \frac{3}{4} - z \right]$ & {\tt [99,114]} \\ \hline
-52 & $\left[ \frac{3}{4} - x,\, \frac{1}{4} - x,\, z + \frac{1}{2} \right]$ & {\tt [100,115]} \\ \hline
-53 & $\left[ z + \frac{1}{2},\, x,\, x + \frac{1}{2} \right]$ & {\tt [101,120]} \\ \hline
-54 & $\left[ x + \frac{1}{2},\, z,\, x + \frac{1}{2} \right]$ & {\tt [102,118]} \\ \hline
-55 & $\left[ \frac{3}{4} - x,\, z,\, \frac{3}{4} - x \right]$ & {\tt [103,109]} \\ \hline
-56 & $\left[ \frac{3}{4} - z,\, \frac{1}{4} - x,\, x + \frac{1}{2} \right]$ & {\tt [104,111]} \\ \hline
-57 & $\left[ \frac{3}{4} - x,\, \frac{1}{4} - z,\, x + \frac{1}{2} \right]$ & {\tt [105,110]} \\ \hline
-58 & $\left[ z + \frac{1}{2},\, \frac{1}{4} - x,\, \frac{3}{4} - x \right]$ & {\tt [106,112]} \\ \hline
-59 & $\left[ x + \frac{1}{2},\, \frac{1}{4} - z,\, \frac{3}{4} - x \right]$ & {\tt [107,117]} \\ \hline
-60 & $\left[ \frac{3}{4} - z,\, x,\, \frac{3}{4} - x \right]$ & {\tt [108,119]} \\ \hline
-61 & $\left[ x + \frac{3}{4},\, - z,\, x + \frac{3}{4} \right]$ & {\tt [121,139]} \\ \hline
-62 & $\left[ x + \frac{3}{4},\, z + \frac{1}{4},\, \frac{1}{2} - x \right]$ & {\tt [122,141]} \\ \hline
-63 & $\left[ z + \frac{3}{4},\, x + \frac{1}{4},\, \frac{1}{2} - x \right]$ & {\tt [123,140]} \\ \hline
-64 & $\left[ \frac{1}{2} - z,\, x + \frac{1}{4},\, x + \frac{3}{4} \right]$ & {\tt [124,142]} \\ \hline
-65 & $\left[ \frac{1}{2} - x,\, x + \frac{1}{4},\, z + \frac{3}{4} \right]$ & {\tt [125,134]} \\ \hline
-66 & $\left[ x + \frac{3}{4},\, - x,\, z + \frac{3}{4} \right]$ & {\tt [126,135]} \\ \hline
-67 & $\left[ x + \frac{3}{4},\, x + \frac{1}{4},\, \frac{1}{2} - z \right]$ & {\tt [127,136]} \\ \hline
-68 & $\left[ \frac{1}{2} - x,\, - x,\, \frac{1}{2} - z \right]$ & {\tt [128,133]} \\ \hline
-69 & $\left[ \frac{1}{2} - x,\, z + \frac{1}{4},\, x + \frac{3}{4} \right]$ & {\tt [129,143]} \\ \hline
-70 & $\left[ \frac{1}{2} - x,\, - z,\, \frac{1}{2} - x \right]$ & {\tt [130,138]} \\ \hline
-71 & $\left[ z + \frac{3}{4},\, - x,\, x + \frac{3}{4} \right]$ & {\tt [131,144]} \\ \hline
-72 & $\left[ \frac{1}{2} - z,\, - x,\, \frac{1}{2} - x \right]$ & {\tt [132,137]} \\ \hline
-73 & $\left[ x + \frac{1}{2},\, x + \frac{1}{2},\, z \right]$ & {\tt [145,164]} \\ \hline
-74 & $\left[ x + \frac{1}{2},\, \frac{3}{4} - x,\, \frac{1}{4} - z \right]$ & {\tt [146,161]} \\ \hline
-75 & $\left[ \frac{3}{4} - x,\, x + \frac{1}{2},\, \frac{1}{4} - z \right]$ & {\tt [147,162]} \\ \hline
-76 & $\left[ \frac{3}{4} - x,\, \frac{3}{4} - x,\, z \right]$ & {\tt [148,163]} \\ \hline
-77 & $\left[ z + \frac{1}{2},\, x + \frac{1}{2},\, x \right]$ & {\tt [149,168]} \\ \hline
-78 & $\left[ x + \frac{1}{2},\, z + \frac{1}{2},\, x \right]$ & {\tt [150,166]} \\ \hline
-79 & $\left[ \frac{3}{4} - x,\, z + \frac{1}{2},\, \frac{1}{4} - x \right]$ & {\tt [151,157]} \\ \hline
-80 & $\left[ \frac{3}{4} - z,\, \frac{3}{4} - x,\, x \right]$ & {\tt [152,159]} \\ \hline
-81 & $\left[ \frac{3}{4} - x,\, \frac{3}{4} - z,\, x \right]$ & {\tt [153,158]} \\ \hline
-82 & $\left[ z + \frac{1}{2},\, \frac{3}{4} - x,\, \frac{1}{4} - x \right]$ & {\tt [154,160]} \\ \hline
-83 & $\left[ x + \frac{1}{2},\, \frac{3}{4} - z,\, \frac{1}{4} - x \right]$ & {\tt [155,165]} \\ \hline
-84 & $\left[ \frac{3}{4} - z,\, x + \frac{1}{2},\, \frac{1}{4} - x \right]$ & {\tt [156,167]} \\ \hline
-85 & $\left[ x + \frac{3}{4},\, \frac{1}{2} - z,\, x + \frac{1}{4} \right]$ & {\tt [169,187]} \\ \hline
-86 & $\left[ x + \frac{3}{4},\, z + \frac{3}{4},\, - x \right]$ & {\tt [170,189]} \\ \hline
-87 & $\left[ z + \frac{3}{4},\, x + \frac{3}{4},\, - x \right]$ & {\tt [171,188]} \\ \hline
-88 & $\left[ \frac{1}{2} - z,\, x + \frac{3}{4},\, x + \frac{1}{4} \right]$ & {\tt [172,190]} \\ \hline
-89 & $\left[ \frac{1}{2} - x,\, x + \frac{3}{4},\, z + \frac{1}{4} \right]$ & {\tt [173,182]} \\ \hline
-90 & $\left[ x + \frac{3}{4},\, \frac{1}{2} - x,\, z + \frac{1}{4} \right]$ & {\tt [174,183]} \\ \hline
-91 & $\left[ x + \frac{3}{4},\, x + \frac{3}{4},\, - z \right]$ & {\tt [175,184]} \\ \hline
-92 & $\left[ \frac{1}{2} - x,\, \frac{1}{2} - x,\, - z \right]$ & {\tt [176,181]} \\ \hline
-93 & $\left[ \frac{1}{2} - x,\, z + \frac{3}{4},\, x + \frac{1}{4} \right]$ & {\tt [177,191]} \\ \hline
-94 & $\left[ \frac{1}{2} - x,\, \frac{1}{2} - z,\, - x \right]$ & {\tt [178,186]} \\ \hline
-95 & $\left[ z + \frac{3}{4},\, \frac{1}{2} - x,\, x + \frac{1}{4} \right]$ & {\tt [179,192]} \\ \hline
-96 & $\left[ \frac{1}{2} - z,\, \frac{1}{2} - x,\, - x \right]$ & {\tt [180,185]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 96h}, site symmetry: {\tt ..2'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, y,\, - y \right]$ & {\tt [1,34]} \\ \hline
-2 & $\left[ 0,\, \frac{1}{4} - y,\, y + \frac{1}{4} \right]$ & {\tt [2,33]} \\ \hline
-3 & $\left[ \frac{1}{4},\, y,\, y + \frac{1}{4} \right]$ & {\tt [3,25]} \\ \hline
-4 & $\left[ \frac{1}{4},\, \frac{1}{4} - y,\, - y \right]$ & {\tt [4,26]} \\ \hline
-5 & $\left[ - y,\, 0,\, y \right]$ & {\tt [5,32]} \\ \hline
-6 & $\left[ y,\, - y,\, 0 \right]$ & {\tt [6,36]} \\ \hline
-7 & $\left[ \frac{1}{4} - y,\, - y,\, \frac{1}{4} \right]$ & {\tt [7,35]} \\ \hline
-8 & $\left[ y + \frac{1}{4},\, \frac{1}{4},\, y \right]$ & {\tt [8,31]} \\ \hline
-9 & $\left[ \frac{1}{4} - y,\, y + \frac{1}{4},\, 0 \right]$ & {\tt [9,27]} \\ \hline
-10 & $\left[ - y,\, \frac{1}{4},\, \frac{1}{4} - y \right]$ & {\tt [10,29]} \\ \hline
-11 & $\left[ y,\, y + \frac{1}{4},\, \frac{1}{4} \right]$ & {\tt [11,28]} \\ \hline
-12 & $\left[ y + \frac{1}{4},\, 0,\, \frac{1}{4} - y \right]$ & {\tt [12,30]} \\ \hline
-13 & $\left[ \frac{1}{4},\, - y,\, \frac{1}{4} - y \right]$ & {\tt [13,39]} \\ \hline
-14 & $\left[ \frac{1}{4},\, y + \frac{1}{4},\, y \right]$ & {\tt [14,40]} \\ \hline
-15 & $\left[ y + \frac{1}{4},\, \frac{1}{4} - y,\, 0 \right]$ & {\tt [15,45]} \\ \hline
-16 & $\left[ - y,\, \frac{1}{4} - y,\, \frac{1}{4} \right]$ & {\tt [16,47]} \\ \hline
-17 & $\left[ y,\, \frac{1}{4},\, y + \frac{1}{4} \right]$ & {\tt [17,46]} \\ \hline
-18 & $\left[ \frac{1}{4} - y,\, 0,\, y + \frac{1}{4} \right]$ & {\tt [18,48]} \\ \hline
-19 & $\left[ \frac{1}{4} - y,\, \frac{1}{4},\, - y \right]$ & {\tt [19,44]} \\ \hline
-20 & $\left[ y,\, 0,\, - y \right]$ & {\tt [20,41]} \\ \hline
-21 & $\left[ 0,\, y + \frac{1}{4},\, \frac{1}{4} - y \right]$ & {\tt [21,38]} \\ \hline
-22 & $\left[ 0,\, - y,\, y \right]$ & {\tt [22,37]} \\ \hline
-23 & $\left[ y + \frac{1}{4},\, y,\, \frac{1}{4} \right]$ & {\tt [23,43]} \\ \hline
-24 & $\left[ - y,\, y,\, 0 \right]$ & {\tt [24,42]} \\ \hline
-25 & $\left[ 0,\, y + \frac{1}{2},\, \frac{1}{2} - y \right]$ & {\tt [49,82]} \\ \hline
-26 & $\left[ 0,\, \frac{3}{4} - y,\, y + \frac{3}{4} \right]$ & {\tt [50,81]} \\ \hline
-27 & $\left[ \frac{1}{4},\, y + \frac{1}{2},\, y + \frac{3}{4} \right]$ & {\tt [51,73]} \\ \hline
-28 & $\left[ \frac{1}{4},\, \frac{3}{4} - y,\, \frac{1}{2} - y \right]$ & {\tt [52,74]} \\ \hline
-29 & $\left[ - y,\, \frac{1}{2},\, y + \frac{1}{2} \right]$ & {\tt [53,80]} \\ \hline
-30 & $\left[ y,\, \frac{1}{2} - y,\, \frac{1}{2} \right]$ & {\tt [54,84]} \\ \hline
-31 & $\left[ \frac{1}{4} - y,\, \frac{1}{2} - y,\, \frac{3}{4} \right]$ & {\tt [55,83]} \\ \hline
-32 & $\left[ y + \frac{1}{4},\, \frac{3}{4},\, y + \frac{1}{2} \right]$ & {\tt [56,79]} \\ \hline
-33 & $\left[ \frac{1}{4} - y,\, y + \frac{3}{4},\, \frac{1}{2} \right]$ & {\tt [57,75]} \\ \hline
-34 & $\left[ - y,\, \frac{3}{4},\, \frac{3}{4} - y \right]$ & {\tt [58,77]} \\ \hline
-35 & $\left[ y,\, y + \frac{3}{4},\, \frac{3}{4} \right]$ & {\tt [59,76]} \\ \hline
-36 & $\left[ y + \frac{1}{4},\, \frac{1}{2},\, \frac{3}{4} - y \right]$ & {\tt [60,78]} \\ \hline
-37 & $\left[ \frac{1}{4},\, \frac{1}{2} - y,\, \frac{3}{4} - y \right]$ & {\tt [61,87]} \\ \hline
-38 & $\left[ \frac{1}{4},\, y + \frac{3}{4},\, y + \frac{1}{2} \right]$ & {\tt [62,88]} \\ \hline
-39 & $\left[ y + \frac{1}{4},\, \frac{3}{4} - y,\, \frac{1}{2} \right]$ & {\tt [63,93]} \\ \hline
-40 & $\left[ - y,\, \frac{3}{4} - y,\, \frac{3}{4} \right]$ & {\tt [64,95]} \\ \hline
-41 & $\left[ y,\, \frac{3}{4},\, y + \frac{3}{4} \right]$ & {\tt [65,94]} \\ \hline
-42 & $\left[ \frac{1}{4} - y,\, \frac{1}{2},\, y + \frac{3}{4} \right]$ & {\tt [66,96]} \\ \hline
-43 & $\left[ \frac{1}{4} - y,\, \frac{3}{4},\, \frac{1}{2} - y \right]$ & {\tt [67,92]} \\ \hline
-44 & $\left[ y,\, \frac{1}{2},\, \frac{1}{2} - y \right]$ & {\tt [68,89]} \\ \hline
-45 & $\left[ 0,\, y + \frac{3}{4},\, \frac{3}{4} - y \right]$ & {\tt [69,86]} \\ \hline
-46 & $\left[ 0,\, \frac{1}{2} - y,\, y + \frac{1}{2} \right]$ & {\tt [70,85]} \\ \hline
-47 & $\left[ y + \frac{1}{4},\, y + \frac{1}{2},\, \frac{3}{4} \right]$ & {\tt [71,91]} \\ \hline
-48 & $\left[ - y,\, y + \frac{1}{2},\, \frac{1}{2} \right]$ & {\tt [72,90]} \\ \hline
-49 & $\left[ \frac{1}{2},\, y,\, \frac{1}{2} - y \right]$ & {\tt [97,130]} \\ \hline
-50 & $\left[ \frac{1}{2},\, \frac{1}{4} - y,\, y + \frac{3}{4} \right]$ & {\tt [98,129]} \\ \hline
-51 & $\left[ \frac{3}{4},\, y,\, y + \frac{3}{4} \right]$ & {\tt [99,121]} \\ \hline
-52 & $\left[ \frac{3}{4},\, \frac{1}{4} - y,\, \frac{1}{2} - y \right]$ & {\tt [100,122]} \\ \hline
-53 & $\left[ \frac{1}{2} - y,\, 0,\, y + \frac{1}{2} \right]$ & {\tt [101,128]} \\ \hline
-54 & $\left[ y + \frac{1}{2},\, - y,\, \frac{1}{2} \right]$ & {\tt [102,132]} \\ \hline
-55 & $\left[ \frac{3}{4} - y,\, - y,\, \frac{3}{4} \right]$ & {\tt [103,131]} \\ \hline
-56 & $\left[ y + \frac{3}{4},\, \frac{1}{4},\, y + \frac{1}{2} \right]$ & {\tt [104,127]} \\ \hline
-57 & $\left[ \frac{3}{4} - y,\, y + \frac{1}{4},\, \frac{1}{2} \right]$ & {\tt [105,123]} \\ \hline
-58 & $\left[ \frac{1}{2} - y,\, \frac{1}{4},\, \frac{3}{4} - y \right]$ & {\tt [106,125]} \\ \hline
-59 & $\left[ y + \frac{1}{2},\, y + \frac{1}{4},\, \frac{3}{4} \right]$ & {\tt [107,124]} \\ \hline
-60 & $\left[ y + \frac{3}{4},\, 0,\, \frac{3}{4} - y \right]$ & {\tt [108,126]} \\ \hline
-61 & $\left[ \frac{3}{4},\, - y,\, \frac{3}{4} - y \right]$ & {\tt [109,135]} \\ \hline
-62 & $\left[ \frac{3}{4},\, y + \frac{1}{4},\, y + \frac{1}{2} \right]$ & {\tt [110,136]} \\ \hline
-63 & $\left[ y + \frac{3}{4},\, \frac{1}{4} - y,\, \frac{1}{2} \right]$ & {\tt [111,141]} \\ \hline
-64 & $\left[ \frac{1}{2} - y,\, \frac{1}{4} - y,\, \frac{3}{4} \right]$ & {\tt [112,143]} \\ \hline
-65 & $\left[ y + \frac{1}{2},\, \frac{1}{4},\, y + \frac{3}{4} \right]$ & {\tt [113,142]} \\ \hline
-66 & $\left[ \frac{3}{4} - y,\, 0,\, y + \frac{3}{4} \right]$ & {\tt [114,144]} \\ \hline
-67 & $\left[ \frac{3}{4} - y,\, \frac{1}{4},\, \frac{1}{2} - y \right]$ & {\tt [115,140]} \\ \hline
-68 & $\left[ y + \frac{1}{2},\, 0,\, \frac{1}{2} - y \right]$ & {\tt [116,137]} \\ \hline
-69 & $\left[ \frac{1}{2},\, y + \frac{1}{4},\, \frac{3}{4} - y \right]$ & {\tt [117,134]} \\ \hline
-70 & $\left[ \frac{1}{2},\, - y,\, y + \frac{1}{2} \right]$ & {\tt [118,133]} \\ \hline
-71 & $\left[ y + \frac{3}{4},\, y,\, \frac{3}{4} \right]$ & {\tt [119,139]} \\ \hline
-72 & $\left[ \frac{1}{2} - y,\, y,\, \frac{1}{2} \right]$ & {\tt [120,138]} \\ \hline
-73 & $\left[ \frac{1}{2},\, y + \frac{1}{2},\, - y \right]$ & {\tt [145,178]} \\ \hline
-74 & $\left[ \frac{1}{2},\, \frac{3}{4} - y,\, y + \frac{1}{4} \right]$ & {\tt [146,177]} \\ \hline
-75 & $\left[ \frac{3}{4},\, y + \frac{1}{2},\, y + \frac{1}{4} \right]$ & {\tt [147,169]} \\ \hline
-76 & $\left[ \frac{3}{4},\, \frac{3}{4} - y,\, - y \right]$ & {\tt [148,170]} \\ \hline
-77 & $\left[ \frac{1}{2} - y,\, \frac{1}{2},\, y \right]$ & {\tt [149,176]} \\ \hline
-78 & $\left[ y + \frac{1}{2},\, \frac{1}{2} - y,\, 0 \right]$ & {\tt [150,180]} \\ \hline
-79 & $\left[ \frac{3}{4} - y,\, \frac{1}{2} - y,\, \frac{1}{4} \right]$ & {\tt [151,179]} \\ \hline
-80 & $\left[ y + \frac{3}{4},\, \frac{3}{4},\, y \right]$ & {\tt [152,175]} \\ \hline
-81 & $\left[ \frac{3}{4} - y,\, y + \frac{3}{4},\, 0 \right]$ & {\tt [153,171]} \\ \hline
-82 & $\left[ \frac{1}{2} - y,\, \frac{3}{4},\, \frac{1}{4} - y \right]$ & {\tt [154,173]} \\ \hline
-83 & $\left[ y + \frac{1}{2},\, y + \frac{3}{4},\, \frac{1}{4} \right]$ & {\tt [155,172]} \\ \hline
-84 & $\left[ y + \frac{3}{4},\, \frac{1}{2},\, \frac{1}{4} - y \right]$ & {\tt [156,174]} \\ \hline
-85 & $\left[ \frac{3}{4},\, \frac{1}{2} - y,\, \frac{1}{4} - y \right]$ & {\tt [157,183]} \\ \hline
-86 & $\left[ \frac{3}{4},\, y + \frac{3}{4},\, y \right]$ & {\tt [158,184]} \\ \hline
-87 & $\left[ y + \frac{3}{4},\, \frac{3}{4} - y,\, 0 \right]$ & {\tt [159,189]} \\ \hline
-88 & $\left[ \frac{1}{2} - y,\, \frac{3}{4} - y,\, \frac{1}{4} \right]$ & {\tt [160,191]} \\ \hline
-89 & $\left[ y + \frac{1}{2},\, \frac{3}{4},\, y + \frac{1}{4} \right]$ & {\tt [161,190]} \\ \hline
-90 & $\left[ \frac{3}{4} - y,\, \frac{1}{2},\, y + \frac{1}{4} \right]$ & {\tt [162,192]} \\ \hline
-91 & $\left[ \frac{3}{4} - y,\, \frac{3}{4},\, - y \right]$ & {\tt [163,188]} \\ \hline
-92 & $\left[ y + \frac{1}{2},\, \frac{1}{2},\, - y \right]$ & {\tt [164,185]} \\ \hline
-93 & $\left[ \frac{1}{2},\, y + \frac{3}{4},\, \frac{1}{4} - y \right]$ & {\tt [165,182]} \\ \hline
-94 & $\left[ \frac{1}{2},\, \frac{1}{2} - y,\, y \right]$ & {\tt [166,181]} \\ \hline
-95 & $\left[ y + \frac{3}{4},\, y + \frac{1}{2},\, \frac{1}{4} \right]$ & {\tt [167,187]} \\ \hline
-96 & $\left[ \frac{1}{2} - y,\, y + \frac{1}{2},\, 0 \right]$ & {\tt [168,186]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 192i}, site symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, y,\, z \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ x,\, \frac{1}{4} - y,\, \frac{1}{4} - z \right]$ & {\tt [2]} \\ \hline
-3 & $\left[ \frac{1}{4} - x,\, y,\, \frac{1}{4} - z \right]$ & {\tt [3]} \\ \hline
-4 & $\left[ \frac{1}{4} - x,\, \frac{1}{4} - y,\, z \right]$ & {\tt [4]} \\ \hline
-5 & $\left[ z,\, x,\, y \right]$ & {\tt [5]} \\ \hline
-6 & $\left[ y,\, z,\, x \right]$ & {\tt [6]} \\ \hline
-7 & $\left[ \frac{1}{4} - y,\, z,\, \frac{1}{4} - x \right]$ & {\tt [7]} \\ \hline
-8 & $\left[ \frac{1}{4} - z,\, \frac{1}{4} - x,\, y \right]$ & {\tt [8]} \\ \hline
-9 & $\left[ \frac{1}{4} - y,\, \frac{1}{4} - z,\, x \right]$ & {\tt [9]} \\ \hline
-10 & $\left[ z,\, \frac{1}{4} - x,\, \frac{1}{4} - y \right]$ & {\tt [10]} \\ \hline
-11 & $\left[ y,\, \frac{1}{4} - z,\, \frac{1}{4} - x \right]$ & {\tt [11]} \\ \hline
-12 & $\left[ \frac{1}{4} - z,\, x,\, \frac{1}{4} - y \right]$ & {\tt [12]} \\ \hline
-13 & $\left[ \frac{1}{4} - x,\, z,\, \frac{1}{4} - y \right]$ & {\tt [13]} \\ \hline
-14 & $\left[ \frac{1}{4} - x,\, \frac{1}{4} - z,\, y \right]$ & {\tt [14]} \\ \hline
-15 & $\left[ \frac{1}{4} - z,\, \frac{1}{4} - y,\, x \right]$ & {\tt [15]} \\ \hline
-16 & $\left[ z,\, \frac{1}{4} - y,\, \frac{1}{4} - x \right]$ & {\tt [16]} \\ \hline
-17 & $\left[ y,\, \frac{1}{4} - x,\, \frac{1}{4} - z \right]$ & {\tt [17]} \\ \hline
-18 & $\left[ \frac{1}{4} - y,\, x,\, \frac{1}{4} - z \right]$ & {\tt [18]} \\ \hline
-19 & $\left[ \frac{1}{4} - y,\, \frac{1}{4} - x,\, z \right]$ & {\tt [19]} \\ \hline
-20 & $\left[ y,\, x,\, z \right]$ & {\tt [20]} \\ \hline
-21 & $\left[ x,\, \frac{1}{4} - z,\, \frac{1}{4} - y \right]$ & {\tt [21]} \\ \hline
-22 & $\left[ x,\, z,\, y \right]$ & {\tt [22]} \\ \hline
-23 & $\left[ \frac{1}{4} - z,\, y,\, \frac{1}{4} - x \right]$ & {\tt [23]} \\ \hline
-24 & $\left[ z,\, y,\, x \right]$ & {\tt [24]} \\ \hline
-25 & $\left[ x + \frac{1}{4},\, - z,\, y + \frac{1}{4} \right]$ & {\tt [25]} \\ \hline
-26 & $\left[ x + \frac{1}{4},\, z + \frac{1}{4},\, - y \right]$ & {\tt [26]} \\ \hline
-27 & $\left[ z + \frac{1}{4},\, y + \frac{1}{4},\, - x \right]$ & {\tt [27]} \\ \hline
-28 & $\left[ - z,\, y + \frac{1}{4},\, x + \frac{1}{4} \right]$ & {\tt [28]} \\ \hline
-29 & $\left[ - y,\, x + \frac{1}{4},\, z + \frac{1}{4} \right]$ & {\tt [29]} \\ \hline
-30 & $\left[ y + \frac{1}{4},\, - x,\, z + \frac{1}{4} \right]$ & {\tt [30]} \\ \hline
-31 & $\left[ y + \frac{1}{4},\, x + \frac{1}{4},\, - z \right]$ & {\tt [31]} \\ \hline
-32 & $\left[ - y,\, - x,\, - z \right]$ & {\tt [32]} \\ \hline
-33 & $\left[ - x,\, z + \frac{1}{4},\, y + \frac{1}{4} \right]$ & {\tt [33]} \\ \hline
-34 & $\left[ - x,\, - z,\, - y \right]$ & {\tt [34]} \\ \hline
-35 & $\left[ z + \frac{1}{4},\, - y,\, x + \frac{1}{4} \right]$ & {\tt [35]} \\ \hline
-36 & $\left[ - z,\, - y,\, - x \right]$ & {\tt [36]} \\ \hline
-37 & $\left[ - x,\, - y,\, - z \right]$ & {\tt [37]} \\ \hline
-38 & $\left[ - x,\, y + \frac{1}{4},\, z + \frac{1}{4} \right]$ & {\tt [38]} \\ \hline
-39 & $\left[ x + \frac{1}{4},\, - y,\, z + \frac{1}{4} \right]$ & {\tt [39]} \\ \hline
-40 & $\left[ x + \frac{1}{4},\, y + \frac{1}{4},\, - z \right]$ & {\tt [40]} \\ \hline
-41 & $\left[ - z,\, - x,\, - y \right]$ & {\tt [41]} \\ \hline
-42 & $\left[ - y,\, - z,\, - x \right]$ & {\tt [42]} \\ \hline
-43 & $\left[ y + \frac{1}{4},\, - z,\, x + \frac{1}{4} \right]$ & {\tt [43]} \\ \hline
-44 & $\left[ z + \frac{1}{4},\, x + \frac{1}{4},\, - y \right]$ & {\tt [44]} \\ \hline
-45 & $\left[ y + \frac{1}{4},\, z + \frac{1}{4},\, - x \right]$ & {\tt [45]} \\ \hline
-46 & $\left[ - z,\, x + \frac{1}{4},\, y + \frac{1}{4} \right]$ & {\tt [46]} \\ \hline
-47 & $\left[ - y,\, z + \frac{1}{4},\, x + \frac{1}{4} \right]$ & {\tt [47]} \\ \hline
-48 & $\left[ z + \frac{1}{4},\, - x,\, y + \frac{1}{4} \right]$ & {\tt [48]} \\ \hline
-49 & $\left[ x,\, y + \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [49]} \\ \hline
-50 & $\left[ x,\, \frac{3}{4} - y,\, \frac{3}{4} - z \right]$ & {\tt [50]} \\ \hline
-51 & $\left[ \frac{1}{4} - x,\, y + \frac{1}{2},\, \frac{3}{4} - z \right]$ & {\tt [51]} \\ \hline
-52 & $\left[ \frac{1}{4} - x,\, \frac{3}{4} - y,\, z + \frac{1}{2} \right]$ & {\tt [52]} \\ \hline
-53 & $\left[ z,\, x + \frac{1}{2},\, y + \frac{1}{2} \right]$ & {\tt [53]} \\ \hline
-54 & $\left[ y,\, z + \frac{1}{2},\, x + \frac{1}{2} \right]$ & {\tt [54]} \\ \hline
-55 & $\left[ \frac{1}{4} - y,\, z + \frac{1}{2},\, \frac{3}{4} - x \right]$ & {\tt [55]} \\ \hline
-56 & $\left[ \frac{1}{4} - z,\, \frac{3}{4} - x,\, y + \frac{1}{2} \right]$ & {\tt [56]} \\ \hline
-57 & $\left[ \frac{1}{4} - y,\, \frac{3}{4} - z,\, x + \frac{1}{2} \right]$ & {\tt [57]} \\ \hline
-58 & $\left[ z,\, \frac{3}{4} - x,\, \frac{3}{4} - y \right]$ & {\tt [58]} \\ \hline
-59 & $\left[ y,\, \frac{3}{4} - z,\, \frac{3}{4} - x \right]$ & {\tt [59]} \\ \hline
-60 & $\left[ \frac{1}{4} - z,\, x + \frac{1}{2},\, \frac{3}{4} - y \right]$ & {\tt [60]} \\ \hline
-61 & $\left[ \frac{1}{4} - x,\, z + \frac{1}{2},\, \frac{3}{4} - y \right]$ & {\tt [61]} \\ \hline
-62 & $\left[ \frac{1}{4} - x,\, \frac{3}{4} - z,\, y + \frac{1}{2} \right]$ & {\tt [62]} \\ \hline
-63 & $\left[ \frac{1}{4} - z,\, \frac{3}{4} - y,\, x + \frac{1}{2} \right]$ & {\tt [63]} \\ \hline
-64 & $\left[ z,\, \frac{3}{4} - y,\, \frac{3}{4} - x \right]$ & {\tt [64]} \\ \hline
-65 & $\left[ y,\, \frac{3}{4} - x,\, \frac{3}{4} - z \right]$ & {\tt [65]} \\ \hline
-66 & $\left[ \frac{1}{4} - y,\, x + \frac{1}{2},\, \frac{3}{4} - z \right]$ & {\tt [66]} \\ \hline
-67 & $\left[ \frac{1}{4} - y,\, \frac{3}{4} - x,\, z + \frac{1}{2} \right]$ & {\tt [67]} \\ \hline
-68 & $\left[ y,\, x + \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\tt [68]} \\ \hline
-69 & $\left[ x,\, \frac{3}{4} - z,\, \frac{3}{4} - y \right]$ & {\tt [69]} \\ \hline
-70 & $\left[ x,\, z + \frac{1}{2},\, y + \frac{1}{2} \right]$ & {\tt [70]} \\ \hline
-71 & $\left[ \frac{1}{4} - z,\, y + \frac{1}{2},\, \frac{3}{4} - x \right]$ & {\tt [71]} \\ \hline
-72 & $\left[ z,\, y + \frac{1}{2},\, x + \frac{1}{2} \right]$ & {\tt [72]} \\ \hline
-73 & $\left[ x + \frac{1}{4},\, \frac{1}{2} - z,\, y + \frac{3}{4} \right]$ & {\tt [73]} \\ \hline
-74 & $\left[ x + \frac{1}{4},\, z + \frac{3}{4},\, \frac{1}{2} - y \right]$ & {\tt [74]} \\ \hline
-75 & $\left[ z + \frac{1}{4},\, y + \frac{3}{4},\, \frac{1}{2} - x \right]$ & {\tt [75]} \\ \hline
-76 & $\left[ - z,\, y + \frac{3}{4},\, x + \frac{3}{4} \right]$ & {\tt [76]} \\ \hline
-77 & $\left[ - y,\, x + \frac{3}{4},\, z + \frac{3}{4} \right]$ & {\tt [77]} \\ \hline
-78 & $\left[ y + \frac{1}{4},\, \frac{1}{2} - x,\, z + \frac{3}{4} \right]$ & {\tt [78]} \\ \hline
-79 & $\left[ y + \frac{1}{4},\, x + \frac{3}{4},\, \frac{1}{2} - z \right]$ & {\tt [79]} \\ \hline
-80 & $\left[ - y,\, \frac{1}{2} - x,\, \frac{1}{2} - z \right]$ & {\tt [80]} \\ \hline
-81 & $\left[ - x,\, z + \frac{3}{4},\, y + \frac{3}{4} \right]$ & {\tt [81]} \\ \hline
-82 & $\left[ - x,\, \frac{1}{2} - z,\, \frac{1}{2} - y \right]$ & {\tt [82]} \\ \hline
-83 & $\left[ z + \frac{1}{4},\, \frac{1}{2} - y,\, x + \frac{3}{4} \right]$ & {\tt [83]} \\ \hline
-84 & $\left[ - z,\, \frac{1}{2} - y,\, \frac{1}{2} - x \right]$ & {\tt [84]} \\ \hline
-85 & $\left[ - x,\, \frac{1}{2} - y,\, \frac{1}{2} - z \right]$ & {\tt [85]} \\ \hline
-86 & $\left[ - x,\, y + \frac{3}{4},\, z + \frac{3}{4} \right]$ & {\tt [86]} \\ \hline
-87 & $\left[ x + \frac{1}{4},\, \frac{1}{2} - y,\, z + \frac{3}{4} \right]$ & {\tt [87]} \\ \hline
-88 & $\left[ x + \frac{1}{4},\, y + \frac{3}{4},\, \frac{1}{2} - z \right]$ & {\tt [88]} \\ \hline
-89 & $\left[ - z,\, \frac{1}{2} - x,\, \frac{1}{2} - y \right]$ & {\tt [89]} \\ \hline
-90 & $\left[ - y,\, \frac{1}{2} - z,\, \frac{1}{2} - x \right]$ & {\tt [90]} \\ \hline
-91 & $\left[ y + \frac{1}{4},\, \frac{1}{2} - z,\, x + \frac{3}{4} \right]$ & {\tt [91]} \\ \hline
-92 & $\left[ z + \frac{1}{4},\, x + \frac{3}{4},\, \frac{1}{2} - y \right]$ & {\tt [92]} \\ \hline
-93 & $\left[ y + \frac{1}{4},\, z + \frac{3}{4},\, \frac{1}{2} - x \right]$ & {\tt [93]} \\ \hline
-94 & $\left[ - z,\, x + \frac{3}{4},\, y + \frac{3}{4} \right]$ & {\tt [94]} \\ \hline
-95 & $\left[ - y,\, z + \frac{3}{4},\, x + \frac{3}{4} \right]$ & {\tt [95]} \\ \hline
-96 & $\left[ z + \frac{1}{4},\, \frac{1}{2} - x,\, y + \frac{3}{4} \right]$ & {\tt [96]} \\ \hline
-97 & $\left[ x + \frac{1}{2},\, y,\, z + \frac{1}{2} \right]$ & {\tt [97]} \\ \hline
-98 & $\left[ x + \frac{1}{2},\, \frac{1}{4} - y,\, \frac{3}{4} - z \right]$ & {\tt [98]} \\ \hline
-99 & $\left[ \frac{3}{4} - x,\, y,\, \frac{3}{4} - z \right]$ & {\tt [99]} \\ \hline
-100 & $\left[ \frac{3}{4} - x,\, \frac{1}{4} - y,\, z + \frac{1}{2} \right]$ & {\tt [100]} \\ \hline
-101 & $\left[ z + \frac{1}{2},\, x,\, y + \frac{1}{2} \right]$ & {\tt [101]} \\ \hline
-102 & $\left[ y + \frac{1}{2},\, z,\, x + \frac{1}{2} \right]$ & {\tt [102]} \\ \hline
-103 & $\left[ \frac{3}{4} - y,\, z,\, \frac{3}{4} - x \right]$ & {\tt [103]} \\ \hline
-104 & $\left[ \frac{3}{4} - z,\, \frac{1}{4} - x,\, y + \frac{1}{2} \right]$ & {\tt [104]} \\ \hline
-105 & $\left[ \frac{3}{4} - y,\, \frac{1}{4} - z,\, x + \frac{1}{2} \right]$ & {\tt [105]} \\ \hline
-106 & $\left[ z + \frac{1}{2},\, \frac{1}{4} - x,\, \frac{3}{4} - y \right]$ & {\tt [106]} \\ \hline
-107 & $\left[ y + \frac{1}{2},\, \frac{1}{4} - z,\, \frac{3}{4} - x \right]$ & {\tt [107]} \\ \hline
-108 & $\left[ \frac{3}{4} - z,\, x,\, \frac{3}{4} - y \right]$ & {\tt [108]} \\ \hline
-109 & $\left[ \frac{3}{4} - x,\, z,\, \frac{3}{4} - y \right]$ & {\tt [109]} \\ \hline
-110 & $\left[ \frac{3}{4} - x,\, \frac{1}{4} - z,\, y + \frac{1}{2} \right]$ & {\tt [110]} \\ \hline
-111 & $\left[ \frac{3}{4} - z,\, \frac{1}{4} - y,\, x + \frac{1}{2} \right]$ & {\tt [111]} \\ \hline
-112 & $\left[ z + \frac{1}{2},\, \frac{1}{4} - y,\, \frac{3}{4} - x \right]$ & {\tt [112]} \\ \hline
-113 & $\left[ y + \frac{1}{2},\, \frac{1}{4} - x,\, \frac{3}{4} - z \right]$ & {\tt [113]} \\ \hline
-114 & $\left[ \frac{3}{4} - y,\, x,\, \frac{3}{4} - z \right]$ & {\tt [114]} \\ \hline
-115 & $\left[ \frac{3}{4} - y,\, \frac{1}{4} - x,\, z + \frac{1}{2} \right]$ & {\tt [115]} \\ \hline
-116 & $\left[ y + \frac{1}{2},\, x,\, z + \frac{1}{2} \right]$ & {\tt [116]} \\ \hline
-117 & $\left[ x + \frac{1}{2},\, \frac{1}{4} - z,\, \frac{3}{4} - y \right]$ & {\tt [117]} \\ \hline
-118 & $\left[ x + \frac{1}{2},\, z,\, y + \frac{1}{2} \right]$ & {\tt [118]} \\ \hline
-119 & $\left[ \frac{3}{4} - z,\, y,\, \frac{3}{4} - x \right]$ & {\tt [119]} \\ \hline
-120 & $\left[ z + \frac{1}{2},\, y,\, x + \frac{1}{2} \right]$ & {\tt [120]} \\ \hline
-121 & $\left[ x + \frac{3}{4},\, - z,\, y + \frac{3}{4} \right]$ & {\tt [121]} \\ \hline
-122 & $\left[ x + \frac{3}{4},\, z + \frac{1}{4},\, \frac{1}{2} - y \right]$ & {\tt [122]} \\ \hline
-123 & $\left[ z + \frac{3}{4},\, y + \frac{1}{4},\, \frac{1}{2} - x \right]$ & {\tt [123]} \\ \hline
-124 & $\left[ \frac{1}{2} - z,\, y + \frac{1}{4},\, x + \frac{3}{4} \right]$ & {\tt [124]} \\ \hline
-125 & $\left[ \frac{1}{2} - y,\, x + \frac{1}{4},\, z + \frac{3}{4} \right]$ & {\tt [125]} \\ \hline
-126 & $\left[ y + \frac{3}{4},\, - x,\, z + \frac{3}{4} \right]$ & {\tt [126]} \\ \hline
-127 & $\left[ y + \frac{3}{4},\, x + \frac{1}{4},\, \frac{1}{2} - z \right]$ & {\tt [127]} \\ \hline
-128 & $\left[ \frac{1}{2} - y,\, - x,\, \frac{1}{2} - z \right]$ & {\tt [128]} \\ \hline
-129 & $\left[ \frac{1}{2} - x,\, z + \frac{1}{4},\, y + \frac{3}{4} \right]$ & {\tt [129]} \\ \hline
-130 & $\left[ \frac{1}{2} - x,\, - z,\, \frac{1}{2} - y \right]$ & {\tt [130]} \\ \hline
-131 & $\left[ z + \frac{3}{4},\, - y,\, x + \frac{3}{4} \right]$ & {\tt [131]} \\ \hline
-132 & $\left[ \frac{1}{2} - z,\, - y,\, \frac{1}{2} - x \right]$ & {\tt [132]} \\ \hline
-133 & $\left[ \frac{1}{2} - x,\, - y,\, \frac{1}{2} - z \right]$ & {\tt [133]} \\ \hline
-134 & $\left[ \frac{1}{2} - x,\, y + \frac{1}{4},\, z + \frac{3}{4} \right]$ & {\tt [134]} \\ \hline
-135 & $\left[ x + \frac{3}{4},\, - y,\, z + \frac{3}{4} \right]$ & {\tt [135]} \\ \hline
-136 & $\left[ x + \frac{3}{4},\, y + \frac{1}{4},\, \frac{1}{2} - z \right]$ & {\tt [136]} \\ \hline
-137 & $\left[ \frac{1}{2} - z,\, - x,\, \frac{1}{2} - y \right]$ & {\tt [137]} \\ \hline
-138 & $\left[ \frac{1}{2} - y,\, - z,\, \frac{1}{2} - x \right]$ & {\tt [138]} \\ \hline
-139 & $\left[ y + \frac{3}{4},\, - z,\, x + \frac{3}{4} \right]$ & {\tt [139]} \\ \hline
-140 & $\left[ z + \frac{3}{4},\, x + \frac{1}{4},\, \frac{1}{2} - y \right]$ & {\tt [140]} \\ \hline
-141 & $\left[ y + \frac{3}{4},\, z + \frac{1}{4},\, \frac{1}{2} - x \right]$ & {\tt [141]} \\ \hline
-142 & $\left[ \frac{1}{2} - z,\, x + \frac{1}{4},\, y + \frac{3}{4} \right]$ & {\tt [142]} \\ \hline
-143 & $\left[ \frac{1}{2} - y,\, z + \frac{1}{4},\, x + \frac{3}{4} \right]$ & {\tt [143]} \\ \hline
-144 & $\left[ z + \frac{3}{4},\, - x,\, y + \frac{3}{4} \right]$ & {\tt [144]} \\ \hline
-145 & $\left[ x + \frac{1}{2},\, y + \frac{1}{2},\, z \right]$ & {\tt [145]} \\ \hline
-146 & $\left[ x + \frac{1}{2},\, \frac{3}{4} - y,\, \frac{1}{4} - z \right]$ & {\tt [146]} \\ \hline
-147 & $\left[ \frac{3}{4} - x,\, y + \frac{1}{2},\, \frac{1}{4} - z \right]$ & {\tt [147]} \\ \hline
-148 & $\left[ \frac{3}{4} - x,\, \frac{3}{4} - y,\, z \right]$ & {\tt [148]} \\ \hline
-149 & $\left[ z + \frac{1}{2},\, x + \frac{1}{2},\, y \right]$ & {\tt [149]} \\ \hline
-150 & $\left[ y + \frac{1}{2},\, z + \frac{1}{2},\, x \right]$ & {\tt [150]} \\ \hline
-151 & $\left[ \frac{3}{4} - y,\, z + \frac{1}{2},\, \frac{1}{4} - x \right]$ & {\tt [151]} \\ \hline
-152 & $\left[ \frac{3}{4} - z,\, \frac{3}{4} - x,\, y \right]$ & {\tt [152]} \\ \hline
-153 & $\left[ \frac{3}{4} - y,\, \frac{3}{4} - z,\, x \right]$ & {\tt [153]} \\ \hline
-154 & $\left[ z + \frac{1}{2},\, \frac{3}{4} - x,\, \frac{1}{4} - y \right]$ & {\tt [154]} \\ \hline
-155 & $\left[ y + \frac{1}{2},\, \frac{3}{4} - z,\, \frac{1}{4} - x \right]$ & {\tt [155]} \\ \hline
-156 & $\left[ \frac{3}{4} - z,\, x + \frac{1}{2},\, \frac{1}{4} - y \right]$ & {\tt [156]} \\ \hline
-157 & $\left[ \frac{3}{4} - x,\, z + \frac{1}{2},\, \frac{1}{4} - y \right]$ & {\tt [157]} \\ \hline
-158 & $\left[ \frac{3}{4} - x,\, \frac{3}{4} - z,\, y \right]$ & {\tt [158]} \\ \hline
-159 & $\left[ \frac{3}{4} - z,\, \frac{3}{4} - y,\, x \right]$ & {\tt [159]} \\ \hline
-160 & $\left[ z + \frac{1}{2},\, \frac{3}{4} - y,\, \frac{1}{4} - x \right]$ & {\tt [160]} \\ \hline
-161 & $\left[ y + \frac{1}{2},\, \frac{3}{4} - x,\, \frac{1}{4} - z \right]$ & {\tt [161]} \\ \hline
-162 & $\left[ \frac{3}{4} - y,\, x + \frac{1}{2},\, \frac{1}{4} - z \right]$ & {\tt [162]} \\ \hline
-163 & $\left[ \frac{3}{4} - y,\, \frac{3}{4} - x,\, z \right]$ & {\tt [163]} \\ \hline
-164 & $\left[ y + \frac{1}{2},\, x + \frac{1}{2},\, z \right]$ & {\tt [164]} \\ \hline
-165 & $\left[ x + \frac{1}{2},\, \frac{3}{4} - z,\, \frac{1}{4} - y \right]$ & {\tt [165]} \\ \hline
-166 & $\left[ x + \frac{1}{2},\, z + \frac{1}{2},\, y \right]$ & {\tt [166]} \\ \hline
-167 & $\left[ \frac{3}{4} - z,\, y + \frac{1}{2},\, \frac{1}{4} - x \right]$ & {\tt [167]} \\ \hline
-168 & $\left[ z + \frac{1}{2},\, y + \frac{1}{2},\, x \right]$ & {\tt [168]} \\ \hline
-169 & $\left[ x + \frac{3}{4},\, \frac{1}{2} - z,\, y + \frac{1}{4} \right]$ & {\tt [169]} \\ \hline
-170 & $\left[ x + \frac{3}{4},\, z + \frac{3}{4},\, - y \right]$ & {\tt [170]} \\ \hline
-171 & $\left[ z + \frac{3}{4},\, y + \frac{3}{4},\, - x \right]$ & {\tt [171]} \\ \hline
-172 & $\left[ \frac{1}{2} - z,\, y + \frac{3}{4},\, x + \frac{1}{4} \right]$ & {\tt [172]} \\ \hline
-173 & $\left[ \frac{1}{2} - y,\, x + \frac{3}{4},\, z + \frac{1}{4} \right]$ & {\tt [173]} \\ \hline
-174 & $\left[ y + \frac{3}{4},\, \frac{1}{2} - x,\, z + \frac{1}{4} \right]$ & {\tt [174]} \\ \hline
-175 & $\left[ y + \frac{3}{4},\, x + \frac{3}{4},\, - z \right]$ & {\tt [175]} \\ \hline
-176 & $\left[ \frac{1}{2} - y,\, \frac{1}{2} - x,\, - z \right]$ & {\tt [176]} \\ \hline
-177 & $\left[ \frac{1}{2} - x,\, z + \frac{3}{4},\, y + \frac{1}{4} \right]$ & {\tt [177]} \\ \hline
-178 & $\left[ \frac{1}{2} - x,\, \frac{1}{2} - z,\, - y \right]$ & {\tt [178]} \\ \hline
-179 & $\left[ z + \frac{3}{4},\, \frac{1}{2} - y,\, x + \frac{1}{4} \right]$ & {\tt [179]} \\ \hline
-180 & $\left[ \frac{1}{2} - z,\, \frac{1}{2} - y,\, - x \right]$ & {\tt [180]} \\ \hline
-181 & $\left[ \frac{1}{2} - x,\, \frac{1}{2} - y,\, - z \right]$ & {\tt [181]} \\ \hline
-182 & $\left[ \frac{1}{2} - x,\, y + \frac{3}{4},\, z + \frac{1}{4} \right]$ & {\tt [182]} \\ \hline
-183 & $\left[ x + \frac{3}{4},\, \frac{1}{2} - y,\, z + \frac{1}{4} \right]$ & {\tt [183]} \\ \hline
-184 & $\left[ x + \frac{3}{4},\, y + \frac{3}{4},\, - z \right]$ & {\tt [184]} \\ \hline
-185 & $\left[ \frac{1}{2} - z,\, \frac{1}{2} - x,\, - y \right]$ & {\tt [185]} \\ \hline
-186 & $\left[ \frac{1}{2} - y,\, \frac{1}{2} - z,\, - x \right]$ & {\tt [186]} \\ \hline
-187 & $\left[ y + \frac{3}{4},\, \frac{1}{2} - z,\, x + \frac{1}{4} \right]$ & {\tt [187]} \\ \hline
-188 & $\left[ z + \frac{3}{4},\, x + \frac{3}{4},\, - y \right]$ & {\tt [188]} \\ \hline
-189 & $\left[ y + \frac{3}{4},\, z + \frac{3}{4},\, - x \right]$ & {\tt [189]} \\ \hline
-190 & $\left[ \frac{1}{2} - z,\, x + \frac{3}{4},\, y + \frac{1}{4} \right]$ & {\tt [190]} \\ \hline
-191 & $\left[ \frac{1}{2} - y,\, z + \frac{3}{4},\, x + \frac{1}{4} \right]$ & {\tt [191]} \\ \hline
-192 & $\left[ z + \frac{3}{4},\, \frac{1}{2} - x,\, y + \frac{1}{4} \right]$ & {\tt [192]} \\
-\end{longtable}
+\pdfbookmark[0]{Wyckoff sites}{top}
+\noindent\colorbox{mpmain}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{3pt}%
+{\color{white}\Large\bfseries MSG No. 227.130\quad $Fd'\bar{3}'m$}\hfill{\color{white}\large Type III, cubic}\\[3pt]
+{\color{mplight}\large Wyckoff sites}\vspace{3pt}}}
+\par\vspace{6pt}
+\noindent\fcolorbox{mpsub!60}{mplight}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\vspace{2pt}Wyckoff sites. For each Wyckoff position (multiplicity and letter) with its site symmetry: the equivalent positions, and the numbers of the symmetry operations (in the order of the symmetry operations of this group) that map the first position to each of them.\hfill\href{https://cmt-mu.github.io/MultiPieGen/src/msg_pdf.html}{list of the PDFs\,$\rightarrow$}\vspace{2pt}}}
+\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\begin{longtable}[l]{rcl}
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries position} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{3}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries position} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{3}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 8a}\quad site symmetry: {\ttfamily -43m}} \\
+1 & $\left[ \frac{1}{8},\, \frac{1}{8},\, \frac{1}{8} \right]$ & {\ttfamily 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24} \\ \mpdash{3}
+2 & $\left[ \frac{3}{8},\, \frac{7}{8},\, \frac{3}{8} \right]$ & {\ttfamily 25,30,35,39,43,48,74,75,79,88,92,93,128,130,132,133,137,138,172,173,177,182,190,191} \\ \mpdash{3}
+3 & $\left[ \frac{3}{8},\, \frac{3}{8},\, \frac{7}{8} \right]$ & {\ttfamily 26,27,31,40,44,45,73,78,83,87,91,96,124,125,129,134,142,143,176,178,180,181,185,186} \\ \mpdash{3}
+4 & $\left[ \frac{7}{8},\, \frac{3}{8},\, \frac{3}{8} \right]$ & {\ttfamily 28,29,33,38,46,47,80,82,84,85,89,90,122,123,127,136,140,141,169,174,179,183,187,192} \\ \mpdash{3}
+5 & $\left[ \frac{7}{8},\, \frac{7}{8},\, \frac{7}{8} \right]$ & {\ttfamily 32,34,36,37,41,42,76,77,81,86,94,95,121,126,131,135,139,144,170,171,175,184,188,189} \\ \mpdash{3}
+6 & $\left[ \frac{1}{8},\, \frac{5}{8},\, \frac{5}{8} \right]$ & {\ttfamily 49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72} \\ \mpdash{3}
+7 & $\left[ \frac{5}{8},\, \frac{1}{8},\, \frac{5}{8} \right]$ & {\ttfamily 97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120} \\ \mpdash{3}
+8 & $\left[ \frac{5}{8},\, \frac{5}{8},\, \frac{1}{8} \right]$ & {\ttfamily 145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 8b}\quad site symmetry: {\ttfamily -43m}} \\
+1 & $\left[ \frac{3}{8},\, \frac{3}{8},\, \frac{3}{8} \right]$ & {\ttfamily 1,5,6,20,22,24,50,58,59,64,65,69,99,103,108,109,114,119,148,152,153,158,159,163} \\ \mpdash{3}
+2 & $\left[ \frac{3}{8},\, \frac{7}{8},\, \frac{7}{8} \right]$ & {\ttfamily 2,10,11,16,17,21,49,53,54,68,70,72,100,104,105,110,111,115,147,151,156,157,162,167} \\ \mpdash{3}
+3 & $\left[ \frac{7}{8},\, \frac{3}{8},\, \frac{7}{8} \right]$ & {\ttfamily 3,7,12,13,18,23,52,56,57,62,63,67,97,101,102,116,118,120,146,154,155,160,161,165} \\ \mpdash{3}
+4 & $\left[ \frac{7}{8},\, \frac{7}{8},\, \frac{3}{8} \right]$ & {\ttfamily 4,8,9,14,15,19,51,55,60,61,66,71,98,106,107,112,113,117,145,149,150,164,166,168} \\ \mpdash{3}
+5 & $\left[ \frac{5}{8},\, \frac{5}{8},\, \frac{5}{8} \right]$ & {\ttfamily 25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48} \\ \mpdash{3}
+6 & $\left[ \frac{5}{8},\, \frac{1}{8},\, \frac{1}{8} \right]$ & {\ttfamily 73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96} \\ \mpdash{3}
+7 & $\left[ \frac{1}{8},\, \frac{5}{8},\, \frac{1}{8} \right]$ & {\ttfamily 121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144} \\ \mpdash{3}
+8 & $\left[ \frac{1}{8},\, \frac{1}{8},\, \frac{5}{8} \right]$ & {\ttfamily 169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 16c}\quad site symmetry: {\ttfamily .-3'm}} \\
+1 & $\left[ 0,\, 0,\, 0 \right]$ & {\ttfamily 1,5,6,20,22,24,32,34,36,37,41,42} \\ \mpdash{3}
+2 & $\left[ 0,\, \frac{1}{4},\, \frac{1}{4} \right]$ & {\ttfamily 2,10,11,16,17,21,28,29,33,38,46,47} \\ \mpdash{3}
+3 & $\left[ \frac{1}{4},\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 3,7,12,13,18,23,25,30,35,39,43,48} \\ \mpdash{3}
+4 & $\left[ \frac{1}{4},\, \frac{1}{4},\, 0 \right]$ & {\ttfamily 4,8,9,14,15,19,26,27,31,40,44,45} \\ \mpdash{3}
+5 & $\left[ 0,\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 49,53,54,68,70,72,80,82,84,85,89,90} \\ \mpdash{3}
+6 & $\left[ 0,\, \frac{3}{4},\, \frac{3}{4} \right]$ & {\ttfamily 50,58,59,64,65,69,76,77,81,86,94,95} \\ \mpdash{3}
+7 & $\left[ \frac{1}{4},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 51,55,60,61,66,71,73,78,83,87,91,96} \\ \mpdash{3}
+8 & $\left[ \frac{1}{4},\, \frac{3}{4},\, \frac{1}{2} \right]$ & {\ttfamily 52,56,57,62,63,67,74,75,79,88,92,93} \\ \mpdash{3}
+9 & $\left[ \frac{1}{2},\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 97,101,102,116,118,120,128,130,132,133,137,138} \\ \mpdash{3}
+10 & $\left[ \frac{1}{2},\, \frac{1}{4},\, \frac{3}{4} \right]$ & {\ttfamily 98,106,107,112,113,117,124,125,129,134,142,143} \\ \mpdash{3}
+11 & $\left[ \frac{3}{4},\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 99,103,108,109,114,119,121,126,131,135,139,144} \\ \mpdash{3}
+12 & $\left[ \frac{3}{4},\, \frac{1}{4},\, \frac{1}{2} \right]$ & {\ttfamily 100,104,105,110,111,115,122,123,127,136,140,141} \\ \mpdash{3}
+13 & $\left[ \frac{1}{2},\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 145,149,150,164,166,168,176,178,180,181,185,186} \\ \mpdash{3}
+14 & $\left[ \frac{1}{2},\, \frac{3}{4},\, \frac{1}{4} \right]$ & {\ttfamily 146,154,155,160,161,165,172,173,177,182,190,191} \\ \mpdash{3}
+15 & $\left[ \frac{3}{4},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 147,151,156,157,162,167,169,174,179,183,187,192} \\ \mpdash{3}
+16 & $\left[ \frac{3}{4},\, \frac{3}{4},\, 0 \right]$ & {\ttfamily 148,152,153,158,159,163,170,171,175,184,188,189} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 16d}\quad site symmetry: {\ttfamily .-3'm}} \\
+1 & $\left[ \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 1,5,6,20,22,24,32,34,36,37,41,42} \\ \mpdash{3}
+2 & $\left[ \frac{1}{2},\, \frac{3}{4},\, \frac{3}{4} \right]$ & {\ttfamily 2,10,11,16,17,21,28,29,33,38,46,47} \\ \mpdash{3}
+3 & $\left[ \frac{3}{4},\, \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 3,7,12,13,18,23,25,30,35,39,43,48} \\ \mpdash{3}
+4 & $\left[ \frac{3}{4},\, \frac{3}{4},\, \frac{1}{2} \right]$ & {\ttfamily 4,8,9,14,15,19,26,27,31,40,44,45} \\ \mpdash{3}
+5 & $\left[ \frac{1}{2},\, 0,\, 0 \right]$ & {\ttfamily 49,53,54,68,70,72,80,82,84,85,89,90} \\ \mpdash{3}
+6 & $\left[ \frac{1}{2},\, \frac{1}{4},\, \frac{1}{4} \right]$ & {\ttfamily 50,58,59,64,65,69,76,77,81,86,94,95} \\ \mpdash{3}
+7 & $\left[ \frac{3}{4},\, 0,\, \frac{1}{4} \right]$ & {\ttfamily 51,55,60,61,66,71,73,78,83,87,91,96} \\ \mpdash{3}
+8 & $\left[ \frac{3}{4},\, \frac{1}{4},\, 0 \right]$ & {\ttfamily 52,56,57,62,63,67,74,75,79,88,92,93} \\ \mpdash{3}
+9 & $\left[ 0,\, \frac{1}{2},\, 0 \right]$ & {\ttfamily 97,101,102,116,118,120,128,130,132,133,137,138} \\ \mpdash{3}
+10 & $\left[ 0,\, \frac{3}{4},\, \frac{1}{4} \right]$ & {\ttfamily 98,106,107,112,113,117,124,125,129,134,142,143} \\ \mpdash{3}
+11 & $\left[ \frac{1}{4},\, \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 99,103,108,109,114,119,121,126,131,135,139,144} \\ \mpdash{3}
+12 & $\left[ \frac{1}{4},\, \frac{3}{4},\, 0 \right]$ & {\ttfamily 100,104,105,110,111,115,122,123,127,136,140,141} \\ \mpdash{3}
+13 & $\left[ 0,\, 0,\, \frac{1}{2} \right]$ & {\ttfamily 145,149,150,164,166,168,176,178,180,181,185,186} \\ \mpdash{3}
+14 & $\left[ 0,\, \frac{1}{4},\, \frac{3}{4} \right]$ & {\ttfamily 146,154,155,160,161,165,172,173,177,182,190,191} \\ \mpdash{3}
+15 & $\left[ \frac{1}{4},\, 0,\, \frac{3}{4} \right]$ & {\ttfamily 147,151,156,157,162,167,169,174,179,183,187,192} \\ \mpdash{3}
+16 & $\left[ \frac{1}{4},\, \frac{1}{4},\, \frac{1}{2} \right]$ & {\ttfamily 148,152,153,158,159,163,170,171,175,184,188,189} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 32e}\quad site symmetry: {\ttfamily .3m}} \\
+1 & $\left[ x,\, x,\, x \right]$ & {\ttfamily 1,5,6,20,22,24} \\ \mpdash{3}
+2 & $\left[ x,\, \frac{1}{4} - x,\, \frac{1}{4} - x \right]$ & {\ttfamily 2,10,11,16,17,21} \\ \mpdash{3}
+3 & $\left[ \frac{1}{4} - x,\, x,\, \frac{1}{4} - x \right]$ & {\ttfamily 3,7,12,13,18,23} \\ \mpdash{3}
+4 & $\left[ \frac{1}{4} - x,\, \frac{1}{4} - x,\, x \right]$ & {\ttfamily 4,8,9,14,15,19} \\ \mpdash{3}
+5 & $\left[ x + \frac{1}{4},\, - x,\, x + \frac{1}{4} \right]$ & {\ttfamily 25,30,35,39,43,48} \\ \mpdash{3}
+6 & $\left[ x + \frac{1}{4},\, x + \frac{1}{4},\, - x \right]$ & {\ttfamily 26,27,31,40,44,45} \\ \mpdash{3}
+7 & $\left[ - x,\, x + \frac{1}{4},\, x + \frac{1}{4} \right]$ & {\ttfamily 28,29,33,38,46,47} \\ \mpdash{3}
+8 & $\left[ - x,\, - x,\, - x \right]$ & {\ttfamily 32,34,36,37,41,42} \\ \mpdash{3}
+9 & $\left[ x,\, x + \frac{1}{2},\, x + \frac{1}{2} \right]$ & {\ttfamily 49,53,54,68,70,72} \\ \mpdash{3}
+10 & $\left[ x,\, \frac{3}{4} - x,\, \frac{3}{4} - x \right]$ & {\ttfamily 50,58,59,64,65,69} \\ \mpdash{3}
+11 & $\left[ \frac{1}{4} - x,\, x + \frac{1}{2},\, \frac{3}{4} - x \right]$ & {\ttfamily 51,55,60,61,66,71} \\ \mpdash{3}
+12 & $\left[ \frac{1}{4} - x,\, \frac{3}{4} - x,\, x + \frac{1}{2} \right]$ & {\ttfamily 52,56,57,62,63,67} \\ \mpdash{3}
+13 & $\left[ x + \frac{1}{4},\, \frac{1}{2} - x,\, x + \frac{3}{4} \right]$ & {\ttfamily 73,78,83,87,91,96} \\ \mpdash{3}
+14 & $\left[ x + \frac{1}{4},\, x + \frac{3}{4},\, \frac{1}{2} - x \right]$ & {\ttfamily 74,75,79,88,92,93} \\ \mpdash{3}
+15 & $\left[ - x,\, x + \frac{3}{4},\, x + \frac{3}{4} \right]$ & {\ttfamily 76,77,81,86,94,95} \\ \mpdash{3}
+16 & $\left[ - x,\, \frac{1}{2} - x,\, \frac{1}{2} - x \right]$ & {\ttfamily 80,82,84,85,89,90} \\ \mpdash{3}
+17 & $\left[ x + \frac{1}{2},\, x,\, x + \frac{1}{2} \right]$ & {\ttfamily 97,101,102,116,118,120} \\ \mpdash{3}
+18 & $\left[ x + \frac{1}{2},\, \frac{1}{4} - x,\, \frac{3}{4} - x \right]$ & {\ttfamily 98,106,107,112,113,117} \\ \mpdash{3}
+19 & $\left[ \frac{3}{4} - x,\, x,\, \frac{3}{4} - x \right]$ & {\ttfamily 99,103,108,109,114,119} \\ \mpdash{3}
+20 & $\left[ \frac{3}{4} - x,\, \frac{1}{4} - x,\, x + \frac{1}{2} \right]$ & {\ttfamily 100,104,105,110,111,115} \\ \mpdash{3}
+21 & $\left[ x + \frac{3}{4},\, - x,\, x + \frac{3}{4} \right]$ & {\ttfamily 121,126,131,135,139,144} \\ \mpdash{3}
+22 & $\left[ x + \frac{3}{4},\, x + \frac{1}{4},\, \frac{1}{2} - x \right]$ & {\ttfamily 122,123,127,136,140,141} \\ \mpdash{3}
+23 & $\left[ \frac{1}{2} - x,\, x + \frac{1}{4},\, x + \frac{3}{4} \right]$ & {\ttfamily 124,125,129,134,142,143} \\ \mpdash{3}
+24 & $\left[ \frac{1}{2} - x,\, - x,\, \frac{1}{2} - x \right]$ & {\ttfamily 128,130,132,133,137,138} \\ \mpdash{3}
+25 & $\left[ x + \frac{1}{2},\, x + \frac{1}{2},\, x \right]$ & {\ttfamily 145,149,150,164,166,168} \\ \mpdash{3}
+26 & $\left[ x + \frac{1}{2},\, \frac{3}{4} - x,\, \frac{1}{4} - x \right]$ & {\ttfamily 146,154,155,160,161,165} \\ \mpdash{3}
+27 & $\left[ \frac{3}{4} - x,\, x + \frac{1}{2},\, \frac{1}{4} - x \right]$ & {\ttfamily 147,151,156,157,162,167} \\ \mpdash{3}
+28 & $\left[ \frac{3}{4} - x,\, \frac{3}{4} - x,\, x \right]$ & {\ttfamily 148,152,153,158,159,163} \\ \mpdash{3}
+29 & $\left[ x + \frac{3}{4},\, \frac{1}{2} - x,\, x + \frac{1}{4} \right]$ & {\ttfamily 169,174,179,183,187,192} \\ \mpdash{3}
+30 & $\left[ x + \frac{3}{4},\, x + \frac{3}{4},\, - x \right]$ & {\ttfamily 170,171,175,184,188,189} \\ \mpdash{3}
+31 & $\left[ \frac{1}{2} - x,\, x + \frac{3}{4},\, x + \frac{1}{4} \right]$ & {\ttfamily 172,173,177,182,190,191} \\ \mpdash{3}
+32 & $\left[ \frac{1}{2} - x,\, \frac{1}{2} - x,\, - x \right]$ & {\ttfamily 176,178,180,181,185,186} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 48f}\quad site symmetry: {\ttfamily 2.mm}} \\
+1 & $\left[ x,\, \frac{1}{8},\, \frac{1}{8} \right]$ & {\ttfamily 1,2,21,22} \\ \mpdash{3}
+2 & $\left[ \frac{1}{4} - x,\, \frac{1}{8},\, \frac{1}{8} \right]$ & {\ttfamily 3,4,13,14} \\ \mpdash{3}
+3 & $\left[ \frac{1}{8},\, x,\, \frac{1}{8} \right]$ & {\ttfamily 5,12,18,20} \\ \mpdash{3}
+4 & $\left[ \frac{1}{8},\, \frac{1}{8},\, x \right]$ & {\ttfamily 6,9,15,24} \\ \mpdash{3}
+5 & $\left[ \frac{1}{8},\, \frac{1}{8},\, \frac{1}{4} - x \right]$ & {\ttfamily 7,11,16,23} \\ \mpdash{3}
+6 & $\left[ \frac{1}{8},\, \frac{1}{4} - x,\, \frac{1}{8} \right]$ & {\ttfamily 8,10,17,19} \\ \mpdash{3}
+7 & $\left[ x + \frac{1}{4},\, \frac{7}{8},\, \frac{3}{8} \right]$ & {\ttfamily 25,39,74,88} \\ \mpdash{3}
+8 & $\left[ x + \frac{1}{4},\, \frac{3}{8},\, \frac{7}{8} \right]$ & {\ttfamily 26,40,73,87} \\ \mpdash{3}
+9 & $\left[ \frac{3}{8},\, \frac{3}{8},\, - x \right]$ & {\ttfamily 27,45,180,186} \\ \mpdash{3}
+10 & $\left[ \frac{7}{8},\, \frac{3}{8},\, x + \frac{1}{4} \right]$ & {\ttfamily 28,47,179,187} \\ \mpdash{3}
+11 & $\left[ \frac{7}{8},\, x + \frac{1}{4},\, \frac{3}{8} \right]$ & {\ttfamily 29,46,127,140} \\ \mpdash{3}
+12 & $\left[ \frac{3}{8},\, - x,\, \frac{3}{8} \right]$ & {\ttfamily 30,48,128,137} \\ \mpdash{3}
+13 & $\left[ \frac{3}{8},\, x + \frac{1}{4},\, \frac{7}{8} \right]$ & {\ttfamily 31,44,125,142} \\ \mpdash{3}
+14 & $\left[ \frac{7}{8},\, - x,\, \frac{7}{8} \right]$ & {\ttfamily 32,41,126,144} \\ \mpdash{3}
+15 & $\left[ - x,\, \frac{3}{8},\, \frac{3}{8} \right]$ & {\ttfamily 33,38,82,85} \\ \mpdash{3}
+16 & $\left[ - x,\, \frac{7}{8},\, \frac{7}{8} \right]$ & {\ttfamily 34,37,81,86} \\ \mpdash{3}
+17 & $\left[ \frac{3}{8},\, \frac{7}{8},\, x + \frac{1}{4} \right]$ & {\ttfamily 35,43,172,191} \\ \mpdash{3}
+18 & $\left[ \frac{7}{8},\, \frac{7}{8},\, - x \right]$ & {\ttfamily 36,42,171,189} \\ \mpdash{3}
+19 & $\left[ x,\, \frac{5}{8},\, \frac{5}{8} \right]$ & {\ttfamily 49,50,69,70} \\ \mpdash{3}
+20 & $\left[ \frac{1}{4} - x,\, \frac{5}{8},\, \frac{5}{8} \right]$ & {\ttfamily 51,52,61,62} \\ \mpdash{3}
+21 & $\left[ \frac{1}{8},\, x + \frac{1}{2},\, \frac{5}{8} \right]$ & {\ttfamily 53,60,66,68} \\ \mpdash{3}
+22 & $\left[ \frac{1}{8},\, \frac{5}{8},\, x + \frac{1}{2} \right]$ & {\ttfamily 54,57,63,72} \\ \mpdash{3}
+23 & $\left[ \frac{1}{8},\, \frac{5}{8},\, \frac{3}{4} - x \right]$ & {\ttfamily 55,59,64,71} \\ \mpdash{3}
+24 & $\left[ \frac{1}{8},\, \frac{3}{4} - x,\, \frac{5}{8} \right]$ & {\ttfamily 56,58,65,67} \\ \mpdash{3}
+25 & $\left[ \frac{3}{8},\, \frac{7}{8},\, \frac{1}{2} - x \right]$ & {\ttfamily 75,93,132,138} \\ \mpdash{3}
+26 & $\left[ \frac{7}{8},\, \frac{7}{8},\, x + \frac{3}{4} \right]$ & {\ttfamily 76,95,131,139} \\ \mpdash{3}
+27 & $\left[ \frac{7}{8},\, x + \frac{3}{4},\, \frac{7}{8} \right]$ & {\ttfamily 77,94,175,188} \\ \mpdash{3}
+28 & $\left[ \frac{3}{8},\, \frac{1}{2} - x,\, \frac{7}{8} \right]$ & {\ttfamily 78,96,176,185} \\ \mpdash{3}
+29 & $\left[ \frac{3}{8},\, x + \frac{3}{4},\, \frac{3}{8} \right]$ & {\ttfamily 79,92,173,190} \\ \mpdash{3}
+30 & $\left[ \frac{7}{8},\, \frac{1}{2} - x,\, \frac{3}{8} \right]$ & {\ttfamily 80,89,174,192} \\ \mpdash{3}
+31 & $\left[ \frac{3}{8},\, \frac{3}{8},\, x + \frac{3}{4} \right]$ & {\ttfamily 83,91,124,143} \\ \mpdash{3}
+32 & $\left[ \frac{7}{8},\, \frac{3}{8},\, \frac{1}{2} - x \right]$ & {\ttfamily 84,90,123,141} \\ \mpdash{3}
+33 & $\left[ x + \frac{1}{2},\, \frac{1}{8},\, \frac{5}{8} \right]$ & {\ttfamily 97,98,117,118} \\ \mpdash{3}
+34 & $\left[ \frac{3}{4} - x,\, \frac{1}{8},\, \frac{5}{8} \right]$ & {\ttfamily 99,100,109,110} \\ \mpdash{3}
+35 & $\left[ \frac{5}{8},\, x,\, \frac{5}{8} \right]$ & {\ttfamily 101,108,114,116} \\ \mpdash{3}
+36 & $\left[ \frac{5}{8},\, \frac{1}{8},\, x + \frac{1}{2} \right]$ & {\ttfamily 102,105,111,120} \\ \mpdash{3}
+37 & $\left[ \frac{5}{8},\, \frac{1}{8},\, \frac{3}{4} - x \right]$ & {\ttfamily 103,107,112,119} \\ \mpdash{3}
+38 & $\left[ \frac{5}{8},\, \frac{1}{4} - x,\, \frac{5}{8} \right]$ & {\ttfamily 104,106,113,115} \\ \mpdash{3}
+39 & $\left[ x + \frac{3}{4},\, \frac{7}{8},\, \frac{7}{8} \right]$ & {\ttfamily 121,135,170,184} \\ \mpdash{3}
+40 & $\left[ x + \frac{3}{4},\, \frac{3}{8},\, \frac{3}{8} \right]$ & {\ttfamily 122,136,169,183} \\ \mpdash{3}
+41 & $\left[ \frac{1}{2} - x,\, \frac{3}{8},\, \frac{7}{8} \right]$ & {\ttfamily 129,134,178,181} \\ \mpdash{3}
+42 & $\left[ \frac{1}{2} - x,\, \frac{7}{8},\, \frac{3}{8} \right]$ & {\ttfamily 130,133,177,182} \\ \mpdash{3}
+43 & $\left[ x + \frac{1}{2},\, \frac{5}{8},\, \frac{1}{8} \right]$ & {\ttfamily 145,146,165,166} \\ \mpdash{3}
+44 & $\left[ \frac{3}{4} - x,\, \frac{5}{8},\, \frac{1}{8} \right]$ & {\ttfamily 147,148,157,158} \\ \mpdash{3}
+45 & $\left[ \frac{5}{8},\, x + \frac{1}{2},\, \frac{1}{8} \right]$ & {\ttfamily 149,156,162,164} \\ \mpdash{3}
+46 & $\left[ \frac{5}{8},\, \frac{5}{8},\, x \right]$ & {\ttfamily 150,153,159,168} \\ \mpdash{3}
+47 & $\left[ \frac{5}{8},\, \frac{5}{8},\, \frac{1}{4} - x \right]$ & {\ttfamily 151,155,160,167} \\ \mpdash{3}
+48 & $\left[ \frac{5}{8},\, \frac{3}{4} - x,\, \frac{1}{8} \right]$ & {\ttfamily 152,154,161,163} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 96g}\quad site symmetry: {\ttfamily ..m}} \\
+1 & $\left[ x,\, x,\, z \right]$ & {\ttfamily 1,20} \\ \mpdash{3}
+2 & $\left[ x,\, \frac{1}{4} - x,\, \frac{1}{4} - z \right]$ & {\ttfamily 2,17} \\ \mpdash{3}
+3 & $\left[ \frac{1}{4} - x,\, x,\, \frac{1}{4} - z \right]$ & {\ttfamily 3,18} \\ \mpdash{3}
+4 & $\left[ \frac{1}{4} - x,\, \frac{1}{4} - x,\, z \right]$ & {\ttfamily 4,19} \\ \mpdash{3}
+5 & $\left[ z,\, x,\, x \right]$ & {\ttfamily 5,24} \\ \mpdash{3}
+6 & $\left[ x,\, z,\, x \right]$ & {\ttfamily 6,22} \\ \mpdash{3}
+7 & $\left[ \frac{1}{4} - x,\, z,\, \frac{1}{4} - x \right]$ & {\ttfamily 7,13} \\ \mpdash{3}
+8 & $\left[ \frac{1}{4} - z,\, \frac{1}{4} - x,\, x \right]$ & {\ttfamily 8,15} \\ \mpdash{3}
+9 & $\left[ \frac{1}{4} - x,\, \frac{1}{4} - z,\, x \right]$ & {\ttfamily 9,14} \\ \mpdash{3}
+10 & $\left[ z,\, \frac{1}{4} - x,\, \frac{1}{4} - x \right]$ & {\ttfamily 10,16} \\ \mpdash{3}
+11 & $\left[ x,\, \frac{1}{4} - z,\, \frac{1}{4} - x \right]$ & {\ttfamily 11,21} \\ \mpdash{3}
+12 & $\left[ \frac{1}{4} - z,\, x,\, \frac{1}{4} - x \right]$ & {\ttfamily 12,23} \\ \mpdash{3}
+13 & $\left[ x + \frac{1}{4},\, - z,\, x + \frac{1}{4} \right]$ & {\ttfamily 25,43} \\ \mpdash{3}
+14 & $\left[ x + \frac{1}{4},\, z + \frac{1}{4},\, - x \right]$ & {\ttfamily 26,45} \\ \mpdash{3}
+15 & $\left[ z + \frac{1}{4},\, x + \frac{1}{4},\, - x \right]$ & {\ttfamily 27,44} \\ \mpdash{3}
+16 & $\left[ - z,\, x + \frac{1}{4},\, x + \frac{1}{4} \right]$ & {\ttfamily 28,46} \\ \mpdash{3}
+17 & $\left[ - x,\, x + \frac{1}{4},\, z + \frac{1}{4} \right]$ & {\ttfamily 29,38} \\ \mpdash{3}
+18 & $\left[ x + \frac{1}{4},\, - x,\, z + \frac{1}{4} \right]$ & {\ttfamily 30,39} \\ \mpdash{3}
+19 & $\left[ x + \frac{1}{4},\, x + \frac{1}{4},\, - z \right]$ & {\ttfamily 31,40} \\ \mpdash{3}
+20 & $\left[ - x,\, - x,\, - z \right]$ & {\ttfamily 32,37} \\ \mpdash{3}
+21 & $\left[ - x,\, z + \frac{1}{4},\, x + \frac{1}{4} \right]$ & {\ttfamily 33,47} \\ \mpdash{3}
+22 & $\left[ - x,\, - z,\, - x \right]$ & {\ttfamily 34,42} \\ \mpdash{3}
+23 & $\left[ z + \frac{1}{4},\, - x,\, x + \frac{1}{4} \right]$ & {\ttfamily 35,48} \\ \mpdash{3}
+24 & $\left[ - z,\, - x,\, - x \right]$ & {\ttfamily 36,41} \\ \mpdash{3}
+25 & $\left[ x,\, x + \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 49,68} \\ \mpdash{3}
+26 & $\left[ x,\, \frac{3}{4} - x,\, \frac{3}{4} - z \right]$ & {\ttfamily 50,65} \\ \mpdash{3}
+27 & $\left[ \frac{1}{4} - x,\, x + \frac{1}{2},\, \frac{3}{4} - z \right]$ & {\ttfamily 51,66} \\ \mpdash{3}
+28 & $\left[ \frac{1}{4} - x,\, \frac{3}{4} - x,\, z + \frac{1}{2} \right]$ & {\ttfamily 52,67} \\ \mpdash{3}
+29 & $\left[ z,\, x + \frac{1}{2},\, x + \frac{1}{2} \right]$ & {\ttfamily 53,72} \\ \mpdash{3}
+30 & $\left[ x,\, z + \frac{1}{2},\, x + \frac{1}{2} \right]$ & {\ttfamily 54,70} \\ \mpdash{3}
+31 & $\left[ \frac{1}{4} - x,\, z + \frac{1}{2},\, \frac{3}{4} - x \right]$ & {\ttfamily 55,61} \\ \mpdash{3}
+32 & $\left[ \frac{1}{4} - z,\, \frac{3}{4} - x,\, x + \frac{1}{2} \right]$ & {\ttfamily 56,63} \\ \mpdash{3}
+33 & $\left[ \frac{1}{4} - x,\, \frac{3}{4} - z,\, x + \frac{1}{2} \right]$ & {\ttfamily 57,62} \\ \mpdash{3}
+34 & $\left[ z,\, \frac{3}{4} - x,\, \frac{3}{4} - x \right]$ & {\ttfamily 58,64} \\ \mpdash{3}
+35 & $\left[ x,\, \frac{3}{4} - z,\, \frac{3}{4} - x \right]$ & {\ttfamily 59,69} \\ \mpdash{3}
+36 & $\left[ \frac{1}{4} - z,\, x + \frac{1}{2},\, \frac{3}{4} - x \right]$ & {\ttfamily 60,71} \\ \mpdash{3}
+37 & $\left[ x + \frac{1}{4},\, \frac{1}{2} - z,\, x + \frac{3}{4} \right]$ & {\ttfamily 73,91} \\ \mpdash{3}
+38 & $\left[ x + \frac{1}{4},\, z + \frac{3}{4},\, \frac{1}{2} - x \right]$ & {\ttfamily 74,93} \\ \mpdash{3}
+39 & $\left[ z + \frac{1}{4},\, x + \frac{3}{4},\, \frac{1}{2} - x \right]$ & {\ttfamily 75,92} \\ \mpdash{3}
+40 & $\left[ - z,\, x + \frac{3}{4},\, x + \frac{3}{4} \right]$ & {\ttfamily 76,94} \\ \mpdash{3}
+41 & $\left[ - x,\, x + \frac{3}{4},\, z + \frac{3}{4} \right]$ & {\ttfamily 77,86} \\ \mpdash{3}
+42 & $\left[ x + \frac{1}{4},\, \frac{1}{2} - x,\, z + \frac{3}{4} \right]$ & {\ttfamily 78,87} \\ \mpdash{3}
+43 & $\left[ x + \frac{1}{4},\, x + \frac{3}{4},\, \frac{1}{2} - z \right]$ & {\ttfamily 79,88} \\ \mpdash{3}
+44 & $\left[ - x,\, \frac{1}{2} - x,\, \frac{1}{2} - z \right]$ & {\ttfamily 80,85} \\ \mpdash{3}
+45 & $\left[ - x,\, z + \frac{3}{4},\, x + \frac{3}{4} \right]$ & {\ttfamily 81,95} \\ \mpdash{3}
+46 & $\left[ - x,\, \frac{1}{2} - z,\, \frac{1}{2} - x \right]$ & {\ttfamily 82,90} \\ \mpdash{3}
+47 & $\left[ z + \frac{1}{4},\, \frac{1}{2} - x,\, x + \frac{3}{4} \right]$ & {\ttfamily 83,96} \\ \mpdash{3}
+48 & $\left[ - z,\, \frac{1}{2} - x,\, \frac{1}{2} - x \right]$ & {\ttfamily 84,89} \\ \mpdash{3}
+49 & $\left[ x + \frac{1}{2},\, x,\, z + \frac{1}{2} \right]$ & {\ttfamily 97,116} \\ \mpdash{3}
+50 & $\left[ x + \frac{1}{2},\, \frac{1}{4} - x,\, \frac{3}{4} - z \right]$ & {\ttfamily 98,113} \\ \mpdash{3}
+51 & $\left[ \frac{3}{4} - x,\, x,\, \frac{3}{4} - z \right]$ & {\ttfamily 99,114} \\ \mpdash{3}
+52 & $\left[ \frac{3}{4} - x,\, \frac{1}{4} - x,\, z + \frac{1}{2} \right]$ & {\ttfamily 100,115} \\ \mpdash{3}
+53 & $\left[ z + \frac{1}{2},\, x,\, x + \frac{1}{2} \right]$ & {\ttfamily 101,120} \\ \mpdash{3}
+54 & $\left[ x + \frac{1}{2},\, z,\, x + \frac{1}{2} \right]$ & {\ttfamily 102,118} \\ \mpdash{3}
+55 & $\left[ \frac{3}{4} - x,\, z,\, \frac{3}{4} - x \right]$ & {\ttfamily 103,109} \\ \mpdash{3}
+56 & $\left[ \frac{3}{4} - z,\, \frac{1}{4} - x,\, x + \frac{1}{2} \right]$ & {\ttfamily 104,111} \\ \mpdash{3}
+57 & $\left[ \frac{3}{4} - x,\, \frac{1}{4} - z,\, x + \frac{1}{2} \right]$ & {\ttfamily 105,110} \\ \mpdash{3}
+58 & $\left[ z + \frac{1}{2},\, \frac{1}{4} - x,\, \frac{3}{4} - x \right]$ & {\ttfamily 106,112} \\ \mpdash{3}
+59 & $\left[ x + \frac{1}{2},\, \frac{1}{4} - z,\, \frac{3}{4} - x \right]$ & {\ttfamily 107,117} \\ \mpdash{3}
+60 & $\left[ \frac{3}{4} - z,\, x,\, \frac{3}{4} - x \right]$ & {\ttfamily 108,119} \\ \mpdash{3}
+61 & $\left[ x + \frac{3}{4},\, - z,\, x + \frac{3}{4} \right]$ & {\ttfamily 121,139} \\ \mpdash{3}
+62 & $\left[ x + \frac{3}{4},\, z + \frac{1}{4},\, \frac{1}{2} - x \right]$ & {\ttfamily 122,141} \\ \mpdash{3}
+63 & $\left[ z + \frac{3}{4},\, x + \frac{1}{4},\, \frac{1}{2} - x \right]$ & {\ttfamily 123,140} \\ \mpdash{3}
+64 & $\left[ \frac{1}{2} - z,\, x + \frac{1}{4},\, x + \frac{3}{4} \right]$ & {\ttfamily 124,142} \\ \mpdash{3}
+65 & $\left[ \frac{1}{2} - x,\, x + \frac{1}{4},\, z + \frac{3}{4} \right]$ & {\ttfamily 125,134} \\ \mpdash{3}
+66 & $\left[ x + \frac{3}{4},\, - x,\, z + \frac{3}{4} \right]$ & {\ttfamily 126,135} \\ \mpdash{3}
+67 & $\left[ x + \frac{3}{4},\, x + \frac{1}{4},\, \frac{1}{2} - z \right]$ & {\ttfamily 127,136} \\ \mpdash{3}
+68 & $\left[ \frac{1}{2} - x,\, - x,\, \frac{1}{2} - z \right]$ & {\ttfamily 128,133} \\ \mpdash{3}
+69 & $\left[ \frac{1}{2} - x,\, z + \frac{1}{4},\, x + \frac{3}{4} \right]$ & {\ttfamily 129,143} \\ \mpdash{3}
+70 & $\left[ \frac{1}{2} - x,\, - z,\, \frac{1}{2} - x \right]$ & {\ttfamily 130,138} \\ \mpdash{3}
+71 & $\left[ z + \frac{3}{4},\, - x,\, x + \frac{3}{4} \right]$ & {\ttfamily 131,144} \\ \mpdash{3}
+72 & $\left[ \frac{1}{2} - z,\, - x,\, \frac{1}{2} - x \right]$ & {\ttfamily 132,137} \\ \mpdash{3}
+73 & $\left[ x + \frac{1}{2},\, x + \frac{1}{2},\, z \right]$ & {\ttfamily 145,164} \\ \mpdash{3}
+74 & $\left[ x + \frac{1}{2},\, \frac{3}{4} - x,\, \frac{1}{4} - z \right]$ & {\ttfamily 146,161} \\ \mpdash{3}
+75 & $\left[ \frac{3}{4} - x,\, x + \frac{1}{2},\, \frac{1}{4} - z \right]$ & {\ttfamily 147,162} \\ \mpdash{3}
+76 & $\left[ \frac{3}{4} - x,\, \frac{3}{4} - x,\, z \right]$ & {\ttfamily 148,163} \\ \mpdash{3}
+77 & $\left[ z + \frac{1}{2},\, x + \frac{1}{2},\, x \right]$ & {\ttfamily 149,168} \\ \mpdash{3}
+78 & $\left[ x + \frac{1}{2},\, z + \frac{1}{2},\, x \right]$ & {\ttfamily 150,166} \\ \mpdash{3}
+79 & $\left[ \frac{3}{4} - x,\, z + \frac{1}{2},\, \frac{1}{4} - x \right]$ & {\ttfamily 151,157} \\ \mpdash{3}
+80 & $\left[ \frac{3}{4} - z,\, \frac{3}{4} - x,\, x \right]$ & {\ttfamily 152,159} \\ \mpdash{3}
+81 & $\left[ \frac{3}{4} - x,\, \frac{3}{4} - z,\, x \right]$ & {\ttfamily 153,158} \\ \mpdash{3}
+82 & $\left[ z + \frac{1}{2},\, \frac{3}{4} - x,\, \frac{1}{4} - x \right]$ & {\ttfamily 154,160} \\ \mpdash{3}
+83 & $\left[ x + \frac{1}{2},\, \frac{3}{4} - z,\, \frac{1}{4} - x \right]$ & {\ttfamily 155,165} \\ \mpdash{3}
+84 & $\left[ \frac{3}{4} - z,\, x + \frac{1}{2},\, \frac{1}{4} - x \right]$ & {\ttfamily 156,167} \\ \mpdash{3}
+85 & $\left[ x + \frac{3}{4},\, \frac{1}{2} - z,\, x + \frac{1}{4} \right]$ & {\ttfamily 169,187} \\ \mpdash{3}
+86 & $\left[ x + \frac{3}{4},\, z + \frac{3}{4},\, - x \right]$ & {\ttfamily 170,189} \\ \mpdash{3}
+87 & $\left[ z + \frac{3}{4},\, x + \frac{3}{4},\, - x \right]$ & {\ttfamily 171,188} \\ \mpdash{3}
+88 & $\left[ \frac{1}{2} - z,\, x + \frac{3}{4},\, x + \frac{1}{4} \right]$ & {\ttfamily 172,190} \\ \mpdash{3}
+89 & $\left[ \frac{1}{2} - x,\, x + \frac{3}{4},\, z + \frac{1}{4} \right]$ & {\ttfamily 173,182} \\ \mpdash{3}
+90 & $\left[ x + \frac{3}{4},\, \frac{1}{2} - x,\, z + \frac{1}{4} \right]$ & {\ttfamily 174,183} \\ \mpdash{3}
+91 & $\left[ x + \frac{3}{4},\, x + \frac{3}{4},\, - z \right]$ & {\ttfamily 175,184} \\ \mpdash{3}
+92 & $\left[ \frac{1}{2} - x,\, \frac{1}{2} - x,\, - z \right]$ & {\ttfamily 176,181} \\ \mpdash{3}
+93 & $\left[ \frac{1}{2} - x,\, z + \frac{3}{4},\, x + \frac{1}{4} \right]$ & {\ttfamily 177,191} \\ \mpdash{3}
+94 & $\left[ \frac{1}{2} - x,\, \frac{1}{2} - z,\, - x \right]$ & {\ttfamily 178,186} \\ \mpdash{3}
+95 & $\left[ z + \frac{3}{4},\, \frac{1}{2} - x,\, x + \frac{1}{4} \right]$ & {\ttfamily 179,192} \\ \mpdash{3}
+96 & $\left[ \frac{1}{2} - z,\, \frac{1}{2} - x,\, - x \right]$ & {\ttfamily 180,185} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 96h}\quad site symmetry: {\ttfamily ..2'}} \\
+1 & $\left[ 0,\, y,\, - y \right]$ & {\ttfamily 1,34} \\ \mpdash{3}
+2 & $\left[ 0,\, \frac{1}{4} - y,\, y + \frac{1}{4} \right]$ & {\ttfamily 2,33} \\ \mpdash{3}
+3 & $\left[ \frac{1}{4},\, y,\, y + \frac{1}{4} \right]$ & {\ttfamily 3,25} \\ \mpdash{3}
+4 & $\left[ \frac{1}{4},\, \frac{1}{4} - y,\, - y \right]$ & {\ttfamily 4,26} \\ \mpdash{3}
+5 & $\left[ - y,\, 0,\, y \right]$ & {\ttfamily 5,32} \\ \mpdash{3}
+6 & $\left[ y,\, - y,\, 0 \right]$ & {\ttfamily 6,36} \\ \mpdash{3}
+7 & $\left[ \frac{1}{4} - y,\, - y,\, \frac{1}{4} \right]$ & {\ttfamily 7,35} \\ \mpdash{3}
+8 & $\left[ y + \frac{1}{4},\, \frac{1}{4},\, y \right]$ & {\ttfamily 8,31} \\ \mpdash{3}
+9 & $\left[ \frac{1}{4} - y,\, y + \frac{1}{4},\, 0 \right]$ & {\ttfamily 9,27} \\ \mpdash{3}
+10 & $\left[ - y,\, \frac{1}{4},\, \frac{1}{4} - y \right]$ & {\ttfamily 10,29} \\ \mpdash{3}
+11 & $\left[ y,\, y + \frac{1}{4},\, \frac{1}{4} \right]$ & {\ttfamily 11,28} \\ \mpdash{3}
+12 & $\left[ y + \frac{1}{4},\, 0,\, \frac{1}{4} - y \right]$ & {\ttfamily 12,30} \\ \mpdash{3}
+13 & $\left[ \frac{1}{4},\, - y,\, \frac{1}{4} - y \right]$ & {\ttfamily 13,39} \\ \mpdash{3}
+14 & $\left[ \frac{1}{4},\, y + \frac{1}{4},\, y \right]$ & {\ttfamily 14,40} \\ \mpdash{3}
+15 & $\left[ y + \frac{1}{4},\, \frac{1}{4} - y,\, 0 \right]$ & {\ttfamily 15,45} \\ \mpdash{3}
+16 & $\left[ - y,\, \frac{1}{4} - y,\, \frac{1}{4} \right]$ & {\ttfamily 16,47} \\ \mpdash{3}
+17 & $\left[ y,\, \frac{1}{4},\, y + \frac{1}{4} \right]$ & {\ttfamily 17,46} \\ \mpdash{3}
+18 & $\left[ \frac{1}{4} - y,\, 0,\, y + \frac{1}{4} \right]$ & {\ttfamily 18,48} \\ \mpdash{3}
+19 & $\left[ \frac{1}{4} - y,\, \frac{1}{4},\, - y \right]$ & {\ttfamily 19,44} \\ \mpdash{3}
+20 & $\left[ y,\, 0,\, - y \right]$ & {\ttfamily 20,41} \\ \mpdash{3}
+21 & $\left[ 0,\, y + \frac{1}{4},\, \frac{1}{4} - y \right]$ & {\ttfamily 21,38} \\ \mpdash{3}
+22 & $\left[ 0,\, - y,\, y \right]$ & {\ttfamily 22,37} \\ \mpdash{3}
+23 & $\left[ y + \frac{1}{4},\, y,\, \frac{1}{4} \right]$ & {\ttfamily 23,43} \\ \mpdash{3}
+24 & $\left[ - y,\, y,\, 0 \right]$ & {\ttfamily 24,42} \\ \mpdash{3}
+25 & $\left[ 0,\, y + \frac{1}{2},\, \frac{1}{2} - y \right]$ & {\ttfamily 49,82} \\ \mpdash{3}
+26 & $\left[ 0,\, \frac{3}{4} - y,\, y + \frac{3}{4} \right]$ & {\ttfamily 50,81} \\ \mpdash{3}
+27 & $\left[ \frac{1}{4},\, y + \frac{1}{2},\, y + \frac{3}{4} \right]$ & {\ttfamily 51,73} \\ \mpdash{3}
+28 & $\left[ \frac{1}{4},\, \frac{3}{4} - y,\, \frac{1}{2} - y \right]$ & {\ttfamily 52,74} \\ \mpdash{3}
+29 & $\left[ - y,\, \frac{1}{2},\, y + \frac{1}{2} \right]$ & {\ttfamily 53,80} \\ \mpdash{3}
+30 & $\left[ y,\, \frac{1}{2} - y,\, \frac{1}{2} \right]$ & {\ttfamily 54,84} \\ \mpdash{3}
+31 & $\left[ \frac{1}{4} - y,\, \frac{1}{2} - y,\, \frac{3}{4} \right]$ & {\ttfamily 55,83} \\ \mpdash{3}
+32 & $\left[ y + \frac{1}{4},\, \frac{3}{4},\, y + \frac{1}{2} \right]$ & {\ttfamily 56,79} \\ \mpdash{3}
+33 & $\left[ \frac{1}{4} - y,\, y + \frac{3}{4},\, \frac{1}{2} \right]$ & {\ttfamily 57,75} \\ \mpdash{3}
+34 & $\left[ - y,\, \frac{3}{4},\, \frac{3}{4} - y \right]$ & {\ttfamily 58,77} \\ \mpdash{3}
+35 & $\left[ y,\, y + \frac{3}{4},\, \frac{3}{4} \right]$ & {\ttfamily 59,76} \\ \mpdash{3}
+36 & $\left[ y + \frac{1}{4},\, \frac{1}{2},\, \frac{3}{4} - y \right]$ & {\ttfamily 60,78} \\ \mpdash{3}
+37 & $\left[ \frac{1}{4},\, \frac{1}{2} - y,\, \frac{3}{4} - y \right]$ & {\ttfamily 61,87} \\ \mpdash{3}
+38 & $\left[ \frac{1}{4},\, y + \frac{3}{4},\, y + \frac{1}{2} \right]$ & {\ttfamily 62,88} \\ \mpdash{3}
+39 & $\left[ y + \frac{1}{4},\, \frac{3}{4} - y,\, \frac{1}{2} \right]$ & {\ttfamily 63,93} \\ \mpdash{3}
+40 & $\left[ - y,\, \frac{3}{4} - y,\, \frac{3}{4} \right]$ & {\ttfamily 64,95} \\ \mpdash{3}
+41 & $\left[ y,\, \frac{3}{4},\, y + \frac{3}{4} \right]$ & {\ttfamily 65,94} \\ \mpdash{3}
+42 & $\left[ \frac{1}{4} - y,\, \frac{1}{2},\, y + \frac{3}{4} \right]$ & {\ttfamily 66,96} \\ \mpdash{3}
+43 & $\left[ \frac{1}{4} - y,\, \frac{3}{4},\, \frac{1}{2} - y \right]$ & {\ttfamily 67,92} \\ \mpdash{3}
+44 & $\left[ y,\, \frac{1}{2},\, \frac{1}{2} - y \right]$ & {\ttfamily 68,89} \\ \mpdash{3}
+45 & $\left[ 0,\, y + \frac{3}{4},\, \frac{3}{4} - y \right]$ & {\ttfamily 69,86} \\ \mpdash{3}
+46 & $\left[ 0,\, \frac{1}{2} - y,\, y + \frac{1}{2} \right]$ & {\ttfamily 70,85} \\ \mpdash{3}
+47 & $\left[ y + \frac{1}{4},\, y + \frac{1}{2},\, \frac{3}{4} \right]$ & {\ttfamily 71,91} \\ \mpdash{3}
+48 & $\left[ - y,\, y + \frac{1}{2},\, \frac{1}{2} \right]$ & {\ttfamily 72,90} \\ \mpdash{3}
+49 & $\left[ \frac{1}{2},\, y,\, \frac{1}{2} - y \right]$ & {\ttfamily 97,130} \\ \mpdash{3}
+50 & $\left[ \frac{1}{2},\, \frac{1}{4} - y,\, y + \frac{3}{4} \right]$ & {\ttfamily 98,129} \\ \mpdash{3}
+51 & $\left[ \frac{3}{4},\, y,\, y + \frac{3}{4} \right]$ & {\ttfamily 99,121} \\ \mpdash{3}
+52 & $\left[ \frac{3}{4},\, \frac{1}{4} - y,\, \frac{1}{2} - y \right]$ & {\ttfamily 100,122} \\ \mpdash{3}
+53 & $\left[ \frac{1}{2} - y,\, 0,\, y + \frac{1}{2} \right]$ & {\ttfamily 101,128} \\ \mpdash{3}
+54 & $\left[ y + \frac{1}{2},\, - y,\, \frac{1}{2} \right]$ & {\ttfamily 102,132} \\ \mpdash{3}
+55 & $\left[ \frac{3}{4} - y,\, - y,\, \frac{3}{4} \right]$ & {\ttfamily 103,131} \\ \mpdash{3}
+56 & $\left[ y + \frac{3}{4},\, \frac{1}{4},\, y + \frac{1}{2} \right]$ & {\ttfamily 104,127} \\ \mpdash{3}
+57 & $\left[ \frac{3}{4} - y,\, y + \frac{1}{4},\, \frac{1}{2} \right]$ & {\ttfamily 105,123} \\ \mpdash{3}
+58 & $\left[ \frac{1}{2} - y,\, \frac{1}{4},\, \frac{3}{4} - y \right]$ & {\ttfamily 106,125} \\ \mpdash{3}
+59 & $\left[ y + \frac{1}{2},\, y + \frac{1}{4},\, \frac{3}{4} \right]$ & {\ttfamily 107,124} \\ \mpdash{3}
+60 & $\left[ y + \frac{3}{4},\, 0,\, \frac{3}{4} - y \right]$ & {\ttfamily 108,126} \\ \mpdash{3}
+61 & $\left[ \frac{3}{4},\, - y,\, \frac{3}{4} - y \right]$ & {\ttfamily 109,135} \\ \mpdash{3}
+62 & $\left[ \frac{3}{4},\, y + \frac{1}{4},\, y + \frac{1}{2} \right]$ & {\ttfamily 110,136} \\ \mpdash{3}
+63 & $\left[ y + \frac{3}{4},\, \frac{1}{4} - y,\, \frac{1}{2} \right]$ & {\ttfamily 111,141} \\ \mpdash{3}
+64 & $\left[ \frac{1}{2} - y,\, \frac{1}{4} - y,\, \frac{3}{4} \right]$ & {\ttfamily 112,143} \\ \mpdash{3}
+65 & $\left[ y + \frac{1}{2},\, \frac{1}{4},\, y + \frac{3}{4} \right]$ & {\ttfamily 113,142} \\ \mpdash{3}
+66 & $\left[ \frac{3}{4} - y,\, 0,\, y + \frac{3}{4} \right]$ & {\ttfamily 114,144} \\ \mpdash{3}
+67 & $\left[ \frac{3}{4} - y,\, \frac{1}{4},\, \frac{1}{2} - y \right]$ & {\ttfamily 115,140} \\ \mpdash{3}
+68 & $\left[ y + \frac{1}{2},\, 0,\, \frac{1}{2} - y \right]$ & {\ttfamily 116,137} \\ \mpdash{3}
+69 & $\left[ \frac{1}{2},\, y + \frac{1}{4},\, \frac{3}{4} - y \right]$ & {\ttfamily 117,134} \\ \mpdash{3}
+70 & $\left[ \frac{1}{2},\, - y,\, y + \frac{1}{2} \right]$ & {\ttfamily 118,133} \\ \mpdash{3}
+71 & $\left[ y + \frac{3}{4},\, y,\, \frac{3}{4} \right]$ & {\ttfamily 119,139} \\ \mpdash{3}
+72 & $\left[ \frac{1}{2} - y,\, y,\, \frac{1}{2} \right]$ & {\ttfamily 120,138} \\ \mpdash{3}
+73 & $\left[ \frac{1}{2},\, y + \frac{1}{2},\, - y \right]$ & {\ttfamily 145,178} \\ \mpdash{3}
+74 & $\left[ \frac{1}{2},\, \frac{3}{4} - y,\, y + \frac{1}{4} \right]$ & {\ttfamily 146,177} \\ \mpdash{3}
+75 & $\left[ \frac{3}{4},\, y + \frac{1}{2},\, y + \frac{1}{4} \right]$ & {\ttfamily 147,169} \\ \mpdash{3}
+76 & $\left[ \frac{3}{4},\, \frac{3}{4} - y,\, - y \right]$ & {\ttfamily 148,170} \\ \mpdash{3}
+77 & $\left[ \frac{1}{2} - y,\, \frac{1}{2},\, y \right]$ & {\ttfamily 149,176} \\ \mpdash{3}
+78 & $\left[ y + \frac{1}{2},\, \frac{1}{2} - y,\, 0 \right]$ & {\ttfamily 150,180} \\ \mpdash{3}
+79 & $\left[ \frac{3}{4} - y,\, \frac{1}{2} - y,\, \frac{1}{4} \right]$ & {\ttfamily 151,179} \\ \mpdash{3}
+80 & $\left[ y + \frac{3}{4},\, \frac{3}{4},\, y \right]$ & {\ttfamily 152,175} \\ \mpdash{3}
+81 & $\left[ \frac{3}{4} - y,\, y + \frac{3}{4},\, 0 \right]$ & {\ttfamily 153,171} \\ \mpdash{3}
+82 & $\left[ \frac{1}{2} - y,\, \frac{3}{4},\, \frac{1}{4} - y \right]$ & {\ttfamily 154,173} \\ \mpdash{3}
+83 & $\left[ y + \frac{1}{2},\, y + \frac{3}{4},\, \frac{1}{4} \right]$ & {\ttfamily 155,172} \\ \mpdash{3}
+84 & $\left[ y + \frac{3}{4},\, \frac{1}{2},\, \frac{1}{4} - y \right]$ & {\ttfamily 156,174} \\ \mpdash{3}
+85 & $\left[ \frac{3}{4},\, \frac{1}{2} - y,\, \frac{1}{4} - y \right]$ & {\ttfamily 157,183} \\ \mpdash{3}
+86 & $\left[ \frac{3}{4},\, y + \frac{3}{4},\, y \right]$ & {\ttfamily 158,184} \\ \mpdash{3}
+87 & $\left[ y + \frac{3}{4},\, \frac{3}{4} - y,\, 0 \right]$ & {\ttfamily 159,189} \\ \mpdash{3}
+88 & $\left[ \frac{1}{2} - y,\, \frac{3}{4} - y,\, \frac{1}{4} \right]$ & {\ttfamily 160,191} \\ \mpdash{3}
+89 & $\left[ y + \frac{1}{2},\, \frac{3}{4},\, y + \frac{1}{4} \right]$ & {\ttfamily 161,190} \\ \mpdash{3}
+90 & $\left[ \frac{3}{4} - y,\, \frac{1}{2},\, y + \frac{1}{4} \right]$ & {\ttfamily 162,192} \\ \mpdash{3}
+91 & $\left[ \frac{3}{4} - y,\, \frac{3}{4},\, - y \right]$ & {\ttfamily 163,188} \\ \mpdash{3}
+92 & $\left[ y + \frac{1}{2},\, \frac{1}{2},\, - y \right]$ & {\ttfamily 164,185} \\ \mpdash{3}
+93 & $\left[ \frac{1}{2},\, y + \frac{3}{4},\, \frac{1}{4} - y \right]$ & {\ttfamily 165,182} \\ \mpdash{3}
+94 & $\left[ \frac{1}{2},\, \frac{1}{2} - y,\, y \right]$ & {\ttfamily 166,181} \\ \mpdash{3}
+95 & $\left[ y + \frac{3}{4},\, y + \frac{1}{2},\, \frac{1}{4} \right]$ & {\ttfamily 167,187} \\ \mpdash{3}
+96 & $\left[ \frac{1}{2} - y,\, y + \frac{1}{2},\, 0 \right]$ & {\ttfamily 168,186} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 192i}\quad site symmetry: {\ttfamily 1}} \\
+1 & $\left[ x,\, y,\, z \right]$ & {\ttfamily 1} \\ \mpdash{3}
+2 & $\left[ x,\, \frac{1}{4} - y,\, \frac{1}{4} - z \right]$ & {\ttfamily 2} \\ \mpdash{3}
+3 & $\left[ \frac{1}{4} - x,\, y,\, \frac{1}{4} - z \right]$ & {\ttfamily 3} \\ \mpdash{3}
+4 & $\left[ \frac{1}{4} - x,\, \frac{1}{4} - y,\, z \right]$ & {\ttfamily 4} \\ \mpdash{3}
+5 & $\left[ z,\, x,\, y \right]$ & {\ttfamily 5} \\ \mpdash{3}
+6 & $\left[ y,\, z,\, x \right]$ & {\ttfamily 6} \\ \mpdash{3}
+7 & $\left[ \frac{1}{4} - y,\, z,\, \frac{1}{4} - x \right]$ & {\ttfamily 7} \\ \mpdash{3}
+8 & $\left[ \frac{1}{4} - z,\, \frac{1}{4} - x,\, y \right]$ & {\ttfamily 8} \\ \mpdash{3}
+9 & $\left[ \frac{1}{4} - y,\, \frac{1}{4} - z,\, x \right]$ & {\ttfamily 9} \\ \mpdash{3}
+10 & $\left[ z,\, \frac{1}{4} - x,\, \frac{1}{4} - y \right]$ & {\ttfamily 10} \\ \mpdash{3}
+11 & $\left[ y,\, \frac{1}{4} - z,\, \frac{1}{4} - x \right]$ & {\ttfamily 11} \\ \mpdash{3}
+12 & $\left[ \frac{1}{4} - z,\, x,\, \frac{1}{4} - y \right]$ & {\ttfamily 12} \\ \mpdash{3}
+13 & $\left[ \frac{1}{4} - x,\, z,\, \frac{1}{4} - y \right]$ & {\ttfamily 13} \\ \mpdash{3}
+14 & $\left[ \frac{1}{4} - x,\, \frac{1}{4} - z,\, y \right]$ & {\ttfamily 14} \\ \mpdash{3}
+15 & $\left[ \frac{1}{4} - z,\, \frac{1}{4} - y,\, x \right]$ & {\ttfamily 15} \\ \mpdash{3}
+16 & $\left[ z,\, \frac{1}{4} - y,\, \frac{1}{4} - x \right]$ & {\ttfamily 16} \\ \mpdash{3}
+17 & $\left[ y,\, \frac{1}{4} - x,\, \frac{1}{4} - z \right]$ & {\ttfamily 17} \\ \mpdash{3}
+18 & $\left[ \frac{1}{4} - y,\, x,\, \frac{1}{4} - z \right]$ & {\ttfamily 18} \\ \mpdash{3}
+19 & $\left[ \frac{1}{4} - y,\, \frac{1}{4} - x,\, z \right]$ & {\ttfamily 19} \\ \mpdash{3}
+20 & $\left[ y,\, x,\, z \right]$ & {\ttfamily 20} \\ \mpdash{3}
+21 & $\left[ x,\, \frac{1}{4} - z,\, \frac{1}{4} - y \right]$ & {\ttfamily 21} \\ \mpdash{3}
+22 & $\left[ x,\, z,\, y \right]$ & {\ttfamily 22} \\ \mpdash{3}
+23 & $\left[ \frac{1}{4} - z,\, y,\, \frac{1}{4} - x \right]$ & {\ttfamily 23} \\ \mpdash{3}
+24 & $\left[ z,\, y,\, x \right]$ & {\ttfamily 24} \\ \mpdash{3}
+25 & $\left[ x + \frac{1}{4},\, - z,\, y + \frac{1}{4} \right]$ & {\ttfamily 25} \\ \mpdash{3}
+26 & $\left[ x + \frac{1}{4},\, z + \frac{1}{4},\, - y \right]$ & {\ttfamily 26} \\ \mpdash{3}
+27 & $\left[ z + \frac{1}{4},\, y + \frac{1}{4},\, - x \right]$ & {\ttfamily 27} \\ \mpdash{3}
+28 & $\left[ - z,\, y + \frac{1}{4},\, x + \frac{1}{4} \right]$ & {\ttfamily 28} \\ \mpdash{3}
+29 & $\left[ - y,\, x + \frac{1}{4},\, z + \frac{1}{4} \right]$ & {\ttfamily 29} \\ \mpdash{3}
+30 & $\left[ y + \frac{1}{4},\, - x,\, z + \frac{1}{4} \right]$ & {\ttfamily 30} \\ \mpdash{3}
+31 & $\left[ y + \frac{1}{4},\, x + \frac{1}{4},\, - z \right]$ & {\ttfamily 31} \\ \mpdash{3}
+32 & $\left[ - y,\, - x,\, - z \right]$ & {\ttfamily 32} \\ \mpdash{3}
+33 & $\left[ - x,\, z + \frac{1}{4},\, y + \frac{1}{4} \right]$ & {\ttfamily 33} \\ \mpdash{3}
+34 & $\left[ - x,\, - z,\, - y \right]$ & {\ttfamily 34} \\ \mpdash{3}
+35 & $\left[ z + \frac{1}{4},\, - y,\, x + \frac{1}{4} \right]$ & {\ttfamily 35} \\ \mpdash{3}
+36 & $\left[ - z,\, - y,\, - x \right]$ & {\ttfamily 36} \\ \mpdash{3}
+37 & $\left[ - x,\, - y,\, - z \right]$ & {\ttfamily 37} \\ \mpdash{3}
+38 & $\left[ - x,\, y + \frac{1}{4},\, z + \frac{1}{4} \right]$ & {\ttfamily 38} \\ \mpdash{3}
+39 & $\left[ x + \frac{1}{4},\, - y,\, z + \frac{1}{4} \right]$ & {\ttfamily 39} \\ \mpdash{3}
+40 & $\left[ x + \frac{1}{4},\, y + \frac{1}{4},\, - z \right]$ & {\ttfamily 40} \\ \mpdash{3}
+41 & $\left[ - z,\, - x,\, - y \right]$ & {\ttfamily 41} \\ \mpdash{3}
+42 & $\left[ - y,\, - z,\, - x \right]$ & {\ttfamily 42} \\ \mpdash{3}
+43 & $\left[ y + \frac{1}{4},\, - z,\, x + \frac{1}{4} \right]$ & {\ttfamily 43} \\ \mpdash{3}
+44 & $\left[ z + \frac{1}{4},\, x + \frac{1}{4},\, - y \right]$ & {\ttfamily 44} \\ \mpdash{3}
+45 & $\left[ y + \frac{1}{4},\, z + \frac{1}{4},\, - x \right]$ & {\ttfamily 45} \\ \mpdash{3}
+46 & $\left[ - z,\, x + \frac{1}{4},\, y + \frac{1}{4} \right]$ & {\ttfamily 46} \\ \mpdash{3}
+47 & $\left[ - y,\, z + \frac{1}{4},\, x + \frac{1}{4} \right]$ & {\ttfamily 47} \\ \mpdash{3}
+48 & $\left[ z + \frac{1}{4},\, - x,\, y + \frac{1}{4} \right]$ & {\ttfamily 48} \\ \mpdash{3}
+49 & $\left[ x,\, y + \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 49} \\ \mpdash{3}
+50 & $\left[ x,\, \frac{3}{4} - y,\, \frac{3}{4} - z \right]$ & {\ttfamily 50} \\ \mpdash{3}
+51 & $\left[ \frac{1}{4} - x,\, y + \frac{1}{2},\, \frac{3}{4} - z \right]$ & {\ttfamily 51} \\ \mpdash{3}
+52 & $\left[ \frac{1}{4} - x,\, \frac{3}{4} - y,\, z + \frac{1}{2} \right]$ & {\ttfamily 52} \\ \mpdash{3}
+53 & $\left[ z,\, x + \frac{1}{2},\, y + \frac{1}{2} \right]$ & {\ttfamily 53} \\ \mpdash{3}
+54 & $\left[ y,\, z + \frac{1}{2},\, x + \frac{1}{2} \right]$ & {\ttfamily 54} \\ \mpdash{3}
+55 & $\left[ \frac{1}{4} - y,\, z + \frac{1}{2},\, \frac{3}{4} - x \right]$ & {\ttfamily 55} \\ \mpdash{3}
+56 & $\left[ \frac{1}{4} - z,\, \frac{3}{4} - x,\, y + \frac{1}{2} \right]$ & {\ttfamily 56} \\ \mpdash{3}
+57 & $\left[ \frac{1}{4} - y,\, \frac{3}{4} - z,\, x + \frac{1}{2} \right]$ & {\ttfamily 57} \\ \mpdash{3}
+58 & $\left[ z,\, \frac{3}{4} - x,\, \frac{3}{4} - y \right]$ & {\ttfamily 58} \\ \mpdash{3}
+59 & $\left[ y,\, \frac{3}{4} - z,\, \frac{3}{4} - x \right]$ & {\ttfamily 59} \\ \mpdash{3}
+60 & $\left[ \frac{1}{4} - z,\, x + \frac{1}{2},\, \frac{3}{4} - y \right]$ & {\ttfamily 60} \\ \mpdash{3}
+61 & $\left[ \frac{1}{4} - x,\, z + \frac{1}{2},\, \frac{3}{4} - y \right]$ & {\ttfamily 61} \\ \mpdash{3}
+62 & $\left[ \frac{1}{4} - x,\, \frac{3}{4} - z,\, y + \frac{1}{2} \right]$ & {\ttfamily 62} \\ \mpdash{3}
+63 & $\left[ \frac{1}{4} - z,\, \frac{3}{4} - y,\, x + \frac{1}{2} \right]$ & {\ttfamily 63} \\ \mpdash{3}
+64 & $\left[ z,\, \frac{3}{4} - y,\, \frac{3}{4} - x \right]$ & {\ttfamily 64} \\ \mpdash{3}
+65 & $\left[ y,\, \frac{3}{4} - x,\, \frac{3}{4} - z \right]$ & {\ttfamily 65} \\ \mpdash{3}
+66 & $\left[ \frac{1}{4} - y,\, x + \frac{1}{2},\, \frac{3}{4} - z \right]$ & {\ttfamily 66} \\ \mpdash{3}
+67 & $\left[ \frac{1}{4} - y,\, \frac{3}{4} - x,\, z + \frac{1}{2} \right]$ & {\ttfamily 67} \\ \mpdash{3}
+68 & $\left[ y,\, x + \frac{1}{2},\, z + \frac{1}{2} \right]$ & {\ttfamily 68} \\ \mpdash{3}
+69 & $\left[ x,\, \frac{3}{4} - z,\, \frac{3}{4} - y \right]$ & {\ttfamily 69} \\ \mpdash{3}
+70 & $\left[ x,\, z + \frac{1}{2},\, y + \frac{1}{2} \right]$ & {\ttfamily 70} \\ \mpdash{3}
+71 & $\left[ \frac{1}{4} - z,\, y + \frac{1}{2},\, \frac{3}{4} - x \right]$ & {\ttfamily 71} \\ \mpdash{3}
+72 & $\left[ z,\, y + \frac{1}{2},\, x + \frac{1}{2} \right]$ & {\ttfamily 72} \\ \mpdash{3}
+73 & $\left[ x + \frac{1}{4},\, \frac{1}{2} - z,\, y + \frac{3}{4} \right]$ & {\ttfamily 73} \\ \mpdash{3}
+74 & $\left[ x + \frac{1}{4},\, z + \frac{3}{4},\, \frac{1}{2} - y \right]$ & {\ttfamily 74} \\ \mpdash{3}
+75 & $\left[ z + \frac{1}{4},\, y + \frac{3}{4},\, \frac{1}{2} - x \right]$ & {\ttfamily 75} \\ \mpdash{3}
+76 & $\left[ - z,\, y + \frac{3}{4},\, x + \frac{3}{4} \right]$ & {\ttfamily 76} \\ \mpdash{3}
+77 & $\left[ - y,\, x + \frac{3}{4},\, z + \frac{3}{4} \right]$ & {\ttfamily 77} \\ \mpdash{3}
+78 & $\left[ y + \frac{1}{4},\, \frac{1}{2} - x,\, z + \frac{3}{4} \right]$ & {\ttfamily 78} \\ \mpdash{3}
+79 & $\left[ y + \frac{1}{4},\, x + \frac{3}{4},\, \frac{1}{2} - z \right]$ & {\ttfamily 79} \\ \mpdash{3}
+80 & $\left[ - y,\, \frac{1}{2} - x,\, \frac{1}{2} - z \right]$ & {\ttfamily 80} \\ \mpdash{3}
+81 & $\left[ - x,\, z + \frac{3}{4},\, y + \frac{3}{4} \right]$ & {\ttfamily 81} \\ \mpdash{3}
+82 & $\left[ - x,\, \frac{1}{2} - z,\, \frac{1}{2} - y \right]$ & {\ttfamily 82} \\ \mpdash{3}
+83 & $\left[ z + \frac{1}{4},\, \frac{1}{2} - y,\, x + \frac{3}{4} \right]$ & {\ttfamily 83} \\ \mpdash{3}
+84 & $\left[ - z,\, \frac{1}{2} - y,\, \frac{1}{2} - x \right]$ & {\ttfamily 84} \\ \mpdash{3}
+85 & $\left[ - x,\, \frac{1}{2} - y,\, \frac{1}{2} - z \right]$ & {\ttfamily 85} \\ \mpdash{3}
+86 & $\left[ - x,\, y + \frac{3}{4},\, z + \frac{3}{4} \right]$ & {\ttfamily 86} \\ \mpdash{3}
+87 & $\left[ x + \frac{1}{4},\, \frac{1}{2} - y,\, z + \frac{3}{4} \right]$ & {\ttfamily 87} \\ \mpdash{3}
+88 & $\left[ x + \frac{1}{4},\, y + \frac{3}{4},\, \frac{1}{2} - z \right]$ & {\ttfamily 88} \\ \mpdash{3}
+89 & $\left[ - z,\, \frac{1}{2} - x,\, \frac{1}{2} - y \right]$ & {\ttfamily 89} \\ \mpdash{3}
+90 & $\left[ - y,\, \frac{1}{2} - z,\, \frac{1}{2} - x \right]$ & {\ttfamily 90} \\ \mpdash{3}
+91 & $\left[ y + \frac{1}{4},\, \frac{1}{2} - z,\, x + \frac{3}{4} \right]$ & {\ttfamily 91} \\ \mpdash{3}
+92 & $\left[ z + \frac{1}{4},\, x + \frac{3}{4},\, \frac{1}{2} - y \right]$ & {\ttfamily 92} \\ \mpdash{3}
+93 & $\left[ y + \frac{1}{4},\, z + \frac{3}{4},\, \frac{1}{2} - x \right]$ & {\ttfamily 93} \\ \mpdash{3}
+94 & $\left[ - z,\, x + \frac{3}{4},\, y + \frac{3}{4} \right]$ & {\ttfamily 94} \\ \mpdash{3}
+95 & $\left[ - y,\, z + \frac{3}{4},\, x + \frac{3}{4} \right]$ & {\ttfamily 95} \\ \mpdash{3}
+96 & $\left[ z + \frac{1}{4},\, \frac{1}{2} - x,\, y + \frac{3}{4} \right]$ & {\ttfamily 96} \\ \mpdash{3}
+97 & $\left[ x + \frac{1}{2},\, y,\, z + \frac{1}{2} \right]$ & {\ttfamily 97} \\ \mpdash{3}
+98 & $\left[ x + \frac{1}{2},\, \frac{1}{4} - y,\, \frac{3}{4} - z \right]$ & {\ttfamily 98} \\ \mpdash{3}
+99 & $\left[ \frac{3}{4} - x,\, y,\, \frac{3}{4} - z \right]$ & {\ttfamily 99} \\ \mpdash{3}
+100 & $\left[ \frac{3}{4} - x,\, \frac{1}{4} - y,\, z + \frac{1}{2} \right]$ & {\ttfamily 100} \\ \mpdash{3}
+101 & $\left[ z + \frac{1}{2},\, x,\, y + \frac{1}{2} \right]$ & {\ttfamily 101} \\ \mpdash{3}
+102 & $\left[ y + \frac{1}{2},\, z,\, x + \frac{1}{2} \right]$ & {\ttfamily 102} \\ \mpdash{3}
+103 & $\left[ \frac{3}{4} - y,\, z,\, \frac{3}{4} - x \right]$ & {\ttfamily 103} \\ \mpdash{3}
+104 & $\left[ \frac{3}{4} - z,\, \frac{1}{4} - x,\, y + \frac{1}{2} \right]$ & {\ttfamily 104} \\ \mpdash{3}
+105 & $\left[ \frac{3}{4} - y,\, \frac{1}{4} - z,\, x + \frac{1}{2} \right]$ & {\ttfamily 105} \\ \mpdash{3}
+106 & $\left[ z + \frac{1}{2},\, \frac{1}{4} - x,\, \frac{3}{4} - y \right]$ & {\ttfamily 106} \\ \mpdash{3}
+107 & $\left[ y + \frac{1}{2},\, \frac{1}{4} - z,\, \frac{3}{4} - x \right]$ & {\ttfamily 107} \\ \mpdash{3}
+108 & $\left[ \frac{3}{4} - z,\, x,\, \frac{3}{4} - y \right]$ & {\ttfamily 108} \\ \mpdash{3}
+109 & $\left[ \frac{3}{4} - x,\, z,\, \frac{3}{4} - y \right]$ & {\ttfamily 109} \\ \mpdash{3}
+110 & $\left[ \frac{3}{4} - x,\, \frac{1}{4} - z,\, y + \frac{1}{2} \right]$ & {\ttfamily 110} \\ \mpdash{3}
+111 & $\left[ \frac{3}{4} - z,\, \frac{1}{4} - y,\, x + \frac{1}{2} \right]$ & {\ttfamily 111} \\ \mpdash{3}
+112 & $\left[ z + \frac{1}{2},\, \frac{1}{4} - y,\, \frac{3}{4} - x \right]$ & {\ttfamily 112} \\ \mpdash{3}
+113 & $\left[ y + \frac{1}{2},\, \frac{1}{4} - x,\, \frac{3}{4} - z \right]$ & {\ttfamily 113} \\ \mpdash{3}
+114 & $\left[ \frac{3}{4} - y,\, x,\, \frac{3}{4} - z \right]$ & {\ttfamily 114} \\ \mpdash{3}
+115 & $\left[ \frac{3}{4} - y,\, \frac{1}{4} - x,\, z + \frac{1}{2} \right]$ & {\ttfamily 115} \\ \mpdash{3}
+116 & $\left[ y + \frac{1}{2},\, x,\, z + \frac{1}{2} \right]$ & {\ttfamily 116} \\ \mpdash{3}
+117 & $\left[ x + \frac{1}{2},\, \frac{1}{4} - z,\, \frac{3}{4} - y \right]$ & {\ttfamily 117} \\ \mpdash{3}
+118 & $\left[ x + \frac{1}{2},\, z,\, y + \frac{1}{2} \right]$ & {\ttfamily 118} \\ \mpdash{3}
+119 & $\left[ \frac{3}{4} - z,\, y,\, \frac{3}{4} - x \right]$ & {\ttfamily 119} \\ \mpdash{3}
+120 & $\left[ z + \frac{1}{2},\, y,\, x + \frac{1}{2} \right]$ & {\ttfamily 120} \\ \mpdash{3}
+121 & $\left[ x + \frac{3}{4},\, - z,\, y + \frac{3}{4} \right]$ & {\ttfamily 121} \\ \mpdash{3}
+122 & $\left[ x + \frac{3}{4},\, z + \frac{1}{4},\, \frac{1}{2} - y \right]$ & {\ttfamily 122} \\ \mpdash{3}
+123 & $\left[ z + \frac{3}{4},\, y + \frac{1}{4},\, \frac{1}{2} - x \right]$ & {\ttfamily 123} \\ \mpdash{3}
+124 & $\left[ \frac{1}{2} - z,\, y + \frac{1}{4},\, x + \frac{3}{4} \right]$ & {\ttfamily 124} \\ \mpdash{3}
+125 & $\left[ \frac{1}{2} - y,\, x + \frac{1}{4},\, z + \frac{3}{4} \right]$ & {\ttfamily 125} \\ \mpdash{3}
+126 & $\left[ y + \frac{3}{4},\, - x,\, z + \frac{3}{4} \right]$ & {\ttfamily 126} \\ \mpdash{3}
+127 & $\left[ y + \frac{3}{4},\, x + \frac{1}{4},\, \frac{1}{2} - z \right]$ & {\ttfamily 127} \\ \mpdash{3}
+128 & $\left[ \frac{1}{2} - y,\, - x,\, \frac{1}{2} - z \right]$ & {\ttfamily 128} \\ \mpdash{3}
+129 & $\left[ \frac{1}{2} - x,\, z + \frac{1}{4},\, y + \frac{3}{4} \right]$ & {\ttfamily 129} \\ \mpdash{3}
+130 & $\left[ \frac{1}{2} - x,\, - z,\, \frac{1}{2} - y \right]$ & {\ttfamily 130} \\ \mpdash{3}
+131 & $\left[ z + \frac{3}{4},\, - y,\, x + \frac{3}{4} \right]$ & {\ttfamily 131} \\ \mpdash{3}
+132 & $\left[ \frac{1}{2} - z,\, - y,\, \frac{1}{2} - x \right]$ & {\ttfamily 132} \\ \mpdash{3}
+133 & $\left[ \frac{1}{2} - x,\, - y,\, \frac{1}{2} - z \right]$ & {\ttfamily 133} \\ \mpdash{3}
+134 & $\left[ \frac{1}{2} - x,\, y + \frac{1}{4},\, z + \frac{3}{4} \right]$ & {\ttfamily 134} \\ \mpdash{3}
+135 & $\left[ x + \frac{3}{4},\, - y,\, z + \frac{3}{4} \right]$ & {\ttfamily 135} \\ \mpdash{3}
+136 & $\left[ x + \frac{3}{4},\, y + \frac{1}{4},\, \frac{1}{2} - z \right]$ & {\ttfamily 136} \\ \mpdash{3}
+137 & $\left[ \frac{1}{2} - z,\, - x,\, \frac{1}{2} - y \right]$ & {\ttfamily 137} \\ \mpdash{3}
+138 & $\left[ \frac{1}{2} - y,\, - z,\, \frac{1}{2} - x \right]$ & {\ttfamily 138} \\ \mpdash{3}
+139 & $\left[ y + \frac{3}{4},\, - z,\, x + \frac{3}{4} \right]$ & {\ttfamily 139} \\ \mpdash{3}
+140 & $\left[ z + \frac{3}{4},\, x + \frac{1}{4},\, \frac{1}{2} - y \right]$ & {\ttfamily 140} \\ \mpdash{3}
+141 & $\left[ y + \frac{3}{4},\, z + \frac{1}{4},\, \frac{1}{2} - x \right]$ & {\ttfamily 141} \\ \mpdash{3}
+142 & $\left[ \frac{1}{2} - z,\, x + \frac{1}{4},\, y + \frac{3}{4} \right]$ & {\ttfamily 142} \\ \mpdash{3}
+143 & $\left[ \frac{1}{2} - y,\, z + \frac{1}{4},\, x + \frac{3}{4} \right]$ & {\ttfamily 143} \\ \mpdash{3}
+144 & $\left[ z + \frac{3}{4},\, - x,\, y + \frac{3}{4} \right]$ & {\ttfamily 144} \\ \mpdash{3}
+145 & $\left[ x + \frac{1}{2},\, y + \frac{1}{2},\, z \right]$ & {\ttfamily 145} \\ \mpdash{3}
+146 & $\left[ x + \frac{1}{2},\, \frac{3}{4} - y,\, \frac{1}{4} - z \right]$ & {\ttfamily 146} \\ \mpdash{3}
+147 & $\left[ \frac{3}{4} - x,\, y + \frac{1}{2},\, \frac{1}{4} - z \right]$ & {\ttfamily 147} \\ \mpdash{3}
+148 & $\left[ \frac{3}{4} - x,\, \frac{3}{4} - y,\, z \right]$ & {\ttfamily 148} \\ \mpdash{3}
+149 & $\left[ z + \frac{1}{2},\, x + \frac{1}{2},\, y \right]$ & {\ttfamily 149} \\ \mpdash{3}
+150 & $\left[ y + \frac{1}{2},\, z + \frac{1}{2},\, x \right]$ & {\ttfamily 150} \\ \mpdash{3}
+151 & $\left[ \frac{3}{4} - y,\, z + \frac{1}{2},\, \frac{1}{4} - x \right]$ & {\ttfamily 151} \\ \mpdash{3}
+152 & $\left[ \frac{3}{4} - z,\, \frac{3}{4} - x,\, y \right]$ & {\ttfamily 152} \\ \mpdash{3}
+153 & $\left[ \frac{3}{4} - y,\, \frac{3}{4} - z,\, x \right]$ & {\ttfamily 153} \\ \mpdash{3}
+154 & $\left[ z + \frac{1}{2},\, \frac{3}{4} - x,\, \frac{1}{4} - y \right]$ & {\ttfamily 154} \\ \mpdash{3}
+155 & $\left[ y + \frac{1}{2},\, \frac{3}{4} - z,\, \frac{1}{4} - x \right]$ & {\ttfamily 155} \\ \mpdash{3}
+156 & $\left[ \frac{3}{4} - z,\, x + \frac{1}{2},\, \frac{1}{4} - y \right]$ & {\ttfamily 156} \\ \mpdash{3}
+157 & $\left[ \frac{3}{4} - x,\, z + \frac{1}{2},\, \frac{1}{4} - y \right]$ & {\ttfamily 157} \\ \mpdash{3}
+158 & $\left[ \frac{3}{4} - x,\, \frac{3}{4} - z,\, y \right]$ & {\ttfamily 158} \\ \mpdash{3}
+159 & $\left[ \frac{3}{4} - z,\, \frac{3}{4} - y,\, x \right]$ & {\ttfamily 159} \\ \mpdash{3}
+160 & $\left[ z + \frac{1}{2},\, \frac{3}{4} - y,\, \frac{1}{4} - x \right]$ & {\ttfamily 160} \\ \mpdash{3}
+161 & $\left[ y + \frac{1}{2},\, \frac{3}{4} - x,\, \frac{1}{4} - z \right]$ & {\ttfamily 161} \\ \mpdash{3}
+162 & $\left[ \frac{3}{4} - y,\, x + \frac{1}{2},\, \frac{1}{4} - z \right]$ & {\ttfamily 162} \\ \mpdash{3}
+163 & $\left[ \frac{3}{4} - y,\, \frac{3}{4} - x,\, z \right]$ & {\ttfamily 163} \\ \mpdash{3}
+164 & $\left[ y + \frac{1}{2},\, x + \frac{1}{2},\, z \right]$ & {\ttfamily 164} \\ \mpdash{3}
+165 & $\left[ x + \frac{1}{2},\, \frac{3}{4} - z,\, \frac{1}{4} - y \right]$ & {\ttfamily 165} \\ \mpdash{3}
+166 & $\left[ x + \frac{1}{2},\, z + \frac{1}{2},\, y \right]$ & {\ttfamily 166} \\ \mpdash{3}
+167 & $\left[ \frac{3}{4} - z,\, y + \frac{1}{2},\, \frac{1}{4} - x \right]$ & {\ttfamily 167} \\ \mpdash{3}
+168 & $\left[ z + \frac{1}{2},\, y + \frac{1}{2},\, x \right]$ & {\ttfamily 168} \\ \mpdash{3}
+169 & $\left[ x + \frac{3}{4},\, \frac{1}{2} - z,\, y + \frac{1}{4} \right]$ & {\ttfamily 169} \\ \mpdash{3}
+170 & $\left[ x + \frac{3}{4},\, z + \frac{3}{4},\, - y \right]$ & {\ttfamily 170} \\ \mpdash{3}
+171 & $\left[ z + \frac{3}{4},\, y + \frac{3}{4},\, - x \right]$ & {\ttfamily 171} \\ \mpdash{3}
+172 & $\left[ \frac{1}{2} - z,\, y + \frac{3}{4},\, x + \frac{1}{4} \right]$ & {\ttfamily 172} \\ \mpdash{3}
+173 & $\left[ \frac{1}{2} - y,\, x + \frac{3}{4},\, z + \frac{1}{4} \right]$ & {\ttfamily 173} \\ \mpdash{3}
+174 & $\left[ y + \frac{3}{4},\, \frac{1}{2} - x,\, z + \frac{1}{4} \right]$ & {\ttfamily 174} \\ \mpdash{3}
+175 & $\left[ y + \frac{3}{4},\, x + \frac{3}{4},\, - z \right]$ & {\ttfamily 175} \\ \mpdash{3}
+176 & $\left[ \frac{1}{2} - y,\, \frac{1}{2} - x,\, - z \right]$ & {\ttfamily 176} \\ \mpdash{3}
+177 & $\left[ \frac{1}{2} - x,\, z + \frac{3}{4},\, y + \frac{1}{4} \right]$ & {\ttfamily 177} \\ \mpdash{3}
+178 & $\left[ \frac{1}{2} - x,\, \frac{1}{2} - z,\, - y \right]$ & {\ttfamily 178} \\ \mpdash{3}
+179 & $\left[ z + \frac{3}{4},\, \frac{1}{2} - y,\, x + \frac{1}{4} \right]$ & {\ttfamily 179} \\ \mpdash{3}
+180 & $\left[ \frac{1}{2} - z,\, \frac{1}{2} - y,\, - x \right]$ & {\ttfamily 180} \\ \mpdash{3}
+181 & $\left[ \frac{1}{2} - x,\, \frac{1}{2} - y,\, - z \right]$ & {\ttfamily 181} \\ \mpdash{3}
+182 & $\left[ \frac{1}{2} - x,\, y + \frac{3}{4},\, z + \frac{1}{4} \right]$ & {\ttfamily 182} \\ \mpdash{3}
+183 & $\left[ x + \frac{3}{4},\, \frac{1}{2} - y,\, z + \frac{1}{4} \right]$ & {\ttfamily 183} \\ \mpdash{3}
+184 & $\left[ x + \frac{3}{4},\, y + \frac{3}{4},\, - z \right]$ & {\ttfamily 184} \\ \mpdash{3}
+185 & $\left[ \frac{1}{2} - z,\, \frac{1}{2} - x,\, - y \right]$ & {\ttfamily 185} \\ \mpdash{3}
+186 & $\left[ \frac{1}{2} - y,\, \frac{1}{2} - z,\, - x \right]$ & {\ttfamily 186} \\ \mpdash{3}
+187 & $\left[ y + \frac{3}{4},\, \frac{1}{2} - z,\, x + \frac{1}{4} \right]$ & {\ttfamily 187} \\ \mpdash{3}
+188 & $\left[ z + \frac{3}{4},\, x + \frac{3}{4},\, - y \right]$ & {\ttfamily 188} \\ \mpdash{3}
+189 & $\left[ y + \frac{3}{4},\, z + \frac{3}{4},\, - x \right]$ & {\ttfamily 189} \\ \mpdash{3}
+190 & $\left[ \frac{1}{2} - z,\, x + \frac{3}{4},\, y + \frac{1}{4} \right]$ & {\ttfamily 190} \\ \mpdash{3}
+191 & $\left[ \frac{1}{2} - y,\, z + \frac{3}{4},\, x + \frac{1}{4} \right]$ & {\ttfamily 191} \\ \mpdash{3}
+192 & $\left[ z + \frac{3}{4},\, \frac{1}{2} - x,\, y + \frac{1}{4} \right]$ & {\ttfamily 192} \\
+\end{longtable}}
 
 \end{document}

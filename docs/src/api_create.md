@@ -16,4 +16,5 @@ Run each as `python -m <module>`.
     multipiegen.create_pdf.create_pdf_harmonics
     multipiegen.create_pdf.create_pdf_info
     multipiegen.create_pdf.create_pdf_group
+    multipiegen.create_pdf.pdf_style
 ```
