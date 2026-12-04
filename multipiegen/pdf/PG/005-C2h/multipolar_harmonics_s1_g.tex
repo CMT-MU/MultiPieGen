@@ -1,4 +1,4 @@
-\documentclass[fleqn,8pt]{jsarticle}
+\documentclass[fleqn,9pt]{jsarticle}
 
 %%% package
 
@@ -14,15 +14,21 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{caption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage[dvipdfmx,bookmarks=true,bookmarksopen=true,colorlinks=true,pdfborder={0 0 0}]{hyperref}
 
 %%% layout setting
 
 \paperwidth=210truemm
 \paperheight=297truemm
-\textwidth=189.2truemm
-\textheight=269.2truemm
-\oddsidemargin=-15truemm
-\topmargin=-15truemm
+\textwidth=169.2truemm
+\textheight=249.2truemm
+\oddsidemargin=-5truemm
+\topmargin=-5truemm
 \footskip=7truemm
 
 %%% fixed
@@ -42,481 +48,137 @@
 
 \renewcommand{\tablename}{Table~}
 \renewcommand{\figurename}{Figure~}
-\begin{center}
-\LARGE
-PG No. 5\quad$C_{\rm 2h}$\quad$2/m$\quad(b-axis setting)\quad[ monoclinic ] (internal axial dipole)
-\end{center}
 
-\noindent * Harmonics for rank 0
+%%% MultiPieGen style
+\definecolor{mpmain}{HTML}{1F4E79}
+\definecolor{mpsub}{HTML}{2E75B6}
+\definecolor{mplight}{HTML}{EAF1F8}
+\definecolor{mprow}{HTML}{F4F6F9}
+\definecolor{mpgroup}{HTML}{DCE6F1}
+\definecolor{mpgray}{HTML}{666666}
+\hypersetup{linkcolor=mpsub,urlcolor=mpsub}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTpost}{6pt}
+\setlength{\tabcolsep}{5pt}
+\captionsetup{font=small,labelformat=empty}
+\setcounter{LTchunksize}{4}
+\newcounter{mpbm}
+\newsavebox{\mphead}
+% dotted line between rows (\mpdash{number of columns}, or \mpdashsep{space above and below}{number of columns}): a zero-height row filled with pieces
+% of 20bp, each drawn as one dashed stroke (dashes drawn one by one, as by arydshln, make the PDFs several times
+% larger). The dots are in @{...}, since the cell itself is boxed to its natural width.
+\makeatletter
+\newcommand{\mpdots}{\@arstrut\xleaders\hbox to 20bp{\raise\ht\@arstrutbox\hbox{%
+\special{pdf:content 0.46 G 0.4 w [1 1.5] 0 d 0 0 m 20 0 l S}}\hss}\hskip\z@\@plus1filll}
+\newcommand{\mpdash}[1]{\mpdashsep{0pt}{#1}}
+\newcommand{\mpdashsep}[2]{\noalign{\vskip#1}\multicolumn{#2}{@{}l@{\mpdots}}{}\\
+\noalign{\nobreak\vskip\dimexpr#1-\ht\@arstrutbox-\dp\@arstrutbox\relax}}
+\makeatother
 
-\noindent\quad $\vec{\mathbb{G}}_{0}^{(1,1)}[g](A_{u})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-1
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{3} G_{x} x}{3} + \frac{\sqrt{3} G_{y} y}{3} + \frac{\sqrt{3} G_{z} z}{3}
-\end{dmath*}
-
-\noindent * Harmonics for rank 1
-
-\noindent\quad $\vec{\mathbb{G}}_{1}^{(1,-1)}[g](A_{g})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-y
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-G_{y}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{1}^{(1,1)}[g](A_{g})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-y
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{3 \sqrt{10} G_{x} x y}{10} - \frac{\sqrt{10} G_{y} \left(x^{2} - 2 y^{2} + z^{2}\right)}{10} + \frac{3 \sqrt{10} G_{z} y z}{10}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{1}^{(1,-1)}[g](B_{g},1)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-x
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-G_{x}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{1}^{(1,-1)}[g](B_{g},2)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-G_{z}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{1}^{(1,1)}[g](B_{g},1)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-x
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{10} G_{x} \left(2 x^{2} - y^{2} - z^{2}\right)}{10} + \frac{3 \sqrt{10} G_{y} x y}{10} + \frac{3 \sqrt{10} G_{z} x z}{10}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{1}^{(1,1)}[g](B_{g},2)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{3 \sqrt{10} G_{x} x z}{10} + \frac{3 \sqrt{10} G_{y} y z}{10} - \frac{\sqrt{10} G_{z} \left(x^{2} + y^{2} - 2 z^{2}\right)}{10}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{1}^{(1,0)}[g](A_{u})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-y
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{2} G_{x} z}{2} + \frac{\sqrt{2} G_{z} x}{2}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{1}^{(1,0)}[g](B_{u},1)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-x
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{2} G_{y} z}{2} - \frac{\sqrt{2} G_{z} y}{2}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{1}^{(1,0)}[g](B_{u},2)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{2} G_{x} y}{2} - \frac{\sqrt{2} G_{y} x}{2}
-\end{dmath*}
-
-\noindent * Harmonics for rank 2
-
-\noindent\quad $\vec{\mathbb{Q}}_{2}^{(1,0)}[g](A_{g},1)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{6} G_{x} y z}{2} - \frac{\sqrt{6} G_{y} x z}{2}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{2}^{(1,0)}[g](A_{g},2)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\frac{\sqrt{3} x^{2}}{2} - \frac{\sqrt{3} y^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{2} G_{x} y z}{2} + \frac{\sqrt{2} G_{y} x z}{2} - \sqrt{2} G_{z} x y
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{2}^{(1,0)}[g](A_{g},3)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{3} x z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{2} G_{x} x y}{2} - \frac{\sqrt{2} G_{y} \left(x - z\right) \left(x + z\right)}{2} - \frac{\sqrt{2} G_{z} y z}{2}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{2}^{(1,0)}[g](B_{g},1)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{3} y z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{2} G_{x} \left(y - z\right) \left(y + z\right)}{2} - \frac{\sqrt{2} G_{y} x y}{2} + \frac{\sqrt{2} G_{z} x z}{2}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{2}^{(1,0)}[g](B_{g},2)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{3} x y
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{2} G_{x} x z}{2} + \frac{\sqrt{2} G_{y} y z}{2} + \frac{\sqrt{2} G_{z} \left(x - y\right) \left(x + y\right)}{2}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{2}^{(1,-1)}[g](A_{u},1)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{6} G_{x} x}{6} - \frac{\sqrt{6} G_{y} y}{6} + \frac{\sqrt{6} G_{z} z}{3}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{2}^{(1,-1)}[g](A_{u},2)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\frac{\sqrt{3} x^{2}}{2} - \frac{\sqrt{3} y^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{2} G_{x} x}{2} - \frac{\sqrt{2} G_{y} y}{2}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{2}^{(1,-1)}[g](A_{u},3)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{3} x z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{2} G_{x} z}{2} + \frac{\sqrt{2} G_{z} x}{2}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{2}^{(1,1)}[g](A_{u},1)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{21} G_{x} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{14} - \frac{\sqrt{21} G_{y} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{14} - \frac{\sqrt{21} G_{z} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{14}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{2}^{(1,1)}[g](A_{u},2)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\frac{\sqrt{3} x^{2}}{2} - \frac{\sqrt{3} y^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{7} G_{x} x \left(3 x^{2} - 7 y^{2} - 2 z^{2}\right)}{14} + \frac{\sqrt{7} G_{y} y \left(7 x^{2} - 3 y^{2} + 2 z^{2}\right)}{14} + \frac{5 \sqrt{7} G_{z} z \left(x - y\right) \left(x + y\right)}{14}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{2}^{(1,1)}[g](A_{u},3)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{3} x z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{7} G_{x} z \left(4 x^{2} - y^{2} - z^{2}\right)}{7} + \frac{5 \sqrt{7} G_{y} x y z}{7} - \frac{\sqrt{7} G_{z} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{7}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{2}^{(1,-1)}[g](B_{u},1)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{3} y z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{2} G_{y} z}{2} + \frac{\sqrt{2} G_{z} y}{2}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{2}^{(1,-1)}[g](B_{u},2)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{3} x y
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{2} G_{x} y}{2} + \frac{\sqrt{2} G_{y} x}{2}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{2}^{(1,1)}[g](B_{u},1)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{3} y z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{5 \sqrt{7} G_{x} x y z}{7} - \frac{\sqrt{7} G_{y} z \left(x^{2} - 4 y^{2} + z^{2}\right)}{7} - \frac{\sqrt{7} G_{z} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{7}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{2}^{(1,1)}[g](B_{u},2)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{3} x y
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{7} G_{x} y \left(4 x^{2} - y^{2} - z^{2}\right)}{7} - \frac{\sqrt{7} G_{y} x \left(x^{2} - 4 y^{2} + z^{2}\right)}{7} + \frac{5 \sqrt{7} G_{z} x y z}{7}
-\end{dmath*}
-
-\noindent * Harmonics for rank 3
-
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(1,-1)}[g](A_{g},1)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{15} x y z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-G_{x} y z + G_{y} x z + G_{z} x y
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(1,-1)}[g](A_{g},2)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{15} G_{x} x y}{5} - \frac{\sqrt{15} G_{y} \left(x^{2} - 2 y^{2} + z^{2}\right)}{10} - \frac{\sqrt{15} G_{z} y z}{5}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(1,-1)}[g](A_{g},3)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- G_{x} x y - \frac{G_{y} \left(x - z\right) \left(x + z\right)}{2} + G_{z} y z
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(1,1)}[g](A_{g},1)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{15} x y z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{15} G_{x} y z \left(6 x^{2} - y^{2} - z^{2}\right)}{6} - \frac{\sqrt{15} G_{y} x z \left(x^{2} - 6 y^{2} + z^{2}\right)}{6} - \frac{\sqrt{15} G_{z} x y \left(x^{2} + y^{2} - 6 z^{2}\right)}{6}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(1,1)}[g](A_{g},2)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{5 G_{x} x y \left(3 x^{2} - 4 y^{2} + 3 z^{2}\right)}{12} + \frac{G_{y} \left(3 x^{4} - 24 x^{2} y^{2} + 6 x^{2} z^{2} + 8 y^{4} - 24 y^{2} z^{2} + 3 z^{4}\right)}{12} - \frac{5 G_{z} y z \left(3 x^{2} - 4 y^{2} + 3 z^{2}\right)}{12}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(1,1)}[g](A_{g},3)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{15} G_{x} x y \left(5 x^{2} - 2 y^{2} - 9 z^{2}\right)}{12} + \frac{\sqrt{15} G_{y} \left(x - z\right) \left(x + z\right) \left(x^{2} - 6 y^{2} + z^{2}\right)}{12} - \frac{\sqrt{15} G_{z} y z \left(9 x^{2} + 2 y^{2} - 5 z^{2}\right)}{12}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(1,-1)}[g](B_{g},1)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{15} G_{x} \left(2 x^{2} - y^{2} - z^{2}\right)}{10} - \frac{\sqrt{15} G_{y} x y}{5} - \frac{\sqrt{15} G_{z} x z}{5}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(1,-1)}[g](B_{g},2)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{15} G_{x} x z}{5} - \frac{\sqrt{15} G_{y} y z}{5} - \frac{\sqrt{15} G_{z} \left(x^{2} + y^{2} - 2 z^{2}\right)}{10}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(1,-1)}[g](B_{g},3)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{G_{x} \left(y - z\right) \left(y + z\right)}{2} + G_{y} x y - G_{z} x z
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(1,-1)}[g](B_{g},4)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-G_{x} x z - G_{y} y z + \frac{G_{z} \left(x - y\right) \left(x + y\right)}{2}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(1,1)}[g](B_{g},1)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{G_{x} \left(8 x^{4} - 24 x^{2} y^{2} - 24 x^{2} z^{2} + 3 y^{4} + 6 y^{2} z^{2} + 3 z^{4}\right)}{12} + \frac{5 G_{y} x y \left(4 x^{2} - 3 y^{2} - 3 z^{2}\right)}{12} + \frac{5 G_{z} x z \left(4 x^{2} - 3 y^{2} - 3 z^{2}\right)}{12}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(1,1)}[g](B_{g},2)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{5 G_{x} x z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{12} - \frac{5 G_{y} y z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{12} + \frac{G_{z} \left(3 x^{4} + 6 x^{2} y^{2} - 24 x^{2} z^{2} + 3 y^{4} - 24 y^{2} z^{2} + 8 z^{4}\right)}{12}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(1,1)}[g](B_{g},3)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{15} G_{x} \left(y - z\right) \left(y + z\right) \left(6 x^{2} - y^{2} - z^{2}\right)}{12} - \frac{\sqrt{15} G_{y} x y \left(2 x^{2} - 5 y^{2} + 9 z^{2}\right)}{12} + \frac{\sqrt{15} G_{z} x z \left(2 x^{2} + 9 y^{2} - 5 z^{2}\right)}{12}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(1,1)}[g](B_{g},4)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{15} G_{x} x z \left(5 x^{2} - 9 y^{2} - 2 z^{2}\right)}{12} + \frac{\sqrt{15} G_{y} y z \left(9 x^{2} - 5 y^{2} + 2 z^{2}\right)}{12} - \frac{\sqrt{15} G_{z} \left(x - y\right) \left(x + y\right) \left(x^{2} + y^{2} - 6 z^{2}\right)}{12}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{3}^{(1,0)}[g](A_{u},1)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{15} x y z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{5} G_{x} x \left(y - z\right) \left(y + z\right)}{2} - \frac{\sqrt{5} G_{y} y \left(x - z\right) \left(x + z\right)}{2} + \frac{\sqrt{5} G_{z} z \left(x - y\right) \left(x + y\right)}{2}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{3}^{(1,0)}[g](A_{u},2)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{3} G_{x} z \left(x^{2} - 4 y^{2} + z^{2}\right)}{4} - \frac{\sqrt{3} G_{z} x \left(x^{2} - 4 y^{2} + z^{2}\right)}{4}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{3}^{(1,0)}[g](A_{u},3)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{5} G_{x} z \left(x^{2} + 2 y^{2} - z^{2}\right)}{4} - \sqrt{5} G_{y} x y z - \frac{\sqrt{5} G_{z} x \left(x^{2} - 2 y^{2} - z^{2}\right)}{4}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{3}^{(1,0)}[g](B_{u},1)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{3} G_{y} z \left(4 x^{2} - y^{2} - z^{2}\right)}{4} - \frac{\sqrt{3} G_{z} y \left(4 x^{2} - y^{2} - z^{2}\right)}{4}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{3}^{(1,0)}[g](B_{u},2)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{3} G_{x} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{4} + \frac{\sqrt{3} G_{y} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{4}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{3}^{(1,0)}[g](B_{u},3)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \sqrt{5} G_{x} x y z + \frac{\sqrt{5} G_{y} z \left(2 x^{2} + y^{2} - z^{2}\right)}{4} + \frac{\sqrt{5} G_{z} y \left(2 x^{2} - y^{2} + z^{2}\right)}{4}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{3}^{(1,0)}[g](B_{u},4)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{5} G_{x} y \left(x^{2} - y^{2} + 2 z^{2}\right)}{4} - \frac{\sqrt{5} G_{y} x \left(x^{2} - y^{2} - 2 z^{2}\right)}{4} - \sqrt{5} G_{z} x y z
-\end{dmath*}
+\pdfbookmark[0]{Multipolar harmonics (internal axial dipole, s=1, [g])}{top}
+\noindent\colorbox{mpmain}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{3pt}%
+{\color{white}\Large\bfseries PG No. 5\quad $C_{\rm 2h}$\quad $2/m$}\hfill{\color{white}\large b-axis setting, monoclinic}\\[3pt]
+{\color{mplight}\large Multipolar harmonics (internal axial dipole, $s=1$, $[g]$)}\vspace{3pt}}}
+\par\vspace{6pt}
+\noindent\fcolorbox{mpsub!60}{mplight}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\vspace{2pt}Multipolar harmonics of rank $l$ made of an internal degree of freedom of rank $s$ (polar $q$ or axial $g$) and the orbital part: for each multipole $\vec{\mathbb{X}}^{(s,k)}_{l}[x]$, the symmetry (the point-group harmonics that transforms in the same way) and the expression in terms of the internal basis.\hfill\href{https://cmt-mu.github.io/MultiPieGen/src/pg_pdf.html}{list of the PDFs\,$\rightarrow$}\vspace{2pt}}}
+\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.6}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank l=0}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank $l=0$}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{>{\centering}p{0.2\linewidth}>{\centering}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}}
+\multicolumn{3}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endfirsthead
+\multicolumn{3}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endhead
+\midrule \multicolumn{3}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+$\vec{\mathbb{G}}_{0}^{(1,1)}[g](A_{u})$ & $1$ & $\displaystyle \frac{\sqrt{3} G_{x} x}{3} + \frac{\sqrt{3} G_{y} y}{3} + \frac{\sqrt{3} G_{z} z}{3}$ \\[5pt]
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.6}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank l=1}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank $l=1$}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{>{\centering}p{0.2\linewidth}>{\centering}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}}
+\multicolumn{3}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endfirsthead
+\multicolumn{3}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endhead
+\midrule \multicolumn{3}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+$\vec{\mathbb{G}}_{1}^{(1,-1)}[g](A_{g})$ & $y$ & $\displaystyle G_{y}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{1}^{(1,1)}[g](A_{g})$ & $y$ & $\displaystyle \frac{3 \sqrt{10} G_{x} x y}{10} - \frac{\sqrt{10} G_{y} \left(x^{2} - 2 y^{2} + z^{2}\right)}{10} + \frac{3 \sqrt{10} G_{z} y z}{10}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{1}^{(1,-1)}[g](B_{g},1)$ & $x$ & $\displaystyle G_{x}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{1}^{(1,-1)}[g](B_{g},2)$ & $z$ & $\displaystyle G_{z}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{1}^{(1,1)}[g](B_{g},1)$ & $x$ & $\displaystyle \frac{\sqrt{10} G_{x} \left(2 x^{2} - y^{2} - z^{2}\right)}{10} + \frac{3 \sqrt{10} G_{y} x y}{10} + \frac{3 \sqrt{10} G_{z} x z}{10}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{1}^{(1,1)}[g](B_{g},2)$ & $z$ & $\displaystyle \frac{3 \sqrt{10} G_{x} x z}{10} + \frac{3 \sqrt{10} G_{y} y z}{10} - \frac{\sqrt{10} G_{z} \left(x^{2} + y^{2} - 2 z^{2}\right)}{10}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{1}^{(1,0)}[g](A_{u})$ & $y$ & $\displaystyle - \frac{\sqrt{2} G_{x} z}{2} + \frac{\sqrt{2} G_{z} x}{2}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{1}^{(1,0)}[g](B_{u},1)$ & $x$ & $\displaystyle \frac{\sqrt{2} G_{y} z}{2} - \frac{\sqrt{2} G_{z} y}{2}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{1}^{(1,0)}[g](B_{u},2)$ & $z$ & $\displaystyle \frac{\sqrt{2} G_{x} y}{2} - \frac{\sqrt{2} G_{y} x}{2}$ \\[5pt]
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.6}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank l=2}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank $l=2$}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{>{\centering}p{0.2\linewidth}>{\centering}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}}
+\multicolumn{3}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endfirsthead
+\multicolumn{3}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endhead
+\midrule \multicolumn{3}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+$\vec{\mathbb{Q}}_{2}^{(1,0)}[g](A_{g},1)$ & $- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}$ & $\displaystyle \frac{\sqrt{6} G_{x} y z}{2} - \frac{\sqrt{6} G_{y} x z}{2}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{2}^{(1,0)}[g](A_{g},2)$ & $\frac{\sqrt{3} x^{2}}{2} - \frac{\sqrt{3} y^{2}}{2}$ & $\displaystyle \frac{\sqrt{2} G_{x} y z}{2} + \frac{\sqrt{2} G_{y} x z}{2} - \sqrt{2} G_{z} x y$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{2}^{(1,0)}[g](A_{g},3)$ & $\sqrt{3} x z$ & $\displaystyle \frac{\sqrt{2} G_{x} x y}{2} - \frac{\sqrt{2} G_{y} \left(x - z\right) \left(x + z\right)}{2} - \frac{\sqrt{2} G_{z} y z}{2}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{2}^{(1,0)}[g](B_{g},1)$ & $\sqrt{3} y z$ & $\displaystyle \frac{\sqrt{2} G_{x} \left(y - z\right) \left(y + z\right)}{2} - \frac{\sqrt{2} G_{y} x y}{2} + \frac{\sqrt{2} G_{z} x z}{2}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{2}^{(1,0)}[g](B_{g},2)$ & $\sqrt{3} x y$ & $\displaystyle - \frac{\sqrt{2} G_{x} x z}{2} + \frac{\sqrt{2} G_{y} y z}{2} + \frac{\sqrt{2} G_{z} \left(x - y\right) \left(x + y\right)}{2}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{2}^{(1,-1)}[g](A_{u},1)$ & $- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}$ & $\displaystyle - \frac{\sqrt{6} G_{x} x}{6} - \frac{\sqrt{6} G_{y} y}{6} + \frac{\sqrt{6} G_{z} z}{3}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{2}^{(1,-1)}[g](A_{u},2)$ & $\frac{\sqrt{3} x^{2}}{2} - \frac{\sqrt{3} y^{2}}{2}$ & $\displaystyle \frac{\sqrt{2} G_{x} x}{2} - \frac{\sqrt{2} G_{y} y}{2}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{2}^{(1,-1)}[g](A_{u},3)$ & $\sqrt{3} x z$ & $\displaystyle \frac{\sqrt{2} G_{x} z}{2} + \frac{\sqrt{2} G_{z} x}{2}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{2}^{(1,1)}[g](A_{u},1)$ & $- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}$ & $\displaystyle - \frac{\sqrt{21} G_{x} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{14} - \frac{\sqrt{21} G_{y} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{14} - \frac{\sqrt{21} G_{z} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{14}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{2}^{(1,1)}[g](A_{u},2)$ & $\frac{\sqrt{3} x^{2}}{2} - \frac{\sqrt{3} y^{2}}{2}$ & $\displaystyle \frac{\sqrt{7} G_{x} x \left(3 x^{2} - 7 y^{2} - 2 z^{2}\right)}{14} + \frac{\sqrt{7} G_{y} y \left(7 x^{2} - 3 y^{2} + 2 z^{2}\right)}{14} + \frac{5 \sqrt{7} G_{z} z \left(x - y\right) \left(x + y\right)}{14}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{2}^{(1,1)}[g](A_{u},3)$ & $\sqrt{3} x z$ & $\displaystyle \frac{\sqrt{7} G_{x} z \left(4 x^{2} - y^{2} - z^{2}\right)}{7} + \frac{5 \sqrt{7} G_{y} x y z}{7} - \frac{\sqrt{7} G_{z} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{7}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{2}^{(1,-1)}[g](B_{u},1)$ & $\sqrt{3} y z$ & $\displaystyle \frac{\sqrt{2} G_{y} z}{2} + \frac{\sqrt{2} G_{z} y}{2}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{2}^{(1,-1)}[g](B_{u},2)$ & $\sqrt{3} x y$ & $\displaystyle \frac{\sqrt{2} G_{x} y}{2} + \frac{\sqrt{2} G_{y} x}{2}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{2}^{(1,1)}[g](B_{u},1)$ & $\sqrt{3} y z$ & $\displaystyle \frac{5 \sqrt{7} G_{x} x y z}{7} - \frac{\sqrt{7} G_{y} z \left(x^{2} - 4 y^{2} + z^{2}\right)}{7} - \frac{\sqrt{7} G_{z} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{7}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{2}^{(1,1)}[g](B_{u},2)$ & $\sqrt{3} x y$ & $\displaystyle \frac{\sqrt{7} G_{x} y \left(4 x^{2} - y^{2} - z^{2}\right)}{7} - \frac{\sqrt{7} G_{y} x \left(x^{2} - 4 y^{2} + z^{2}\right)}{7} + \frac{5 \sqrt{7} G_{z} x y z}{7}$ \\[5pt]
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.6}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank l=3}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank $l=3$}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{>{\centering}p{0.2\linewidth}>{\centering}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}}
+\multicolumn{3}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endfirsthead
+\multicolumn{3}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endhead
+\midrule \multicolumn{3}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+$\vec{\mathbb{G}}_{3}^{(1,-1)}[g](A_{g},1)$ & $\sqrt{15} x y z$ & $\displaystyle G_{x} y z + G_{y} x z + G_{z} x y$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3}^{(1,-1)}[g](A_{g},2)$ & $- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}$ & $\displaystyle - \frac{\sqrt{15} G_{x} x y}{5} - \frac{\sqrt{15} G_{y} \left(x^{2} - 2 y^{2} + z^{2}\right)}{10} - \frac{\sqrt{15} G_{z} y z}{5}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3}^{(1,-1)}[g](A_{g},3)$ & $- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}$ & $\displaystyle - G_{x} x y - \frac{G_{y} \left(x - z\right) \left(x + z\right)}{2} + G_{z} y z$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3}^{(1,1)}[g](A_{g},1)$ & $\sqrt{15} x y z$ & $\displaystyle \frac{\sqrt{15} G_{x} y z \left(6 x^{2} - y^{2} - z^{2}\right)}{6} - \frac{\sqrt{15} G_{y} x z \left(x^{2} - 6 y^{2} + z^{2}\right)}{6} - \frac{\sqrt{15} G_{z} x y \left(x^{2} + y^{2} - 6 z^{2}\right)}{6}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3}^{(1,1)}[g](A_{g},2)$ & $- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}$ & $\displaystyle - \frac{5 G_{x} x y \left(3 x^{2} - 4 y^{2} + 3 z^{2}\right)}{12} + \frac{G_{y} \left(3 x^{4} - 24 x^{2} y^{2} + 6 x^{2} z^{2} + 8 y^{4} - 24 y^{2} z^{2} + 3 z^{4}\right)}{12} - \frac{5 G_{z} y z \left(3 x^{2} - 4 y^{2} + 3 z^{2}\right)}{12}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3}^{(1,1)}[g](A_{g},3)$ & $- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}$ & $\displaystyle - \frac{\sqrt{15} G_{x} x y \left(5 x^{2} - 2 y^{2} - 9 z^{2}\right)}{12} + \frac{\sqrt{15} G_{y} \left(x - z\right) \left(x + z\right) \left(x^{2} - 6 y^{2} + z^{2}\right)}{12} - \frac{\sqrt{15} G_{z} y z \left(9 x^{2} + 2 y^{2} - 5 z^{2}\right)}{12}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3}^{(1,-1)}[g](B_{g},1)$ & $x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}$ & $\displaystyle \frac{\sqrt{15} G_{x} \left(2 x^{2} - y^{2} - z^{2}\right)}{10} - \frac{\sqrt{15} G_{y} x y}{5} - \frac{\sqrt{15} G_{z} x z}{5}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3}^{(1,-1)}[g](B_{g},2)$ & $- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}$ & $\displaystyle - \frac{\sqrt{15} G_{x} x z}{5} - \frac{\sqrt{15} G_{y} y z}{5} - \frac{\sqrt{15} G_{z} \left(x^{2} + y^{2} - 2 z^{2}\right)}{10}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3}^{(1,-1)}[g](B_{g},3)$ & $\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}$ & $\displaystyle \frac{G_{x} \left(y - z\right) \left(y + z\right)}{2} + G_{y} x y - G_{z} x z$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3}^{(1,-1)}[g](B_{g},4)$ & $\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}$ & $\displaystyle G_{x} x z - G_{y} y z + \frac{G_{z} \left(x - y\right) \left(x + y\right)}{2}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3}^{(1,1)}[g](B_{g},1)$ & $x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}$ & $\displaystyle \frac{G_{x} \left(8 x^{4} - 24 x^{2} y^{2} - 24 x^{2} z^{2} + 3 y^{4} + 6 y^{2} z^{2} + 3 z^{4}\right)}{12} + \frac{5 G_{y} x y \left(4 x^{2} - 3 y^{2} - 3 z^{2}\right)}{12} + \frac{5 G_{z} x z \left(4 x^{2} - 3 y^{2} - 3 z^{2}\right)}{12}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3}^{(1,1)}[g](B_{g},2)$ & $- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}$ & $\displaystyle - \frac{5 G_{x} x z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{12} - \frac{5 G_{y} y z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{12} + \frac{G_{z} \left(3 x^{4} + 6 x^{2} y^{2} - 24 x^{2} z^{2} + 3 y^{4} - 24 y^{2} z^{2} + 8 z^{4}\right)}{12}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3}^{(1,1)}[g](B_{g},3)$ & $\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}$ & $\displaystyle \frac{\sqrt{15} G_{x} \left(y - z\right) \left(y + z\right) \left(6 x^{2} - y^{2} - z^{2}\right)}{12} - \frac{\sqrt{15} G_{y} x y \left(2 x^{2} - 5 y^{2} + 9 z^{2}\right)}{12} + \frac{\sqrt{15} G_{z} x z \left(2 x^{2} + 9 y^{2} - 5 z^{2}\right)}{12}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3}^{(1,1)}[g](B_{g},4)$ & $\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}$ & $\displaystyle \frac{\sqrt{15} G_{x} x z \left(5 x^{2} - 9 y^{2} - 2 z^{2}\right)}{12} + \frac{\sqrt{15} G_{y} y z \left(9 x^{2} - 5 y^{2} + 2 z^{2}\right)}{12} - \frac{\sqrt{15} G_{z} \left(x - y\right) \left(x + y\right) \left(x^{2} + y^{2} - 6 z^{2}\right)}{12}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{3}^{(1,0)}[g](A_{u},1)$ & $\sqrt{15} x y z$ & $\displaystyle \frac{\sqrt{5} G_{x} x \left(y - z\right) \left(y + z\right)}{2} - \frac{\sqrt{5} G_{y} y \left(x - z\right) \left(x + z\right)}{2} + \frac{\sqrt{5} G_{z} z \left(x - y\right) \left(x + y\right)}{2}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{3}^{(1,0)}[g](A_{u},2)$ & $- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}$ & $\displaystyle \frac{\sqrt{3} G_{x} z \left(x^{2} - 4 y^{2} + z^{2}\right)}{4} - \frac{\sqrt{3} G_{z} x \left(x^{2} - 4 y^{2} + z^{2}\right)}{4}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{3}^{(1,0)}[g](A_{u},3)$ & $- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}$ & $\displaystyle \frac{\sqrt{5} G_{x} z \left(x^{2} + 2 y^{2} - z^{2}\right)}{4} - \sqrt{5} G_{y} x y z - \frac{\sqrt{5} G_{z} x \left(x^{2} - 2 y^{2} - z^{2}\right)}{4}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{3}^{(1,0)}[g](B_{u},1)$ & $x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}$ & $\displaystyle \frac{\sqrt{3} G_{y} z \left(4 x^{2} - y^{2} - z^{2}\right)}{4} - \frac{\sqrt{3} G_{z} y \left(4 x^{2} - y^{2} - z^{2}\right)}{4}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{3}^{(1,0)}[g](B_{u},2)$ & $- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}$ & $\displaystyle - \frac{\sqrt{3} G_{x} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{4} + \frac{\sqrt{3} G_{y} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{4}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{3}^{(1,0)}[g](B_{u},3)$ & $\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}$ & $\displaystyle - \sqrt{5} G_{x} x y z + \frac{\sqrt{5} G_{y} z \left(2 x^{2} + y^{2} - z^{2}\right)}{4} + \frac{\sqrt{5} G_{z} y \left(2 x^{2} - y^{2} + z^{2}\right)}{4}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{3}^{(1,0)}[g](B_{u},4)$ & $\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}$ & $\displaystyle \frac{\sqrt{5} G_{x} y \left(x^{2} - y^{2} + 2 z^{2}\right)}{4} - \frac{\sqrt{5} G_{y} x \left(x^{2} - y^{2} - 2 z^{2}\right)}{4} - \sqrt{5} G_{z} x y z$ \\[5pt]
+\end{longtable}}
 
 \end{document}

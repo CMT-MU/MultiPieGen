@@ -15,6 +15,12 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{caption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage[dvipdfmx,bookmarks=true,bookmarksopen=true,colorlinks=true,pdfborder={0 0 0}]{hyperref}
 
 %%% layout setting
 
@@ -43,36 +49,64 @@
 
 \renewcommand{\tablename}{Table~}
 \renewcommand{\figurename}{Figure~}
-\begin{center}
-\LARGE
-Active Multipoles in Magnetic Point Groups
-\end{center}
-\renewcommand{\arraystretch}{1.6}
-\begin{longtable}{cll}
-\caption{Multipoles in response tensor.}
- \\
- \hline \hline
-rank & symbol & expression \\ \hline \endfirsthead
 
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-rank & symbol & expression \\ \hline \endhead
+%%% MultiPieGen style
+\definecolor{mpmain}{HTML}{1F4E79}
+\definecolor{mpsub}{HTML}{2E75B6}
+\definecolor{mplight}{HTML}{EAF1F8}
+\definecolor{mprow}{HTML}{F4F6F9}
+\definecolor{mpgroup}{HTML}{DCE6F1}
+\definecolor{mpgray}{HTML}{666666}
+\hypersetup{linkcolor=mpsub,urlcolor=mpsub}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTpost}{6pt}
+\setlength{\tabcolsep}{5pt}
+\captionsetup{font=small,labelformat=empty}
+\setcounter{LTchunksize}{4}
+\newcounter{mpbm}
+\newsavebox{\mphead}
+% dotted line between rows (\mpdash{number of columns}, or \mpdashsep{space above and below}{number of columns}): a zero-height row filled with pieces
+% of 20bp, each drawn as one dashed stroke (dashes drawn one by one, as by arydshln, make the PDFs several times
+% larger). The dots are in @{...}, since the cell itself is boxed to its natural width.
+\makeatletter
+\newcommand{\mpdots}{\@arstrut\xleaders\hbox to 20bp{\raise\ht\@arstrutbox\hbox{%
+\special{pdf:content 0.46 G 0.4 w [1 1.5] 0 d 0 0 m 20 0 l S}}\hss}\hskip\z@\@plus1filll}
+\newcommand{\mpdash}[1]{\mpdashsep{0pt}{#1}}
+\newcommand{\mpdashsep}[2]{\noalign{\vskip#1}\multicolumn{#2}{@{}l@{\mpdots}}{}\\
+\noalign{\nobreak\vskip\dimexpr#1-\ht\@arstrutbox-\dp\@arstrutbox\relax}}
+\makeatother
 
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-0 & $\mathbb{X}_{0}$ & $1$ \\ \hline
+\pdfbookmark[0]{Magnetic point groups}{top}
+\noindent\colorbox{mpmain}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{3pt}%
+{\color{white}\Large\bfseries Active multipoles}\hfill{\color{white}\large MultiPieGen}\\[3pt]
+{\color{mplight}\large Magnetic point groups}\vspace{3pt}}}
+\par\vspace{6pt}
+\noindent\fcolorbox{mpsub!60}{mplight}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\vspace{2pt}Multipoles of the response tensors (first table), and the active ones ($\bullet$) in each magnetic point group for each type: electric (Q), electric toroidal (G), magnetic toroidal (T), and magnetic (M). The columns are grouped by the harmonics of the top group.\hfill\href{https://cmt-mu.github.io/MultiPieGen/src/info_pdf.html}{list of the PDFs\,$\rightarrow$}\vspace{2pt}}}
+\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.5}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Multipoles of the response tensors}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Multipoles of the response tensors}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{cll}
+\multicolumn{3}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries rank} & {\bfseries symbol} & {\bfseries expression} \\ \midrule \endfirsthead
+\multicolumn{3}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries rank} & {\bfseries symbol} & {\bfseries expression} \\ \midrule \endhead
+\midrule \multicolumn{3}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+0 & $\mathbb{X}_{0}$ & $1$ \\ \midrule
 1 & $\mathbb{X}_{x}$ & $x$ \\
  & $\mathbb{X}_{y}$ & $y$ \\
- & $\mathbb{X}_{z}$ & $z$ \\ \hline
+ & $\mathbb{X}_{z}$ & $z$ \\ \midrule
 2 & $\mathbb{X}_{u}$ & $- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}$ \\
  & $\mathbb{X}_{v}$ & $\frac{\sqrt{3} \left(x^{2} - y^{2}\right)}{2}$ \\
  & $\mathbb{X}_{yz}$ & $\sqrt{3} y z$ \\
  & $\mathbb{X}_{xz}$ & $\sqrt{3} x z$ \\
- & $\mathbb{X}_{xy}$ & $\sqrt{3} x y$ \\ \hline
+ & $\mathbb{X}_{xy}$ & $\sqrt{3} x y$ \\ \midrule
 3 & $\mathbb{X}_{xyz}$ & $\sqrt{15} x y z$ \\
  & $\mathbb{X}_{x}^{\alpha}$ & $\frac{x \left(2 x^{2} - 3 y^{2} - 3 z^{2}\right)}{2}$ \\
  & $\mathbb{X}_{y}^{\alpha}$ & $- \frac{y \left(3 x^{2} - 2 y^{2} + 3 z^{2}\right)}{2}$ \\
@@ -83,7 +117,7 @@ rank & symbol & expression \\ \hline \endhead
  & $\mathbb{X}_{3s}$ & $\frac{\sqrt{10} y \left(3 x^{2} - y^{2}\right)}{4}$ \\
  & $\mathbb{X}_{3c}$ & $\frac{\sqrt{10} x \left(x^{2} - 3 y^{2}\right)}{4}$ \\
  & $\mathbb{X}_{3x}$ & $- \frac{\sqrt{6} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{4}$ \\
- & $\mathbb{X}_{3y}$ & $- \frac{\sqrt{6} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{4}$ \\ \hline
+ & $\mathbb{X}_{3y}$ & $- \frac{\sqrt{6} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{4}$ \\ \midrule
 4 & $\mathbb{X}_{4}$ & $\frac{\sqrt{21} \left(x^{4} - 3 x^{2} y^{2} - 3 x^{2} z^{2} + y^{4} - 3 y^{2} z^{2} + z^{4}\right)}{6}$ \\
  & $\mathbb{X}_{4u}$ & $- \frac{\sqrt{15} \left(x^{4} - 12 x^{2} y^{2} + 6 x^{2} z^{2} + y^{4} + 6 y^{2} z^{2} - 2 z^{4}\right)}{12}$ \\
  & $\mathbb{X}_{4v}$ & $\frac{\sqrt{5} \left(x - y\right) \left(x + y\right) \left(x^{2} + y^{2} - 6 z^{2}\right)}{4}$ \\
@@ -99,670 +133,658 @@ rank & symbol & expression \\ \hline \endhead
  & $\mathbb{X}_{4u}^{\alpha}$ & $- \frac{\sqrt{10} y z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{4}$ \\
  & $\mathbb{X}_{4v}^{\alpha}$ & $\frac{\sqrt{10} x z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{4}$ \\
  & $\mathbb{X}_{4c4}$ & $\frac{\sqrt{35} \left(x^{2} - 2 x y - y^{2}\right) \left(x^{2} + 2 x y - y^{2}\right)}{8}$ \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.6}
-\begin{longtable}{lllll|l|lll|ll|lll|l|lll|lll|l|ll|lll|lll}
-\caption{Active Multipole (cubic subgroups)}
- \\
- \hline \hline
-\# & MPG & Type & Crystal & X & $\mathbb{X}_{0}$ & $\mathbb{X}_{x}$ & $\mathbb{X}_{y}$ & $\mathbb{X}_{z}$ & $\mathbb{X}_{u}$ & $\mathbb{X}_{v}$ & $\mathbb{X}_{yz}$ & $\mathbb{X}_{xz}$ & $\mathbb{X}_{xy}$ & $\mathbb{X}_{xyz}$ & $\mathbb{X}_{x}^{\alpha}$ & $\mathbb{X}_{y}^{\alpha}$ & $\mathbb{X}_{z}^{\alpha}$ & $\mathbb{X}_{x}^{\beta}$ & $\mathbb{X}_{y}^{\beta}$ & $\mathbb{X}_{z}^{\beta}$ & $\mathbb{X}_{4}$ & $\mathbb{X}_{4u}$ & $\mathbb{X}_{4v}$ & $\mathbb{X}_{4x}^{\alpha}$ & $\mathbb{X}_{4y}^{\alpha}$ & $\mathbb{X}_{4z}^{\alpha}$ & $\mathbb{X}_{4x}^{\beta}$ & $\mathbb{X}_{4y}^{\beta}$ & $\mathbb{X}_{4z}^{\beta}$ \\ \hline \endfirsthead
-
-\multicolumn{29}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-\# & MPG & Type & Crystal & X & $\mathbb{X}_{0}$ & $\mathbb{X}_{x}$ & $\mathbb{X}_{y}$ & $\mathbb{X}_{z}$ & $\mathbb{X}_{u}$ & $\mathbb{X}_{v}$ & $\mathbb{X}_{yz}$ & $\mathbb{X}_{xz}$ & $\mathbb{X}_{xy}$ & $\mathbb{X}_{xyz}$ & $\mathbb{X}_{x}^{\alpha}$ & $\mathbb{X}_{y}^{\alpha}$ & $\mathbb{X}_{z}^{\alpha}$ & $\mathbb{X}_{x}^{\beta}$ & $\mathbb{X}_{y}^{\beta}$ & $\mathbb{X}_{z}^{\beta}$ & $\mathbb{X}_{4}$ & $\mathbb{X}_{4u}$ & $\mathbb{X}_{4v}$ & $\mathbb{X}_{4x}^{\alpha}$ & $\mathbb{X}_{4y}^{\alpha}$ & $\mathbb{X}_{4z}^{\alpha}$ & $\mathbb{X}_{4x}^{\beta}$ & $\mathbb{X}_{4y}^{\beta}$ & $\mathbb{X}_{4z}^{\beta}$ \\ \hline \endhead
-
- \hline \hline
-\multicolumn{29}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{29}{r}{} \\ \endlastfoot
-
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.3}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Active multipoles (cubic subgroups)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Active multipoles (cubic subgroups)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{lllll|l|lll|ll|lll|l|lll|lll|l|ll|lll|lll}
+\multicolumn{30}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries \#} & {\bfseries MPG} & {\bfseries Type} & {\bfseries Crystal} & {\bfseries X} & {\bfseries $\mathbb{X}_{0}$} & {\bfseries $\mathbb{X}_{x}$} & {\bfseries $\mathbb{X}_{y}$} & {\bfseries $\mathbb{X}_{z}$} & {\bfseries $\mathbb{X}_{u}$} & {\bfseries $\mathbb{X}_{v}$} & {\bfseries $\mathbb{X}_{yz}$} & {\bfseries $\mathbb{X}_{xz}$} & {\bfseries $\mathbb{X}_{xy}$} & {\bfseries $\mathbb{X}_{xyz}$} & {\bfseries $\mathbb{X}_{x}^{\alpha}$} & {\bfseries $\mathbb{X}_{y}^{\alpha}$} & {\bfseries $\mathbb{X}_{z}^{\alpha}$} & {\bfseries $\mathbb{X}_{x}^{\beta}$} & {\bfseries $\mathbb{X}_{y}^{\beta}$} & {\bfseries $\mathbb{X}_{z}^{\beta}$} & {\bfseries $\mathbb{X}_{4}$} & {\bfseries $\mathbb{X}_{4u}$} & {\bfseries $\mathbb{X}_{4v}$} & {\bfseries $\mathbb{X}_{4x}^{\alpha}$} & {\bfseries $\mathbb{X}_{4y}^{\alpha}$} & {\bfseries $\mathbb{X}_{4z}^{\alpha}$} & {\bfseries $\mathbb{X}_{4x}^{\beta}$} & {\bfseries $\mathbb{X}_{4y}^{\beta}$} & {\bfseries $\mathbb{X}_{4z}^{\beta}$} \\ \midrule \endfirsthead
+\multicolumn{30}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries \#} & {\bfseries MPG} & {\bfseries Type} & {\bfseries Crystal} & {\bfseries X} & {\bfseries $\mathbb{X}_{0}$} & {\bfseries $\mathbb{X}_{x}$} & {\bfseries $\mathbb{X}_{y}$} & {\bfseries $\mathbb{X}_{z}$} & {\bfseries $\mathbb{X}_{u}$} & {\bfseries $\mathbb{X}_{v}$} & {\bfseries $\mathbb{X}_{yz}$} & {\bfseries $\mathbb{X}_{xz}$} & {\bfseries $\mathbb{X}_{xy}$} & {\bfseries $\mathbb{X}_{xyz}$} & {\bfseries $\mathbb{X}_{x}^{\alpha}$} & {\bfseries $\mathbb{X}_{y}^{\alpha}$} & {\bfseries $\mathbb{X}_{z}^{\alpha}$} & {\bfseries $\mathbb{X}_{x}^{\beta}$} & {\bfseries $\mathbb{X}_{y}^{\beta}$} & {\bfseries $\mathbb{X}_{z}^{\beta}$} & {\bfseries $\mathbb{X}_{4}$} & {\bfseries $\mathbb{X}_{4u}$} & {\bfseries $\mathbb{X}_{4v}$} & {\bfseries $\mathbb{X}_{4x}^{\alpha}$} & {\bfseries $\mathbb{X}_{4y}^{\alpha}$} & {\bfseries $\mathbb{X}_{4z}^{\alpha}$} & {\bfseries $\mathbb{X}_{4x}^{\beta}$} & {\bfseries $\mathbb{X}_{4y}^{\beta}$} & {\bfseries $\mathbb{X}_{4z}^{\beta}$} \\ \midrule \endhead
+\midrule \multicolumn{30}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
 1.1.1 & \texttt{$1$} & I & triclinic & Q & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
 (1) & $C_{\rm 1}$ &  &  & G & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
  &  &  &  & T & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
- &  &  &  & M & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline
+ &  &  &  & M & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \midrule
 1.2.2 & \texttt{$11'$} & II & triclinic & Q & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
 (1) & $C_{\rm 1}$ &  &  & G & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 2.1.3 & \texttt{$\bar{1}$} & I & triclinic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
 (2) & $C_{\rm i}$ &  &  & G &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
- &  &  &  & M &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  \\ \midrule
 2.2.4 & \texttt{$\bar{1}1'$} & II & triclinic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
 (2) & $C_{\rm i}$ &  &  & G &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 2.3.5 & \texttt{$\bar{1}'$} & III & triclinic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
 (2) & $C_{\rm i}$ &  &  & G &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline
+ &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \midrule
 3.1.6 & \texttt{$2$} & I & monoclinic & Q & $\bullet$ &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
 (3) & $C_{\rm 2}$ &  &  & G & $\bullet$ &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
  &  &  &  & T & $\bullet$ &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
- &  &  &  & M & $\bullet$ &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\ \hline
+ &  &  &  & M & $\bullet$ &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\ \midrule
 3.2.7 & \texttt{$21'$} & II & monoclinic & Q & $\bullet$ &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
 (3) & $C_{\rm 2}$ &  &  & G & $\bullet$ &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 3.3.8 & \texttt{$2'$} & III & monoclinic & Q & $\bullet$ &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
 (3) & $C_{\rm 2}$ &  &  & G & $\bullet$ &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
  &  &  &  & T &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ \\
- &  &  &  & M &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ \\ \hline
+ &  &  &  & M &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ \\ \midrule
 4.1.9 & \texttt{$m$} & I & monoclinic & Q & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
 (4) & $C_{\rm s}$ &  &  & G &  &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ \\
  &  &  &  & T & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
- &  &  &  & M &  &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ \\ \hline
+ &  &  &  & M &  &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ \\ \midrule
 4.2.10 & \texttt{$m1'$} & II & monoclinic & Q & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
 (4) & $C_{\rm s}$ &  &  & G &  &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 4.3.11 & \texttt{$m'$} & III & monoclinic & Q & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
 (4) & $C_{\rm s}$ &  &  & G &  &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ \\
  &  &  &  & T &  &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ \\
- &  &  &  & M & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\ \hline
+ &  &  &  & M & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\ \midrule
 5.1.12 & \texttt{$2/m$} & I & monoclinic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
 (5) & $C_{\rm 2h}$ &  &  & G &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
- &  &  &  & M &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  \\ \midrule
 5.2.13 & \texttt{$2/m1'$} & II & monoclinic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
 (5) & $C_{\rm 2h}$ &  &  & G &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 5.3.14 & \texttt{$2'/m$} & III & monoclinic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
 (5) & $C_{\rm 2h}$ &  &  & G &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ \\ \hline
+ &  &  &  & M &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ \\ \midrule
 5.4.15 & \texttt{$2/m'$} & III & monoclinic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
 (5) & $C_{\rm 2h}$ &  &  & G &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\ \midrule
 5.5.16 & \texttt{$2'/m'$} & III & monoclinic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  \\
 (5) & $C_{\rm 2h}$ &  &  & G &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ \\
- &  &  &  & M &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  \\ \midrule
 6.1.17 & \texttt{$222$} & I & orthorhombic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (6) & $D_{\rm 2}$ &  &  & G & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\ \midrule
 6.2.18 & \texttt{$2221'$} & II & orthorhombic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (6) & $D_{\rm 2}$ &  &  & G & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 6.3.19 & \texttt{$2'2'2$} & III & orthorhombic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (6) & $D_{\rm 2}$ &  &  & G & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ \\
- &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ \\ \hline
+ &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ \\ \midrule
 6.4.123 & \texttt{$2'2'2$} & III & orthorhombic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (6) & $D_{\rm 2}$ &  &  & G & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
  &  &  &  & T &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  \\
- &  &  &  & M &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  \\ \hline
+ &  &  &  & M &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  \\ \midrule
 7.1.20 & \texttt{$mm2$} & I & orthorhombic & Q & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (7) & $C_{\rm 2v}$ &  &  & G &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ \\
  &  &  &  & T & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ \\ \midrule
 7.2.21 & \texttt{$mm21'$} & II & orthorhombic & Q & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (7) & $C_{\rm 2v}$ &  &  & G &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 7.3.22 & \texttt{$m'm2'$} & III & orthorhombic & Q & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (7) & $C_{\rm 2v}$ &  &  & G &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ \\
  &  &  &  & T &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  \\
- &  &  &  & M &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  \\ \hline
+ &  &  &  & M &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  \\ \midrule
 7.4.23 & \texttt{$m'm'2$} & III & orthorhombic & Q & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (7) & $C_{\rm 2v}$ &  &  & G &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ \\
  &  &  &  & T &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ \\
- &  &  &  & M & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\ \midrule
 7.5.124 & \texttt{$m'm2'$} & III & orthorhombic & Q & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (7) & $C_{\rm 2v}$ &  &  & G &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ \\
  &  &  &  & T &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  \\
- &  &  &  & M &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  \\ \hline
+ &  &  &  & M &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  \\ \midrule
 8.1.24 & \texttt{$mmm$} & I & orthorhombic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (8) & $D_{\rm 2h}$ &  &  & G &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 8.2.25 & \texttt{$mmm1'$} & II & orthorhombic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (8) & $D_{\rm 2h}$ &  &  & G &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 8.3.26 & \texttt{$m'mm$} & III & orthorhombic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (8) & $D_{\rm 2h}$ &  &  & G &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  \\ \midrule
 8.4.27 & \texttt{$m'm'm$} & III & orthorhombic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (8) & $D_{\rm 2h}$ &  &  & G &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ \\
- &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  \\ \midrule
 8.5.28 & \texttt{$m'm'm'$} & III & orthorhombic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (8) & $D_{\rm 2h}$ &  &  & G &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\ \midrule
 8.6.125 & \texttt{$m'mm$} & III & orthorhombic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (8) & $D_{\rm 2h}$ &  &  & G &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ \\ \midrule
 8.7.126 & \texttt{$m'mm$} & III & orthorhombic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (8) & $D_{\rm 2h}$ &  &  & G &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  \\ \midrule
 8.8.127 & \texttt{$m'm'm$} & III & orthorhombic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (8) & $D_{\rm 2h}$ &  &  & G &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  \\
- &  &  &  & M &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  \\ \midrule
 8.9.128 & \texttt{$m'm'm$} & III & orthorhombic & Q & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
 (8) & $D_{\rm 2h}$ &  &  & G &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  \\
- &  &  &  & M &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 9.1.29 & \texttt{$4$} & I & tetragonal & Q & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
 (9) & $C_{\rm 4}$ &  &  & G & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
  &  &  &  & T & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
- &  &  &  & M & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\ \midrule
 9.2.30 & \texttt{$41'$} & II & tetragonal & Q & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
 (9) & $C_{\rm 4}$ &  &  & G & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 9.3.31 & \texttt{$4'$} & III & tetragonal & Q & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
 (9) & $C_{\rm 4}$ &  &  & G & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
  &  &  &  & T &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ \\
- &  &  &  & M &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ \\ \hline
+ &  &  &  & M &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ \\ \midrule
 10.1.32 & \texttt{$\bar{4}$} & I & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
 (10) & $S_{\rm 4}$ &  &  & G &  &  &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ \\
  &  &  &  & T & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
- &  &  &  & M &  &  &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ \\ \hline
+ &  &  &  & M &  &  &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ \\ \midrule
 10.2.33 & \texttt{$\bar{4}1'$} & II & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
 (10) & $S_{\rm 4}$ &  &  & G &  &  &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 10.3.34 & \texttt{$\bar{4}'$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
 (10) & $S_{\rm 4}$ &  &  & G &  &  &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ \\
  &  &  &  & T &  &  &  & $\bullet$ &  & $\bullet$ &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ \\
- &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\ \midrule
 11.1.35 & \texttt{$4/m$} & I & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
 (11) & $C_{\rm 4h}$ &  &  & G &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
- &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 11.2.36 & \texttt{$4/m1'$} & II & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
 (11) & $C_{\rm 4h}$ &  &  & G &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 11.3.37 & \texttt{$4'/m$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
 (11) & $C_{\rm 4h}$ &  &  & G &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  \\ \midrule
 11.4.38 & \texttt{$4/m'$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
 (11) & $C_{\rm 4h}$ &  &  & G &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\ \midrule
 11.5.39 & \texttt{$4'/m'$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  & $\bullet$ &  &  &  \\
 (11) & $C_{\rm 4h}$ &  &  & G &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ \\ \hline
+ &  &  &  & M &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ \\ \midrule
 12.1.40 & \texttt{$422$} & I & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (12) & $D_{\rm 4}$ &  &  & G & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\ \midrule
 12.2.41 & \texttt{$4221'$} & II & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (12) & $D_{\rm 4}$ &  &  & G & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 12.3.42 & \texttt{$4'22'$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (12) & $D_{\rm 4}$ &  &  & G & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\ \midrule
 12.4.43 & \texttt{$42'2'$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (12) & $D_{\rm 4}$ &  &  & G & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\
- &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\ \hline
+ &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\ \midrule
 12.5.129 & \texttt{$4'22'$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (12) & $D_{\rm 4}$ &  &  & G & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ \\
- &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ \\ \midrule
 13.1.44 & \texttt{$4mm$} & I & tetragonal & Q & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (13) & $C_{\rm 4v}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\
  &  &  &  & T & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\ \midrule
 13.2.45 & \texttt{$4mm1'$} & II & tetragonal & Q & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (13) & $C_{\rm 4v}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 13.3.46 & \texttt{$4'm'm$} & III & tetragonal & Q & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (13) & $C_{\rm 4v}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\
- &  &  &  & M &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  \\ \midrule
 13.4.47 & \texttt{$4m'm'$} & III & tetragonal & Q & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (13) & $C_{\rm 4v}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\
- &  &  &  & M & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\ \midrule
 13.5.130 & \texttt{$4'm'm$} & III & tetragonal & Q & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (13) & $C_{\rm 4v}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\
  &  &  &  & T &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\ \midrule
 14.1.48 & \texttt{$\bar{4}2m$} & I & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (14) & $D_{\rm 2d}$ &  &  & G &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\ \midrule
 14.2.49 & \texttt{$\bar{4}2m1'$} & II & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (14) & $D_{\rm 2d}$ &  &  & G &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 14.3.50 & \texttt{$\bar{4}'2'm$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (14) & $D_{\rm 2d}$ &  &  & G &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  &  \\ \midrule
 14.4.51 & \texttt{$\bar{4}'2m'$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (14) & $D_{\rm 2d}$ &  &  & G &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\ \midrule
 14.5.52 & \texttt{$\bar{4}2'm'$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (14) & $D_{\rm 2d}$ &  &  & G &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  &  \\
- &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\ \hline
+ &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\ \midrule
 15.1.53 & \texttt{$4/mmm$} & I & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (15) & $D_{\rm 4h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 15.2.54 & \texttt{$4/mmm1'$} & II & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (15) & $D_{\rm 4h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 15.3.55 & \texttt{$4/m'mm$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (15) & $D_{\rm 4h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\ \midrule
 15.4.56 & \texttt{$4'/mm'm$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (15) & $D_{\rm 4h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  \\ \midrule
 15.5.57 & \texttt{$4'/m'm'm$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (15) & $D_{\rm 4h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\ \midrule
 15.6.58 & \texttt{$4/mm'm'$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (15) & $D_{\rm 4h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\
- &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 15.7.59 & \texttt{$4/m'm'm'$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (15) & $D_{\rm 4h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\ \midrule
 15.8.136 & \texttt{$4'/mm'm$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (15) & $D_{\rm 4h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 15.9.137 & \texttt{$4'/m'm'm$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (15) & $D_{\rm 4h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\ \midrule
 28.1.107 & \texttt{$23$} & I & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (28) & $T_{\rm }$ &  &  & G & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\ \midrule
 28.2.108 & \texttt{$231'$} & II & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (28) & $T_{\rm }$ &  &  & G & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 29.1.109 & \texttt{$m\bar{3}$} & I & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (29) & $T_{\rm h}$ &  &  & G &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 29.2.110 & \texttt{$m\bar{3}1'$} & II & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (29) & $T_{\rm h}$ &  &  & G &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 29.3.111 & \texttt{$m'\bar{3}'$} & III & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (29) & $T_{\rm h}$ &  &  & G &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\ \midrule
 30.1.112 & \texttt{$432$} & I & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (30) & $O_{\rm }$ &  &  & G & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\ \midrule
 30.2.113 & \texttt{$4321'$} & II & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (30) & $O_{\rm }$ &  &  & G & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 30.3.114 & \texttt{$4'32'$} & III & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (30) & $O_{\rm }$ &  &  & G & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 31.1.115 & \texttt{$\bar{4}3m$} & I & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (31) & $T_{\rm d}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 31.2.116 & \texttt{$\bar{4}3m1'$} & II & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (31) & $T_{\rm d}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 31.3.117 & \texttt{$\bar{4}'3m'$} & III & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (31) & $T_{\rm d}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\ \midrule
 32.1.118 & \texttt{$m\bar{3}m$} & I & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (32) & $O_{\rm h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 32.2.119 & \texttt{$m\bar{3}m1'$} & II & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (32) & $O_{\rm h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 32.3.120 & \texttt{$m'\bar{3}'m$} & III & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (32) & $O_{\rm h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 32.4.121 & \texttt{$m\bar{3}m'$} & III & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (32) & $O_{\rm h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 32.5.122 & \texttt{$m'\bar{3}'m'$} & III & cubic & Q & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\
 (32) & $O_{\rm h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  \\ \midrule
 33.1.131 & \texttt{$\bar{4}2m$} & I & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (33) & $D_{\rm 2d}(1)$ &  &  & G &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\
  &  &  &  & T & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\ \midrule
 33.2.132 & \texttt{$\bar{4}2m1'$} & II & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (33) & $D_{\rm 2d}(1)$ &  &  & G &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 33.3.133 & \texttt{$\bar{4}'2'm$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (33) & $D_{\rm 2d}(1)$ &  &  & G &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\
  &  &  &  & T &  &  &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\ \midrule
 33.4.134 & \texttt{$\bar{4}'2m'$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (33) & $D_{\rm 2d}(1)$ &  &  & G &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\
  &  &  &  & T &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\
- &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\ \midrule
 33.5.135 & \texttt{$\bar{4}2'm'$} & III & tetragonal & Q & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
 (33) & $D_{\rm 2d}(1)$ &  &  & G &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  \\
  &  &  &  & M &  &  &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.6}
-\begin{longtable}{lllll|l|l|l|l|l|l|l|l|l|ll|ll|ll|ll|ll|ll|ll|ll}
-\caption{Active Multipole (hexagonal subgroups)}
- \\
- \hline \hline
-\# & MPG & Type & Crystal & X & $\mathbb{X}_{0}$ & $\mathbb{X}_{z}$ & $\mathbb{X}_{u}$ & $\mathbb{X}_{3s}$ & $\mathbb{X}_{3c}$ & $\mathbb{X}_{z}^{\alpha}$ & $\mathbb{X}_{40}$ & $\mathbb{X}_{4c}$ & $\mathbb{X}_{4s}$ & $\mathbb{X}_{x}$ & $\mathbb{X}_{y}$ & $\mathbb{X}_{yz}$ & $\mathbb{X}_{xz}$ & $\mathbb{X}_{v}$ & $\mathbb{X}_{xy}$ & $\mathbb{X}_{3x}$ & $\mathbb{X}_{3y}$ & $\mathbb{X}_{xyz}$ & $\mathbb{X}_{z}^{\beta}$ & $\mathbb{X}_{4u}^{\alpha}$ & $\mathbb{X}_{4v}^{\alpha}$ & $\mathbb{X}_{4c4}$ & $\mathbb{X}_{4z}^{\alpha}$ & $\mathbb{X}_{4v}$ & $\mathbb{X}_{4z}^{\beta}$ \\ \hline \endfirsthead
-
-\multicolumn{29}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-\# & MPG & Type & Crystal & X & $\mathbb{X}_{0}$ & $\mathbb{X}_{z}$ & $\mathbb{X}_{u}$ & $\mathbb{X}_{3s}$ & $\mathbb{X}_{3c}$ & $\mathbb{X}_{z}^{\alpha}$ & $\mathbb{X}_{40}$ & $\mathbb{X}_{4c}$ & $\mathbb{X}_{4s}$ & $\mathbb{X}_{x}$ & $\mathbb{X}_{y}$ & $\mathbb{X}_{yz}$ & $\mathbb{X}_{xz}$ & $\mathbb{X}_{v}$ & $\mathbb{X}_{xy}$ & $\mathbb{X}_{3x}$ & $\mathbb{X}_{3y}$ & $\mathbb{X}_{xyz}$ & $\mathbb{X}_{z}^{\beta}$ & $\mathbb{X}_{4u}^{\alpha}$ & $\mathbb{X}_{4v}^{\alpha}$ & $\mathbb{X}_{4c4}$ & $\mathbb{X}_{4z}^{\alpha}$ & $\mathbb{X}_{4v}$ & $\mathbb{X}_{4z}^{\beta}$ \\ \hline \endhead
-
- \hline \hline
-\multicolumn{29}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{29}{r}{} \\ \endlastfoot
-
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.3}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Active multipoles (hexagonal subgroups)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Active multipoles (hexagonal subgroups)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{lllll|l|l|l|l|l|l|l|l|l|ll|ll|ll|ll|ll|ll|ll|ll}
+\multicolumn{30}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries \#} & {\bfseries MPG} & {\bfseries Type} & {\bfseries Crystal} & {\bfseries X} & {\bfseries $\mathbb{X}_{0}$} & {\bfseries $\mathbb{X}_{z}$} & {\bfseries $\mathbb{X}_{u}$} & {\bfseries $\mathbb{X}_{3s}$} & {\bfseries $\mathbb{X}_{3c}$} & {\bfseries $\mathbb{X}_{z}^{\alpha}$} & {\bfseries $\mathbb{X}_{40}$} & {\bfseries $\mathbb{X}_{4c}$} & {\bfseries $\mathbb{X}_{4s}$} & {\bfseries $\mathbb{X}_{x}$} & {\bfseries $\mathbb{X}_{y}$} & {\bfseries $\mathbb{X}_{yz}$} & {\bfseries $\mathbb{X}_{xz}$} & {\bfseries $\mathbb{X}_{v}$} & {\bfseries $\mathbb{X}_{xy}$} & {\bfseries $\mathbb{X}_{3x}$} & {\bfseries $\mathbb{X}_{3y}$} & {\bfseries $\mathbb{X}_{xyz}$} & {\bfseries $\mathbb{X}_{z}^{\beta}$} & {\bfseries $\mathbb{X}_{4u}^{\alpha}$} & {\bfseries $\mathbb{X}_{4v}^{\alpha}$} & {\bfseries $\mathbb{X}_{4c4}$} & {\bfseries $\mathbb{X}_{4z}^{\alpha}$} & {\bfseries $\mathbb{X}_{4v}$} & {\bfseries $\mathbb{X}_{4z}^{\beta}$} \\ \midrule \endfirsthead
+\multicolumn{30}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries \#} & {\bfseries MPG} & {\bfseries Type} & {\bfseries Crystal} & {\bfseries X} & {\bfseries $\mathbb{X}_{0}$} & {\bfseries $\mathbb{X}_{z}$} & {\bfseries $\mathbb{X}_{u}$} & {\bfseries $\mathbb{X}_{3s}$} & {\bfseries $\mathbb{X}_{3c}$} & {\bfseries $\mathbb{X}_{z}^{\alpha}$} & {\bfseries $\mathbb{X}_{40}$} & {\bfseries $\mathbb{X}_{4c}$} & {\bfseries $\mathbb{X}_{4s}$} & {\bfseries $\mathbb{X}_{x}$} & {\bfseries $\mathbb{X}_{y}$} & {\bfseries $\mathbb{X}_{yz}$} & {\bfseries $\mathbb{X}_{xz}$} & {\bfseries $\mathbb{X}_{v}$} & {\bfseries $\mathbb{X}_{xy}$} & {\bfseries $\mathbb{X}_{3x}$} & {\bfseries $\mathbb{X}_{3y}$} & {\bfseries $\mathbb{X}_{xyz}$} & {\bfseries $\mathbb{X}_{z}^{\beta}$} & {\bfseries $\mathbb{X}_{4u}^{\alpha}$} & {\bfseries $\mathbb{X}_{4v}^{\alpha}$} & {\bfseries $\mathbb{X}_{4c4}$} & {\bfseries $\mathbb{X}_{4z}^{\alpha}$} & {\bfseries $\mathbb{X}_{4v}$} & {\bfseries $\mathbb{X}_{4z}^{\beta}$} \\ \midrule \endhead
+\midrule \multicolumn{30}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
 16.1.60 & \texttt{$3$} & I & trigonal & Q & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (16) & $C_{\rm 3}$ &  &  & G & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 16.2.61 & \texttt{$31'$} & II & trigonal & Q & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (16) & $C_{\rm 3}$ &  &  & G & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 17.1.62 & \texttt{$\bar{3}$} & I & trigonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (17) & $C_{\rm 3i}$ &  &  & G &  & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 17.2.63 & \texttt{$\bar{3}1'$} & II & trigonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (17) & $C_{\rm 3i}$ &  &  & G &  & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 17.3.64 & \texttt{$\bar{3}'$} & III & trigonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (17) & $C_{\rm 3i}$ &  &  & G &  & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 18.1.65 & \texttt{$32$} & I & trigonal & Q & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (18) & $D_{\rm 3}$ &  &  & G & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 18.2.66 & \texttt{$321'$} & II & trigonal & Q & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (18) & $D_{\rm 3}$ &  &  & G & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 18.3.67 & \texttt{$32'$} & III & trigonal & Q & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (18) & $D_{\rm 3}$ &  &  & G & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 19.1.68 & \texttt{$3m$} & I & trigonal & Q & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (19) & $C_{\rm 3v}$ &  &  & G &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 19.2.69 & \texttt{$3m1'$} & II & trigonal & Q & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (19) & $C_{\rm 3v}$ &  &  & G &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 19.3.70 & \texttt{$3m'$} & III & trigonal & Q & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (19) & $C_{\rm 3v}$ &  &  & G &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 20.1.71 & \texttt{$\bar{3}m$} & I & trigonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (20) & $D_{\rm 3d}$ &  &  & G &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 20.2.72 & \texttt{$\bar{3}m1'$} & II & trigonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (20) & $D_{\rm 3d}$ &  &  & G &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 20.3.73 & \texttt{$\bar{3}'m$} & III & trigonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (20) & $D_{\rm 3d}$ &  &  & G &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 20.4.74 & \texttt{$\bar{3}'m'$} & III & trigonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (20) & $D_{\rm 3d}$ &  &  & G &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 20.5.75 & \texttt{$\bar{3}m'$} & III & trigonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (20) & $D_{\rm 3d}$ &  &  & G &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 21.1.76 & \texttt{$6$} & I & hexagonal & Q & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (21) & $C_{\rm 6}$ &  &  & G & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 21.2.77 & \texttt{$61'$} & II & hexagonal & Q & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (21) & $C_{\rm 6}$ &  &  & G & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 21.3.78 & \texttt{$6'$} & III & hexagonal & Q & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (21) & $C_{\rm 6}$ &  &  & G & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 22.1.79 & \texttt{$\bar{6}$} & I & hexagonal & Q & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (22) & $C_{\rm 3h}$ &  &  & G &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 22.2.80 & \texttt{$\bar{6}1'$} & II & hexagonal & Q & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (22) & $C_{\rm 3h}$ &  &  & G &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 22.3.81 & \texttt{$\bar{6}'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (22) & $C_{\rm 3h}$ &  &  & G &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 23.1.82 & \texttt{$6/m$} & I & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (23) & $C_{\rm 6h}$ &  &  & G &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 23.2.83 & \texttt{$6/m1'$} & II & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (23) & $C_{\rm 6h}$ &  &  & G &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 23.3.84 & \texttt{$6'/m$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (23) & $C_{\rm 6h}$ &  &  & G &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 23.4.85 & \texttt{$6/m'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (23) & $C_{\rm 6h}$ &  &  & G &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 23.5.86 & \texttt{$6'/m'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (23) & $C_{\rm 6h}$ &  &  & G &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 24.1.87 & \texttt{$622$} & I & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (24) & $D_{\rm 6}$ &  &  & G & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 24.2.88 & \texttt{$6221'$} & II & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (24) & $D_{\rm 6}$ &  &  & G & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 24.3.89 & \texttt{$6'22'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (24) & $D_{\rm 6}$ &  &  & G & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 24.4.90 & \texttt{$62'2'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (24) & $D_{\rm 6}$ &  &  & G & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 24.5.149 & \texttt{$6'22'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (24) & $D_{\rm 6}$ &  &  & G & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 25.1.91 & \texttt{$6mm$} & I & hexagonal & Q & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (25) & $C_{\rm 6v}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 25.2.92 & \texttt{$6mm1'$} & II & hexagonal & Q & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (25) & $C_{\rm 6v}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 25.3.93 & \texttt{$6'mm'$} & III & hexagonal & Q & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (25) & $C_{\rm 6v}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 25.4.94 & \texttt{$6m'm'$} & III & hexagonal & Q & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (25) & $C_{\rm 6v}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 25.5.150 & \texttt{$6'mm'$} & III & hexagonal & Q & $\bullet$ & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (25) & $C_{\rm 6v}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 26.1.95 & \texttt{$\bar{6}m2$} & I & hexagonal & Q & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (26) & $D_{\rm 3h}$ &  &  & G &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 26.2.96 & \texttt{$\bar{6}m21'$} & II & hexagonal & Q & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (26) & $D_{\rm 3h}$ &  &  & G &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 26.3.97 & \texttt{$\bar{6}'m'2$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (26) & $D_{\rm 3h}$ &  &  & G &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 26.4.98 & \texttt{$\bar{6}'m2'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (26) & $D_{\rm 3h}$ &  &  & G &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  & $\bullet$ &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 26.5.99 & \texttt{$\bar{6}m'2'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (26) & $D_{\rm 3h}$ &  &  & G &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  & $\bullet$ &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  & $\bullet$ &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 27.1.100 & \texttt{$6/mmm$} & I & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (27) & $D_{\rm 6h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 27.2.101 & \texttt{$6/mmm1'$} & II & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (27) & $D_{\rm 6h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 27.3.102 & \texttt{$6/m'mm$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (27) & $D_{\rm 6h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 27.4.103 & \texttt{$6'/mmm'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (27) & $D_{\rm 6h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 27.5.104 & \texttt{$6'/m'mm'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (27) & $D_{\rm 6h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 27.6.105 & \texttt{$6/mm'm'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (27) & $D_{\rm 6h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 27.7.106 & \texttt{$6/m'm'm'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (27) & $D_{\rm 6h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 27.8.156 & \texttt{$6'/mmm'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (27) & $D_{\rm 6h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 27.9.157 & \texttt{$6'/m'mm'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (27) & $D_{\rm 6h}$ &  &  & G &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 34.1.138 & \texttt{$32$} & I & trigonal & Q & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (34) & $D_{\rm 3}(1)$ &  &  & G & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 34.2.139 & \texttt{$321'$} & II & trigonal & Q & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (34) & $D_{\rm 3}(1)$ &  &  & G & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 34.3.140 & \texttt{$32'$} & III & trigonal & Q & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (34) & $D_{\rm 3}(1)$ &  &  & G & $\bullet$ &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 35.1.141 & \texttt{$3m$} & I & trigonal & Q & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (35) & $C_{\rm 3v}(1)$ &  &  & G &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 35.2.142 & \texttt{$3m1'$} & II & trigonal & Q & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (35) & $C_{\rm 3v}(1)$ &  &  & G &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 35.3.143 & \texttt{$3m'$} & III & trigonal & Q & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (35) & $C_{\rm 3v}(1)$ &  &  & G &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ & $\bullet$ & $\bullet$ &  & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 36.1.144 & \texttt{$\bar{3}m$} & I & trigonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (36) & $D_{\rm 3d}(1)$ &  &  & G &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 36.2.145 & \texttt{$\bar{3}m1'$} & II & trigonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (36) & $D_{\rm 3d}(1)$ &  &  & G &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 36.3.146 & \texttt{$\bar{3}'m$} & III & trigonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (36) & $D_{\rm 3d}(1)$ &  &  & G &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 36.4.147 & \texttt{$\bar{3}'m'$} & III & trigonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (36) & $D_{\rm 3d}(1)$ &  &  & G &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 36.5.148 & \texttt{$\bar{3}m'$} & III & trigonal & Q & $\bullet$ &  & $\bullet$ &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (36) & $D_{\rm 3d}(1)$ &  &  & G &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  & $\bullet$ &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 37.1.151 & \texttt{$\bar{6}m2$} & I & hexagonal & Q & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (37) & $D_{\rm 3h}(1)$ &  &  & G &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 37.2.152 & \texttt{$\bar{6}m21'$} & II & hexagonal & Q & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (37) & $D_{\rm 3h}(1)$ &  &  & G &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 37.3.153 & \texttt{$\bar{6}'m'2$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (37) & $D_{\rm 3h}(1)$ &  &  & G &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 37.4.154 & \texttt{$\bar{6}'m2'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (37) & $D_{\rm 3h}(1)$ &  &  & G &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
- &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+ &  &  &  & M &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \midrule
 37.5.155 & \texttt{$\bar{6}m'2'$} & III & hexagonal & Q & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
 (37) & $D_{\rm 3h}(1)$ &  &  & G &  &  &  &  &  &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & T &  &  &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
  &  &  &  & M &  & $\bullet$ &  &  &  & $\bullet$ &  & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
-\end{longtable}
+\end{longtable}}
 
 \end{document}

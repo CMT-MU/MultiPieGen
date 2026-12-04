@@ -1,4 +1,4 @@
-\documentclass[fleqn,8pt]{jsarticle}
+\documentclass[fleqn,9pt]{jsarticle}
 
 %%% package
 
@@ -14,15 +14,21 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{caption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage[dvipdfmx,bookmarks=true,bookmarksopen=true,colorlinks=true,pdfborder={0 0 0}]{hyperref}
 
 %%% layout setting
 
 \paperwidth=210truemm
 \paperheight=297truemm
-\textwidth=189.2truemm
-\textheight=269.2truemm
-\oddsidemargin=-15truemm
-\topmargin=-15truemm
+\textwidth=169.2truemm
+\textheight=249.2truemm
+\oddsidemargin=-5truemm
+\topmargin=-5truemm
 \footskip=7truemm
 
 %%% fixed
@@ -42,106 +48,85 @@
 
 \renewcommand{\tablename}{Table~}
 \renewcommand{\figurename}{Figure~}
-\begin{center}
-\LARGE
-MPG No. 25.4.94\quad$6m'm'$\quad[ Type III, hexagonal ]
-\end{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 1a}, site symmetry: {\tt 6m'm'}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
 
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
+%%% MultiPieGen style
+\definecolor{mpmain}{HTML}{1F4E79}
+\definecolor{mpsub}{HTML}{2E75B6}
+\definecolor{mplight}{HTML}{EAF1F8}
+\definecolor{mprow}{HTML}{F4F6F9}
+\definecolor{mpgroup}{HTML}{DCE6F1}
+\definecolor{mpgray}{HTML}{666666}
+\hypersetup{linkcolor=mpsub,urlcolor=mpsub}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTpost}{6pt}
+\setlength{\tabcolsep}{5pt}
+\captionsetup{font=small,labelformat=empty}
+\setcounter{LTchunksize}{4}
+\newcounter{mpbm}
+\newsavebox{\mphead}
+% dotted line between rows (\mpdash{number of columns}, or \mpdashsep{space above and below}{number of columns}): a zero-height row filled with pieces
+% of 20bp, each drawn as one dashed stroke (dashes drawn one by one, as by arydshln, make the PDFs several times
+% larger). The dots are in @{...}, since the cell itself is boxed to its natural width.
+\makeatletter
+\newcommand{\mpdots}{\@arstrut\xleaders\hbox to 20bp{\raise\ht\@arstrutbox\hbox{%
+\special{pdf:content 0.46 G 0.4 w [1 1.5] 0 d 0 0 m 20 0 l S}}\hss}\hskip\z@\@plus1filll}
+\newcommand{\mpdash}[1]{\mpdashsep{0pt}{#1}}
+\newcommand{\mpdashsep}[2]{\noalign{\vskip#1}\multicolumn{#2}{@{}l@{\mpdots}}{}\\
+\noalign{\nobreak\vskip\dimexpr#1-\ht\@arstrutbox-\dp\@arstrutbox\relax}}
+\makeatother
 
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ 0,\, 0,\, z \right]$ & {\tt [1,2,3,4,5,6,7,8,9,10,11,12]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 6b}, site symmetry: {\tt ..m}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, 0,\, z \right]$ & {\tt [1,10]} \\ \hline
-2 & $\left[ 0,\, x,\, z \right]$ & {\tt [3,12]} \\ \hline
-3 & $\left[ - x,\, - x,\, z \right]$ & {\tt [5,8]} \\ \hline
-4 & $\left[ - x,\, 0,\, z \right]$ & {\tt [4,7]} \\ \hline
-5 & $\left[ 0,\, - x,\, z \right]$ & {\tt [6,9]} \\ \hline
-6 & $\left[ x,\, x,\, z \right]$ & {\tt [2,11]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 6c}, site symmetry: {\tt .m.}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, - x,\, z \right]$ & {\tt [1,9]} \\ \hline
-2 & $\left[ x,\, 2 x,\, z \right]$ & {\tt [3,11]} \\ \hline
-3 & $\left[ - 2 x,\, - x,\, z \right]$ & {\tt [5,7]} \\ \hline
-4 & $\left[ - x,\, x,\, z \right]$ & {\tt [4,12]} \\ \hline
-5 & $\left[ - x,\, - 2 x,\, z \right]$ & {\tt [6,8]} \\ \hline
-6 & $\left[ 2 x,\, x,\, z \right]$ & {\tt [2,10]} \\
-\end{longtable}
-\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{ccc}
-\caption{Wyckoff site: {\tt 12d}, site symmetry: {\tt 1}}
- \\
- \hline \hline
-No. & position & mapping \\ \hline \endfirsthead
-
-\multicolumn{2}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & position & mapping \\ \hline \endhead
-
- \hline \hline
-\multicolumn{2}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{2}{r}{} \\ \endlastfoot
-
-1 & $\left[ x,\, y,\, z \right]$ & {\tt [1]} \\ \hline
-2 & $\left[ - y,\, x - y,\, z \right]$ & {\tt [3]} \\ \hline
-3 & $\left[ - x + y,\, - x,\, z \right]$ & {\tt [5]} \\ \hline
-4 & $\left[ - x,\, - y,\, z \right]$ & {\tt [4]} \\ \hline
-5 & $\left[ y,\, - x + y,\, z \right]$ & {\tt [6]} \\ \hline
-6 & $\left[ x - y,\, x,\, z \right]$ & {\tt [2]} \\ \hline
-7 & $\left[ - y,\, - x,\, z \right]$ & {\tt [9]} \\ \hline
-8 & $\left[ - x + y,\, y,\, z \right]$ & {\tt [7]} \\ \hline
-9 & $\left[ x,\, x - y,\, z \right]$ & {\tt [11]} \\ \hline
-10 & $\left[ y,\, x,\, z \right]$ & {\tt [12]} \\ \hline
-11 & $\left[ x - y,\, - y,\, z \right]$ & {\tt [10]} \\ \hline
-12 & $\left[ - x,\, - x + y,\, z \right]$ & {\tt [8]} \\
-\end{longtable}
+\pdfbookmark[0]{Wyckoff sites}{top}
+\noindent\colorbox{mpmain}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{3pt}%
+{\color{white}\Large\bfseries MPG No. 25.4.94\quad $6m'm'$}\hfill{\color{white}\large Type III, hexagonal}\\[3pt]
+{\color{mplight}\large Wyckoff sites}\vspace{3pt}}}
+\par\vspace{6pt}
+\noindent\fcolorbox{mpsub!60}{mplight}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\vspace{2pt}Wyckoff sites. For each Wyckoff position (multiplicity and letter) with its site symmetry: the equivalent positions, and the numbers of the symmetry operations (in the order of the symmetry operations of this group) that map the first position to each of them.\hfill\href{https://cmt-mu.github.io/MultiPieGen/src/mpg_pdf.html}{list of the PDFs\,$\rightarrow$}\vspace{2pt}}}
+\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.25}
+\par\addvspace{12pt}
+\begin{longtable}[l]{rcl}
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries position} & {\bfseries mapping (symmetry operations)} \\ \midrule \endfirsthead
+\multicolumn{3}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries position} & {\bfseries mapping (symmetry operations)} \\ \midrule \endhead
+\midrule \multicolumn{3}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 1a}\quad site symmetry: {\ttfamily 6m'm'}} \\
+1 & $\left[ 0,\, 0,\, z \right]$ & {\ttfamily 1,2,3,4,5,6,7,8,9,10,11,12} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 6b}\quad site symmetry: {\ttfamily ..m}} \\
+1 & $\left[ x,\, 0,\, z \right]$ & {\ttfamily 1,10} \\ \mpdash{3}
+2 & $\left[ 0,\, x,\, z \right]$ & {\ttfamily 3,12} \\ \mpdash{3}
+3 & $\left[ - x,\, - x,\, z \right]$ & {\ttfamily 5,8} \\ \mpdash{3}
+4 & $\left[ - x,\, 0,\, z \right]$ & {\ttfamily 4,7} \\ \mpdash{3}
+5 & $\left[ 0,\, - x,\, z \right]$ & {\ttfamily 6,9} \\ \mpdash{3}
+6 & $\left[ x,\, x,\, z \right]$ & {\ttfamily 2,11} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 6c}\quad site symmetry: {\ttfamily .m.}} \\
+1 & $\left[ x,\, - x,\, z \right]$ & {\ttfamily 1,9} \\ \mpdash{3}
+2 & $\left[ x,\, 2 x,\, z \right]$ & {\ttfamily 3,11} \\ \mpdash{3}
+3 & $\left[ - 2 x,\, - x,\, z \right]$ & {\ttfamily 5,7} \\ \mpdash{3}
+4 & $\left[ - x,\, x,\, z \right]$ & {\ttfamily 4,12} \\ \mpdash{3}
+5 & $\left[ - x,\, - 2 x,\, z \right]$ & {\ttfamily 6,8} \\ \mpdash{3}
+6 & $\left[ 2 x,\, x,\, z \right]$ & {\ttfamily 2,10} \\
+\midrule
+\rowcolor{mpgroup}\multicolumn{3}{l}{{\bfseries\ttfamily 12d}\quad site symmetry: {\ttfamily 1}} \\
+1 & $\left[ x,\, y,\, z \right]$ & {\ttfamily 1} \\ \mpdash{3}
+2 & $\left[ - y,\, x - y,\, z \right]$ & {\ttfamily 3} \\ \mpdash{3}
+3 & $\left[ - x + y,\, - x,\, z \right]$ & {\ttfamily 5} \\ \mpdash{3}
+4 & $\left[ - x,\, - y,\, z \right]$ & {\ttfamily 4} \\ \mpdash{3}
+5 & $\left[ y,\, - x + y,\, z \right]$ & {\ttfamily 6} \\ \mpdash{3}
+6 & $\left[ x - y,\, x,\, z \right]$ & {\ttfamily 2} \\ \mpdash{3}
+7 & $\left[ - y,\, - x,\, z \right]$ & {\ttfamily 9} \\ \mpdash{3}
+8 & $\left[ - x + y,\, y,\, z \right]$ & {\ttfamily 7} \\ \mpdash{3}
+9 & $\left[ x,\, x - y,\, z \right]$ & {\ttfamily 11} \\ \mpdash{3}
+10 & $\left[ y,\, x,\, z \right]$ & {\ttfamily 12} \\ \mpdash{3}
+11 & $\left[ x - y,\, - y,\, z \right]$ & {\ttfamily 10} \\ \mpdash{3}
+12 & $\left[ - x,\, - x + y,\, z \right]$ & {\ttfamily 8} \\
+\end{longtable}}
 
 \end{document}

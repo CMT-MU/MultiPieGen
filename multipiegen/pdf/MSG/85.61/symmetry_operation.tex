@@ -1,4 +1,4 @@
-\documentclass[fleqn,8pt]{jsarticle}
+\documentclass[fleqn,9pt]{jsarticle}
 
 %%% package
 
@@ -14,15 +14,21 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{caption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage[dvipdfmx,bookmarks=true,bookmarksopen=true,colorlinks=true,pdfborder={0 0 0}]{hyperref}
 
 %%% layout setting
 
 \paperwidth=210truemm
 \paperheight=297truemm
-\textwidth=189.2truemm
-\textheight=269.2truemm
-\oddsidemargin=-15truemm
-\topmargin=-15truemm
+\textwidth=169.2truemm
+\textheight=249.2truemm
+\oddsidemargin=-5truemm
+\topmargin=-5truemm
 \footskip=7truemm
 
 %%% fixed
@@ -42,36 +48,59 @@
 
 \renewcommand{\tablename}{Table~}
 \renewcommand{\figurename}{Figure~}
-\begin{center}
-\LARGE
-MSG No. 85.61\quad$P4'/n$\quad[ Type III, tetragonal ]
-\end{center}
-* symmetry operation
-\renewcommand{\arraystretch}{1.3}
-\begin{longtable}{ccccc}
-\caption{Symmetry operations for 3d polar vector.}
- \\
- \hline \hline
-No. & tag & matrix (polar) & det & TR \\ \hline \endfirsthead
 
-\multicolumn{4}{l}{\tablename\ \thetable{}} \\
- \hline \hline
-No. & tag & matrix (polar) & det & TR \\ \hline \endhead
+%%% MultiPieGen style
+\definecolor{mpmain}{HTML}{1F4E79}
+\definecolor{mpsub}{HTML}{2E75B6}
+\definecolor{mplight}{HTML}{EAF1F8}
+\definecolor{mprow}{HTML}{F4F6F9}
+\definecolor{mpgroup}{HTML}{DCE6F1}
+\definecolor{mpgray}{HTML}{666666}
+\hypersetup{linkcolor=mpsub,urlcolor=mpsub}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTpost}{6pt}
+\setlength{\tabcolsep}{5pt}
+\captionsetup{font=small,labelformat=empty}
+\setcounter{LTchunksize}{4}
+\newcounter{mpbm}
+\newsavebox{\mphead}
+% dotted line between rows (\mpdash{number of columns}, or \mpdashsep{space above and below}{number of columns}): a zero-height row filled with pieces
+% of 20bp, each drawn as one dashed stroke (dashes drawn one by one, as by arydshln, make the PDFs several times
+% larger). The dots are in @{...}, since the cell itself is boxed to its natural width.
+\makeatletter
+\newcommand{\mpdots}{\@arstrut\xleaders\hbox to 20bp{\raise\ht\@arstrutbox\hbox{%
+\special{pdf:content 0.46 G 0.4 w [1 1.5] 0 d 0 0 m 20 0 l S}}\hss}\hskip\z@\@plus1filll}
+\newcommand{\mpdash}[1]{\mpdashsep{0pt}{#1}}
+\newcommand{\mpdashsep}[2]{\noalign{\vskip#1}\multicolumn{#2}{@{}l@{\mpdots}}{}\\
+\noalign{\nobreak\vskip\dimexpr#1-\ht\@arstrutbox-\dp\@arstrutbox\relax}}
+\makeatother
 
- \hline \hline
-\multicolumn{4}{r}{\footnotesize\it continued ...} \\ \endfoot
-
- \hline \hline
-\multicolumn{4}{r}{} \\ \endlastfoot
-
-$ 1 $ & $ \{1|0\} $ & $ \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \end{bmatrix} $ & $ 1 $ & $ 1 $ \\ \hline
-$ 2 $ & $ \{2{}_{001}|\frac{1}{2} \frac{1}{2} 0\} $ & $ \begin{bmatrix} -1 & 0 & 0 & \frac{1}{2} \\ 0 & -1 & 0 & \frac{1}{2} \\ 0 & 0 & 1 & 0 \end{bmatrix} $ & $ 1 $ & $ 1 $ \\ \hline
-$ 3 $ & $ \{-1|0\} $ & $ \begin{bmatrix} -1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & -1 & 0 \end{bmatrix} $ & $ -1 $ & $ 1 $ \\ \hline
-$ 4 $ & $ \{{\rm m}_{001}|\frac{1}{2} \frac{1}{2} 0\} $ & $ \begin{bmatrix} 1 & 0 & 0 & \frac{1}{2} \\ 0 & 1 & 0 & \frac{1}{2} \\ 0 & 0 & -1 & 0 \end{bmatrix} $ & $ -1 $ & $ 1 $ \\ \hline
-$ 5 $ & $ \{4^{+}_{\,\,001}{}'|\frac{1}{2} 0 0\} $ & $ \begin{bmatrix} 0 & -1 & 0 & \frac{1}{2} \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \end{bmatrix} $ & $ 1 $ & $ -1 $ \\ \hline
-$ 6 $ & $ \{4^{-}_{\,\,001}{}'|0 \frac{1}{2} 0\} $ & $ \begin{bmatrix} 0 & 1 & 0 & 0 \\ -1 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & 1 & 0 \end{bmatrix} $ & $ 1 $ & $ -1 $ \\ \hline
-$ 7 $ & $ \{-4^{+}_{\,\,001}{}'|\frac{1}{2} 0 0\} $ & $ \begin{bmatrix} 0 & 1 & 0 & \frac{1}{2} \\ -1 & 0 & 0 & 0 \\ 0 & 0 & -1 & 0 \end{bmatrix} $ & $ -1 $ & $ -1 $ \\ \hline
-$ 8 $ & $ \{-4^{-}_{\,\,001}{}'|0 \frac{1}{2} 0\} $ & $ \begin{bmatrix} 0 & -1 & 0 & 0 \\ 1 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & -1 & 0 \end{bmatrix} $ & $ -1 $ & $ -1 $ \\
-\end{longtable}
+\pdfbookmark[0]{Symmetry operations}{top}
+\noindent\colorbox{mpmain}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{3pt}%
+{\color{white}\Large\bfseries MSG No. 85.61\quad $P4'/n$}\hfill{\color{white}\large Type III, tetragonal}\\[3pt]
+{\color{mplight}\large Symmetry operations}\vspace{3pt}}}
+\par\vspace{6pt}
+\noindent\fcolorbox{mpsub!60}{mplight}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\vspace{2pt}Symmetry operations of the group. The tag gives the rotation (order $n$, $+/-$ for the sense, and the axis in brackets); $-$ in front means the product with the inversion, and $'$ the product with the time reversal. The matrix acts on a polar vector in fractional coordinates (for a space group, $[R\,|\,t]$); det $=+1$ for a proper and $-1$ for an improper operation.\hfill\href{https://cmt-mu.github.io/MultiPieGen/src/msg_pdf.html}{list of the PDFs\,$\rightarrow$}\vspace{2pt}}}
+\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.15}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Symmetry operations}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Symmetry operations}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}{\small\color{mpgray}matrix: action on a polar vector (fractional coordinates); det: determinant; TR: $-1$ with the time reversal.}\par\vspace{2pt}}}
+\begin{longtable}[l]{rccrr@{\hspace{14pt}}rccrr}
+\multicolumn{10}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries tag} & {\bfseries matrix} & {\bfseries det} & {\bfseries TR} & {\bfseries No.} & {\bfseries tag} & {\bfseries matrix} & {\bfseries det} & {\bfseries TR} \\ \midrule \endfirsthead
+\multicolumn{10}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries No.} & {\bfseries tag} & {\bfseries matrix} & {\bfseries det} & {\bfseries TR} & {\bfseries No.} & {\bfseries tag} & {\bfseries matrix} & {\bfseries det} & {\bfseries TR} \\ \midrule \endhead
+\midrule \multicolumn{10}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+1 & $\{1|0\}$ & $\begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \end{bmatrix}$ & $1$ & $1$ & 2 & $\{2{}_{001}|\frac{1}{2} \frac{1}{2} 0\}$ & $\begin{bmatrix} -1 & 0 & 0 & \frac{1}{2} \\ 0 & -1 & 0 & \frac{1}{2} \\ 0 & 0 & 1 & 0 \end{bmatrix}$ & $1$ & $1$ \\[4pt] \mpdash{10}
+3 & $\{-1|0\}$ & $\begin{bmatrix} -1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & -1 & 0 \end{bmatrix}$ & $-1$ & $1$ & 4 & $\{{\rm m}_{001}|\frac{1}{2} \frac{1}{2} 0\}$ & $\begin{bmatrix} 1 & 0 & 0 & \frac{1}{2} \\ 0 & 1 & 0 & \frac{1}{2} \\ 0 & 0 & -1 & 0 \end{bmatrix}$ & $-1$ & $1$ \\[4pt] \mpdash{10}
+5 & $\{4^{+}_{\,\,001}{}'|\frac{1}{2} 0 0\}$ & $\begin{bmatrix} 0 & -1 & 0 & \frac{1}{2} \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \end{bmatrix}$ & $1$ & $-1$ & 6 & $\{4^{-}_{\,\,001}{}'|0 \frac{1}{2} 0\}$ & $\begin{bmatrix} 0 & 1 & 0 & 0 \\ -1 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & 1 & 0 \end{bmatrix}$ & $1$ & $-1$ \\[4pt] \mpdash{10}
+7 & $\{-4^{+}_{\,\,001}{}'|\frac{1}{2} 0 0\}$ & $\begin{bmatrix} 0 & 1 & 0 & \frac{1}{2} \\ -1 & 0 & 0 & 0 \\ 0 & 0 & -1 & 0 \end{bmatrix}$ & $-1$ & $-1$ & 8 & $\{-4^{-}_{\,\,001}{}'|0 \frac{1}{2} 0\}$ & $\begin{bmatrix} 0 & -1 & 0 & 0 \\ 1 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & -1 & 0 \end{bmatrix}$ & $-1$ & $-1$ \\[4pt]
+\end{longtable}}
 
 \end{document}

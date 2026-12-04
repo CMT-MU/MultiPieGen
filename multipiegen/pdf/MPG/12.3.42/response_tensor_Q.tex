@@ -1,4 +1,4 @@
-\documentclass[fleqn,8pt,landscape]{jsarticle}
+\documentclass[fleqn,9pt,landscape]{jsarticle}
 \special{papersize=\the\paperwidth,\the\paperheight}
 
 %%% package
@@ -15,15 +15,21 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{caption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage[dvipdfmx,bookmarks=true,bookmarksopen=true,colorlinks=true,pdfborder={0 0 0}]{hyperref}
 
 %%% layout setting
 
-\paperwidth=356.4truemm
-\paperheight=252.0truemm
-\textwidth=335.59999999999997truemm
-\textheight=224.2truemm
-\oddsidemargin=-15truemm
-\topmargin=-15truemm
+\paperwidth=324.06truemm
+\paperheight=229.13333333333333truemm
+\textwidth=283.26truemm
+\textheight=181.33333333333331truemm
+\oddsidemargin=-5truemm
+\topmargin=-5truemm
 \footskip=7truemm
 
 %%% fixed
@@ -43,19 +49,53 @@
 
 \renewcommand{\tablename}{Table~}
 \renewcommand{\figurename}{Figure~}
-\begin{center}
-\LARGE
-MPG No. 12.3.42\quad$4'22'$\quad(4'22' setting)\quad[ Type III, tetragonal ] [Q tensor]
-\end{center}
-* Rank 0 tensor.
+
+%%% MultiPieGen style
+\definecolor{mpmain}{HTML}{1F4E79}
+\definecolor{mpsub}{HTML}{2E75B6}
+\definecolor{mplight}{HTML}{EAF1F8}
+\definecolor{mprow}{HTML}{F4F6F9}
+\definecolor{mpgroup}{HTML}{DCE6F1}
+\definecolor{mpgray}{HTML}{666666}
+\hypersetup{linkcolor=mpsub,urlcolor=mpsub}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTpost}{6pt}
+\setlength{\tabcolsep}{5pt}
+\captionsetup{font=small,labelformat=empty}
+\setcounter{LTchunksize}{4}
+\newcounter{mpbm}
+\newsavebox{\mphead}
+% dotted line between rows (\mpdash{number of columns}, or \mpdashsep{space above and below}{number of columns}): a zero-height row filled with pieces
+% of 20bp, each drawn as one dashed stroke (dashes drawn one by one, as by arydshln, make the PDFs several times
+% larger). The dots are in @{...}, since the cell itself is boxed to its natural width.
+\makeatletter
+\newcommand{\mpdots}{\@arstrut\xleaders\hbox to 20bp{\raise\ht\@arstrutbox\hbox{%
+\special{pdf:content 0.46 G 0.4 w [1 1.5] 0 d 0 0 m 20 0 l S}}\hss}\hskip\z@\@plus1filll}
+\newcommand{\mpdash}[1]{\mpdashsep{0pt}{#1}}
+\newcommand{\mpdashsep}[2]{\noalign{\vskip#1}\multicolumn{#2}{@{}l@{\mpdots}}{}\\
+\noalign{\nobreak\vskip\dimexpr#1-\ht\@arstrutbox-\dp\@arstrutbox\relax}}
+\makeatother
+
+\pdfbookmark[0]{Response tensors (Q tensor)}{top}
+\noindent\colorbox{mpmain}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{3pt}%
+{\color{white}\Large\bfseries MPG No. 12.3.42\quad $4'22'$}\hfill{\color{white}\large $4'22'$ setting, Type III, tetragonal}\\[3pt]
+{\color{mplight}\large Response tensors (Q tensor)}\vspace{3pt}}}
+\par\vspace{6pt}
+\noindent\fcolorbox{mpsub!60}{mplight}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\vspace{2pt}Response tensors of the type given in the title allowed by the magnetic point group, up to rank 4: the tensor, and the relations among its components.\hfill\href{https://cmt-mu.github.io/MultiPieGen/src/mpg_pdf.html}{list of the PDFs\,$\rightarrow$}\vspace{2pt}}}
+\par\vspace{4pt}
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 0}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 0}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
 \begin{align*}
 \begin{bmatrix} Q \end{bmatrix}
 \end{align*}
 \begin{align*}
 & Q = \mathbb{Q}_{0}^{(1)}
 \end{align*}
-* Rank 1 tensor.
-* Rank 2 tensor (s).
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 1}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 1}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}{\small\color{mpgray}none (all the components vanish).}\par\vspace{2pt}}\par\nobreak\vspace{2pt}
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 2 (s)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 2 (s)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
 \begin{align*}
 \begin{bmatrix} Q_{xx} & 0 & 0 \\ 0 & Q_{xx} & 0 \\ 0 & 0 & Q_{zz} \end{bmatrix}
 \end{align*}
@@ -63,16 +103,16 @@ MPG No. 12.3.42\quad$4'22'$\quad(4'22' setting)\quad[ Type III, tetragonal ] [Q 
 & Q_{xx} = \mathbb{Q}_{0}^{(1)} - \mathbb{Q}_{u}^{(1)} \\
 & Q_{zz} = \mathbb{Q}_{0}^{(1)} + 2 \mathbb{Q}_{u}^{(1)}
 \end{align*}
-* Rank 2 tensor (a).
-* Rank 3 tensor (ss).
-* Rank 3 tensor (sa).
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 2 (a)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 2 (a)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}{\small\color{mpgray}none (all the components vanish).}\par\vspace{2pt}}\par\nobreak\vspace{2pt}
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 3 (ss)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 3 (ss)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}{\small\color{mpgray}none (all the components vanish).}\par\vspace{2pt}}\par\nobreak\vspace{2pt}
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 3 (sa)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 3 (sa)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
 \begin{align*}
 \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \\ Q_{yzx} & 0 & 0 \\ 0 & - Q_{yzx} & 0 \\ 0 & 0 & 0 \end{bmatrix}
 \end{align*}
 \begin{align*}
 & Q_{yzx} = 3 \mathbb{G}_{u}^{(1)}
 \end{align*}
-* Rank 3 tensor (a).
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 3 (a)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 3 (a)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
 \begin{align*}
 \begin{bmatrix} Q_{yzx} & 0 & 0 \\ 0 & Q_{yzx} & 0 \\ 0 & 0 & Q_{xyz} \end{bmatrix}
 \end{align*}
@@ -80,7 +120,7 @@ MPG No. 12.3.42\quad$4'22'$\quad(4'22' setting)\quad[ Type III, tetragonal ] [Q 
 & Q_{yzx} = \mathbb{G}_{0}^{(1)} - \mathbb{G}_{u}^{(2)} \\
 & Q_{xyz} = \mathbb{G}_{0}^{(1)} + 2 \mathbb{G}_{u}^{(2)}
 \end{align*}
-* Rank 4 tensor (sss).
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 4 (sss)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 4 (sss)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
 \begin{align*}
 \begin{bmatrix} Q_{xxxx} & Q_{xxyy} & Q_{xxzz} & 0 & 0 & 0 \\ Q_{xxyy} & Q_{xxxx} & Q_{xxzz} & 0 & 0 & 0 \\ Q_{xxzz} & Q_{xxzz} & Q_{zzzz} & 0 & 0 & 0 \\ 0 & 0 & 0 & Q_{yzyz} & 0 & 0 \\ 0 & 0 & 0 & 0 & Q_{yzyz} & 0 \\ 0 & 0 & 0 & 0 & 0 & Q_{xyxy} \end{bmatrix}
 \end{align*}
@@ -92,14 +132,14 @@ MPG No. 12.3.42\quad$4'22'$\quad(4'22' setting)\quad[ Type III, tetragonal ] [Q 
 & Q_{yzyz} = \mathbb{Q}_{0}^{(2)} - \mathbb{Q}_{4u}^{(1)} - \mathbb{Q}_{4}^{(1)} + \mathbb{Q}_{u}^{(2)} \\
 & Q_{xyxy} = \mathbb{Q}_{0}^{(2)} + 2 \mathbb{Q}_{4u}^{(1)} - \mathbb{Q}_{4}^{(1)} - 2 \mathbb{Q}_{u}^{(2)}
 \end{align*}
-* Rank 4 tensor (ssa).
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 4 (ssa)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 4 (ssa)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
 \begin{align*}
 \begin{bmatrix} 0 & 0 & Q_{xxzz} & 0 & 0 & 0 \\ 0 & 0 & Q_{xxzz} & 0 & 0 & 0 \\ - Q_{xxzz} & - Q_{xxzz} & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 \end{bmatrix}
 \end{align*}
 \begin{align*}
 & Q_{xxzz} = 3 \mathbb{Q}_{u}^{(3)}
 \end{align*}
-* Rank 4 tensor (aas).
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 4 (aas)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 4 (aas)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
 \begin{align*}
 \begin{bmatrix} Q_{yzyz} & 0 & 0 \\ 0 & Q_{yzyz} & 0 \\ 0 & 0 & Q_{xyxy} \end{bmatrix}
 \end{align*}
@@ -107,22 +147,22 @@ MPG No. 12.3.42\quad$4'22'$\quad(4'22' setting)\quad[ Type III, tetragonal ] [Q 
 & Q_{yzyz} = \mathbb{Q}_{0}^{(3)} - 2 \mathbb{Q}_{u}^{(4)} \\
 & Q_{xyxy} = \mathbb{Q}_{0}^{(3)} + 4 \mathbb{Q}_{u}^{(4)}
 \end{align*}
-* Rank 4 tensor (aaa).
-* Rank 4 tensor (sa).
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 4 (aaa)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 4 (aaa)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}{\small\color{mpgray}none (all the components vanish).}\par\vspace{2pt}}\par\nobreak\vspace{2pt}
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 4 (sa)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 4 (sa)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
 \begin{align*}
 \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \\ Q_{yzyz} & 0 & 0 \\ 0 & - Q_{yzyz} & 0 \\ 0 & 0 & 0 \end{bmatrix}
 \end{align*}
 \begin{align*}
 & Q_{yzyz} = - 3 \mathbb{Q}_{u}^{(5)}
 \end{align*}
-* Rank 4 tensor (as).
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 4 (as)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 4 (as)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
 \begin{align*}
 \begin{bmatrix} 0 & 0 & 0 & Q_{yzyz} & 0 & 0 \\ 0 & 0 & 0 & 0 & - Q_{yzyz} & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 \end{bmatrix}
 \end{align*}
 \begin{align*}
 & Q_{yzyz} = - 3 \mathbb{Q}_{u}^{(6)}
 \end{align*}
-* Rank 4 tensor (s).
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 4 (s)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 4 (s)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
 \begin{align*}
 \begin{bmatrix} Q_{xxxx} & Q_{xxyy} & Q_{xxzz} & 0 & 0 & 0 & 0 & 0 & 0 \\ Q_{xxyy} & Q_{xxxx} & Q_{xxzz} & 0 & 0 & 0 & 0 & 0 & 0 \\ Q_{zzxx} & Q_{zzxx} & Q_{zzzz} & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & Q_{yzyz} & 0 & 0 & Q_{yzzy} & 0 & 0 \\ 0 & 0 & 0 & 0 & Q_{yzzy} & 0 & 0 & Q_{yzyz} & 0 \\ 0 & 0 & 0 & 0 & 0 & Q_{xyxy} & 0 & 0 & Q_{xyxy} \end{bmatrix}
 \end{align*}
@@ -136,7 +176,7 @@ MPG No. 12.3.42\quad$4'22'$\quad(4'22' setting)\quad[ Type III, tetragonal ] [Q 
 & Q_{yzzy} = \mathbb{Q}_{0}^{(2)} - \mathbb{Q}_{4u}^{(1)} - \mathbb{Q}_{4}^{(1)} + \mathbb{Q}_{u}^{(2)} + 3 \mathbb{Q}_{u}^{(5)} \\
 & Q_{xyxy} = \mathbb{Q}_{0}^{(2)} + 2 \mathbb{Q}_{4u}^{(1)} - \mathbb{Q}_{4}^{(1)} - 2 \mathbb{Q}_{u}^{(2)}
 \end{align*}
-* Rank 4 tensor (a).
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 4 (a)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 4 (a)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
 \begin{align*}
 \begin{bmatrix} 0 & 0 & 0 & Q_{yzyz} & 0 & 0 & Q_{yzzy} & 0 & 0 \\ 0 & 0 & 0 & 0 & - Q_{yzzy} & 0 & 0 & - Q_{yzyz} & 0 \\ 0 & 0 & 0 & 0 & 0 & Q_{xyxy} & 0 & 0 & - Q_{xyxy} \end{bmatrix}
 \end{align*}
@@ -145,7 +185,7 @@ MPG No. 12.3.42\quad$4'22'$\quad(4'22' setting)\quad[ Type III, tetragonal ] [Q 
 & Q_{yzzy} = - \mathbb{Q}_{0}^{(3)} + 2 \mathbb{Q}_{u}^{(4)} - 3 \mathbb{Q}_{u}^{(6)} \\
 & Q_{xyxy} = \mathbb{Q}_{0}^{(3)} + 4 \mathbb{Q}_{u}^{(4)}
 \end{align*}
-* Rank 4 tensor (t).
+\par\needspace{6\baselineskip}\addvspace{8pt}\noindent\parbox{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank 4 (t)}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank 4 (t)}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}\par\nobreak\vspace{2pt}
 \begin{align*}
 \begin{bmatrix} Q_{xxxx} & 0 & 0 \\ 0 & Q_{xxxx} & 0 \\ 0 & 0 & Q_{zzzz} \\ 0 & 0 & Q_{yyzz} \\ Q_{zzxx} & 0 & 0 \\ 0 & Q_{xxyy} & 0 \\ 0 & Q_{zzxx} & 0 \\ 0 & 0 & Q_{yyzz} \\ Q_{xxyy} & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}
 \end{align*}

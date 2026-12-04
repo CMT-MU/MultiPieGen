@@ -1,4 +1,4 @@
-\documentclass[fleqn,8pt]{jsarticle}
+\documentclass[fleqn,9pt]{jsarticle}
 
 %%% package
 
@@ -14,15 +14,21 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{caption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage[dvipdfmx,bookmarks=true,bookmarksopen=true,colorlinks=true,pdfborder={0 0 0}]{hyperref}
 
 %%% layout setting
 
 \paperwidth=210truemm
 \paperheight=297truemm
-\textwidth=189.2truemm
-\textheight=269.2truemm
-\oddsidemargin=-15truemm
-\topmargin=-15truemm
+\textwidth=169.2truemm
+\textheight=249.2truemm
+\oddsidemargin=-5truemm
+\topmargin=-5truemm
 \footskip=7truemm
 
 %%% fixed
@@ -42,557 +48,161 @@
 
 \renewcommand{\tablename}{Table~}
 \renewcommand{\figurename}{Figure~}
-\begin{center}
-\LARGE
-PG No. 31\quad$T_{\rm d}$\quad$\bar{4}3m$\quad[ cubic ] (internal polar quadrupole)
-\end{center}
 
-\noindent * Harmonics for rank 0
+%%% MultiPieGen style
+\definecolor{mpmain}{HTML}{1F4E79}
+\definecolor{mpsub}{HTML}{2E75B6}
+\definecolor{mplight}{HTML}{EAF1F8}
+\definecolor{mprow}{HTML}{F4F6F9}
+\definecolor{mpgroup}{HTML}{DCE6F1}
+\definecolor{mpgray}{HTML}{666666}
+\hypersetup{linkcolor=mpsub,urlcolor=mpsub}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTpost}{6pt}
+\setlength{\tabcolsep}{5pt}
+\captionsetup{font=small,labelformat=empty}
+\setcounter{LTchunksize}{4}
+\newcounter{mpbm}
+\newsavebox{\mphead}
+% dotted line between rows (\mpdash{number of columns}, or \mpdashsep{space above and below}{number of columns}): a zero-height row filled with pieces
+% of 20bp, each drawn as one dashed stroke (dashes drawn one by one, as by arydshln, make the PDFs several times
+% larger). The dots are in @{...}, since the cell itself is boxed to its natural width.
+\makeatletter
+\newcommand{\mpdots}{\@arstrut\xleaders\hbox to 20bp{\raise\ht\@arstrutbox\hbox{%
+\special{pdf:content 0.46 G 0.4 w [1 1.5] 0 d 0 0 m 20 0 l S}}\hss}\hskip\z@\@plus1filll}
+\newcommand{\mpdash}[1]{\mpdashsep{0pt}{#1}}
+\newcommand{\mpdashsep}[2]{\noalign{\vskip#1}\multicolumn{#2}{@{}l@{\mpdots}}{}\\
+\noalign{\nobreak\vskip\dimexpr#1-\ht\@arstrutbox-\dp\@arstrutbox\relax}}
+\makeatother
 
-\noindent\quad $\vec{\mathbb{Q}}_{0}^{(2,2)}[q](A_{1})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-1
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{5} Q_{u} \left(x^{2} + y^{2} - 2 z^{2}\right)}{10} + \frac{\sqrt{15} Q_{v} \left(x - y\right) \left(x + y\right)}{10} + \frac{\sqrt{15} Q_{xy} x y}{5} + \frac{\sqrt{15} Q_{xz} x z}{5} + \frac{\sqrt{15} Q_{yz} y z}{5}
-\end{dmath*}
-
-\noindent * Harmonics for rank 1
-
-\noindent\quad $\vec{\mathbb{G}}_{1,1}^{(2,1)}[q](T_{1})$, $\vec{\mathbb{G}}_{1,2}^{(2,1)}[q](T_{1})$, $\vec{\mathbb{G}}_{1,3}^{(2,1)}[q](T_{1})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-x
-\end{dmath*}
-\begin{dmath*}
-y
-\end{dmath*}
-\begin{dmath*}
-z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{3 \sqrt{10} Q_{u} y z}{10} - \frac{\sqrt{30} Q_{v} y z}{10} + \frac{\sqrt{30} Q_{xy} x z}{10} - \frac{\sqrt{30} Q_{xz} x y}{10} - \frac{\sqrt{30} Q_{yz} \left(y - z\right) \left(y + z\right)}{10}
-\end{dmath*}
-\begin{dmath*}
-\frac{3 \sqrt{10} Q_{u} x z}{10} - \frac{\sqrt{30} Q_{v} x z}{10} - \frac{\sqrt{30} Q_{xy} y z}{10} + \frac{\sqrt{30} Q_{xz} \left(x - z\right) \left(x + z\right)}{10} + \frac{\sqrt{30} Q_{yz} x y}{10}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{30} Q_{v} x y}{5} - \frac{\sqrt{30} Q_{xy} \left(x - y\right) \left(x + y\right)}{10} + \frac{\sqrt{30} Q_{xz} y z}{10} - \frac{\sqrt{30} Q_{yz} x z}{10}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{1,1}^{(2,0)}[q](T_{2})$, $\vec{\mathbb{Q}}_{1,2}^{(2,0)}[q](T_{2})$, $\vec{\mathbb{Q}}_{1,3}^{(2,0)}[q](T_{2})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-x
-\end{dmath*}
-\begin{dmath*}
-y
-\end{dmath*}
-\begin{dmath*}
-z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{10} Q_{u} x}{10} + \frac{\sqrt{30} Q_{v} x}{10} + \frac{\sqrt{30} Q_{xy} y}{10} + \frac{\sqrt{30} Q_{xz} z}{10}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{10} Q_{u} y}{10} - \frac{\sqrt{30} Q_{v} y}{10} + \frac{\sqrt{30} Q_{xy} x}{10} + \frac{\sqrt{30} Q_{yz} z}{10}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{10} Q_{u} z}{5} + \frac{\sqrt{30} Q_{xz} x}{10} + \frac{\sqrt{30} Q_{yz} y}{10}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{1,1}^{(2,2)}[q](T_{2})$, $\vec{\mathbb{Q}}_{1,2}^{(2,2)}[q](T_{2})$, $\vec{\mathbb{Q}}_{1,3}^{(2,2)}[q](T_{2})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-x
-\end{dmath*}
-\begin{dmath*}
-y
-\end{dmath*}
-\begin{dmath*}
-z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{3 \sqrt{35} Q_{u} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{70} + \frac{\sqrt{105} Q_{v} x \left(3 x^{2} - 7 y^{2} - 2 z^{2}\right)}{70} + \frac{\sqrt{105} Q_{xy} y \left(4 x^{2} - y^{2} - z^{2}\right)}{35} + \frac{\sqrt{105} Q_{xz} z \left(4 x^{2} - y^{2} - z^{2}\right)}{35} + \frac{\sqrt{105} Q_{yz} x y z}{7}
-\end{dmath*}
-\begin{dmath*}
-- \frac{3 \sqrt{35} Q_{u} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{70} + \frac{\sqrt{105} Q_{v} y \left(7 x^{2} - 3 y^{2} + 2 z^{2}\right)}{70} - \frac{\sqrt{105} Q_{xy} x \left(x^{2} - 4 y^{2} + z^{2}\right)}{35} + \frac{\sqrt{105} Q_{xz} x y z}{7} - \frac{\sqrt{105} Q_{yz} z \left(x^{2} - 4 y^{2} + z^{2}\right)}{35}
-\end{dmath*}
-\begin{dmath*}
-- \frac{3 \sqrt{35} Q_{u} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{70} + \frac{\sqrt{105} Q_{v} z \left(x - y\right) \left(x + y\right)}{14} + \frac{\sqrt{105} Q_{xy} x y z}{7} - \frac{\sqrt{105} Q_{xz} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{35} - \frac{\sqrt{105} Q_{yz} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{35}
-\end{dmath*}
-
-\noindent * Harmonics for rank 2
-
-\noindent\quad $\vec{\mathbb{Q}}_{2,1}^{(2,-2)}[q](E)$, $\vec{\mathbb{Q}}_{2,2}^{(2,-2)}[q](E)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{3} x^{2}}{2} - \frac{\sqrt{3} y^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-Q_{u}
-\end{dmath*}
-\begin{dmath*}
-Q_{v}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{2,1}^{(2,0)}[q](E)$, $\vec{\mathbb{Q}}_{2,2}^{(2,0)}[q](E)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{3} x^{2}}{2} - \frac{\sqrt{3} y^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{14} Q_{u} \left(x^{2} + y^{2} - 2 z^{2}\right)}{14} - \frac{\sqrt{42} Q_{v} \left(x - y\right) \left(x + y\right)}{14} - \frac{\sqrt{42} Q_{xy} x y}{7} + \frac{\sqrt{42} Q_{xz} x z}{14} + \frac{\sqrt{42} Q_{yz} y z}{14}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{42} Q_{u} \left(x - y\right) \left(x + y\right)}{14} + \frac{\sqrt{14} Q_{v} \left(x^{2} + y^{2} - 2 z^{2}\right)}{14} + \frac{3 \sqrt{14} Q_{xz} x z}{14} - \frac{3 \sqrt{14} Q_{yz} y z}{14}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{2,1}^{(2,2)}[q](E)$, $\vec{\mathbb{Q}}_{2,2}^{(2,2)}[q](E)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{3} x^{2}}{2} - \frac{\sqrt{3} y^{2}}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{14} Q_{u} \left(3 x^{4} + 6 x^{2} y^{2} - 24 x^{2} z^{2} + 3 y^{4} - 24 y^{2} z^{2} + 8 z^{4}\right)}{56} - \frac{5 \sqrt{42} Q_{v} \left(x - y\right) \left(x + y\right) \left(x^{2} + y^{2} - 6 z^{2}\right)}{168} - \frac{5 \sqrt{42} Q_{xy} x y \left(x^{2} + y^{2} - 6 z^{2}\right)}{84} - \frac{5 \sqrt{42} Q_{xz} x z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{84} - \frac{5 \sqrt{42} Q_{yz} y z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{84}
-\end{dmath*}
-\begin{dmath*}
-- \frac{5 \sqrt{42} Q_{u} \left(x - y\right) \left(x + y\right) \left(x^{2} + y^{2} - 6 z^{2}\right)}{168} + \frac{\sqrt{14} Q_{v} \left(19 x^{4} - 102 x^{2} y^{2} - 12 x^{2} z^{2} + 19 y^{4} - 12 y^{2} z^{2} + 4 z^{4}\right)}{168} + \frac{5 \sqrt{14} Q_{xy} x y \left(x - y\right) \left(x + y\right)}{12} + \frac{5 \sqrt{14} Q_{xz} x z \left(5 x^{2} - 9 y^{2} - 2 z^{2}\right)}{84} + \frac{5 \sqrt{14} Q_{yz} y z \left(9 x^{2} - 5 y^{2} + 2 z^{2}\right)}{84}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{2,1}^{(2,-1)}[q](E)$, $\vec{\mathbb{G}}_{2,2}^{(2,-1)}[q](E)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{\sqrt{3} x^{2}}{2} + \frac{\sqrt{3} y^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{6} Q_{xy} z}{3} + \frac{\sqrt{6} Q_{xz} y}{6} + \frac{\sqrt{6} Q_{yz} x}{6}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{2} Q_{xz} y}{2} - \frac{\sqrt{2} Q_{yz} x}{2}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{2,1}^{(2,1)}[q](E)$, $\vec{\mathbb{G}}_{2,2}^{(2,1)}[q](E)$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-- \frac{\sqrt{3} x^{2}}{2} + \frac{\sqrt{3} y^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{5 \sqrt{42} Q_{u} x y z}{14} - \frac{\sqrt{14} Q_{xy} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{28} + \frac{\sqrt{14} Q_{xz} y \left(9 x^{2} - y^{2} - 6 z^{2}\right)}{28} - \frac{\sqrt{14} Q_{yz} x \left(x^{2} - 9 y^{2} + 6 z^{2}\right)}{28}
-\end{dmath*}
-\begin{dmath*}
-\frac{5 \sqrt{42} Q_{v} x y z}{14} - \frac{5 \sqrt{42} Q_{xy} z \left(x - y\right) \left(x + y\right)}{28} - \frac{\sqrt{42} Q_{xz} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{28} + \frac{\sqrt{42} Q_{yz} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{28}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{2,1}^{(2,-1)}[q](T_{1})$, $\vec{\mathbb{G}}_{2,2}^{(2,-1)}[q](T_{1})$, $\vec{\mathbb{G}}_{2,3}^{(2,-1)}[q](T_{1})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{3} y z
-\end{dmath*}
-\begin{dmath*}
-\sqrt{3} x z
-\end{dmath*}
-\begin{dmath*}
-\sqrt{3} x y
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{2} Q_{u} x}{2} + \frac{\sqrt{6} Q_{v} x}{6} + \frac{\sqrt{6} Q_{xy} y}{6} - \frac{\sqrt{6} Q_{xz} z}{6}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{2} Q_{u} y}{2} + \frac{\sqrt{6} Q_{v} y}{6} - \frac{\sqrt{6} Q_{xy} x}{6} + \frac{\sqrt{6} Q_{yz} z}{6}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{6} Q_{v} z}{3} + \frac{\sqrt{6} Q_{xz} x}{6} - \frac{\sqrt{6} Q_{yz} y}{6}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{2,1}^{(2,1)}[q](T_{1})$, $\vec{\mathbb{G}}_{2,2}^{(2,1)}[q](T_{1})$, $\vec{\mathbb{G}}_{2,3}^{(2,1)}[q](T_{1})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{3} y z
-\end{dmath*}
-\begin{dmath*}
-\sqrt{3} x z
-\end{dmath*}
-\begin{dmath*}
-\sqrt{3} x y
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{42} Q_{u} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{28} - \frac{\sqrt{14} Q_{v} x \left(x^{2} - 9 y^{2} + 6 z^{2}\right)}{28} - \frac{\sqrt{14} Q_{xy} y \left(3 x^{2} - 2 y^{2} + 3 z^{2}\right)}{14} + \frac{\sqrt{14} Q_{xz} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{14}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{42} Q_{u} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{28} + \frac{\sqrt{14} Q_{v} y \left(9 x^{2} - y^{2} - 6 z^{2}\right)}{28} - \frac{\sqrt{14} Q_{xy} x \left(2 x^{2} - 3 y^{2} - 3 z^{2}\right)}{14} - \frac{\sqrt{14} Q_{yz} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{14}
-\end{dmath*}
-\begin{dmath*}
-\frac{5 \sqrt{42} Q_{u} z \left(x - y\right) \left(x + y\right)}{28} - \frac{\sqrt{14} Q_{v} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{28} + \frac{\sqrt{14} Q_{xz} x \left(2 x^{2} - 3 y^{2} - 3 z^{2}\right)}{14} + \frac{\sqrt{14} Q_{yz} y \left(3 x^{2} - 2 y^{2} + 3 z^{2}\right)}{14}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{2,1}^{(2,-2)}[q](T_{2})$, $\vec{\mathbb{Q}}_{2,2}^{(2,-2)}[q](T_{2})$, $\vec{\mathbb{Q}}_{2,3}^{(2,-2)}[q](T_{2})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{3} y z
-\end{dmath*}
-\begin{dmath*}
-\sqrt{3} x z
-\end{dmath*}
-\begin{dmath*}
-\sqrt{3} x y
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-Q_{yz}
-\end{dmath*}
-\begin{dmath*}
-Q_{xz}
-\end{dmath*}
-\begin{dmath*}
-Q_{xy}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{2,1}^{(2,0)}[q](T_{2})$, $\vec{\mathbb{Q}}_{2,2}^{(2,0)}[q](T_{2})$, $\vec{\mathbb{Q}}_{2,3}^{(2,0)}[q](T_{2})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{3} y z
-\end{dmath*}
-\begin{dmath*}
-\sqrt{3} x z
-\end{dmath*}
-\begin{dmath*}
-\sqrt{3} x y
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{42} Q_{u} y z}{14} - \frac{3 \sqrt{14} Q_{v} y z}{14} + \frac{3 \sqrt{14} Q_{xy} x z}{14} + \frac{3 \sqrt{14} Q_{xz} x y}{14} - \frac{\sqrt{14} Q_{yz} \left(2 x^{2} - y^{2} - z^{2}\right)}{14}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{42} Q_{u} x z}{14} + \frac{3 \sqrt{14} Q_{v} x z}{14} + \frac{3 \sqrt{14} Q_{xy} y z}{14} + \frac{\sqrt{14} Q_{xz} \left(x^{2} - 2 y^{2} + z^{2}\right)}{14} + \frac{3 \sqrt{14} Q_{yz} x y}{14}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{42} Q_{u} x y}{7} + \frac{\sqrt{14} Q_{xy} \left(x^{2} + y^{2} - 2 z^{2}\right)}{14} + \frac{3 \sqrt{14} Q_{xz} y z}{14} + \frac{3 \sqrt{14} Q_{yz} x z}{14}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{2,1}^{(2,2)}[q](T_{2})$, $\vec{\mathbb{Q}}_{2,2}^{(2,2)}[q](T_{2})$, $\vec{\mathbb{Q}}_{2,3}^{(2,2)}[q](T_{2})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{3} y z
-\end{dmath*}
-\begin{dmath*}
-\sqrt{3} x z
-\end{dmath*}
-\begin{dmath*}
-\sqrt{3} x y
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{5 \sqrt{42} Q_{u} y z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{84} + \frac{5 \sqrt{14} Q_{v} y z \left(9 x^{2} - 5 y^{2} + 2 z^{2}\right)}{84} - \frac{5 \sqrt{14} Q_{xy} x z \left(x^{2} - 6 y^{2} + z^{2}\right)}{42} - \frac{5 \sqrt{14} Q_{xz} x y \left(x^{2} + y^{2} - 6 z^{2}\right)}{42} + \frac{\sqrt{14} Q_{yz} \left(x^{4} - 3 x^{2} y^{2} - 3 x^{2} z^{2} - 4 y^{4} + 27 y^{2} z^{2} - 4 z^{4}\right)}{42}
-\end{dmath*}
-\begin{dmath*}
-- \frac{5 \sqrt{42} Q_{u} x z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{84} + \frac{5 \sqrt{14} Q_{v} x z \left(5 x^{2} - 9 y^{2} - 2 z^{2}\right)}{84} + \frac{5 \sqrt{14} Q_{xy} y z \left(6 x^{2} - y^{2} - z^{2}\right)}{42} - \frac{\sqrt{14} Q_{xz} \left(4 x^{4} + 3 x^{2} y^{2} - 27 x^{2} z^{2} - y^{4} + 3 y^{2} z^{2} + 4 z^{4}\right)}{42} - \frac{5 \sqrt{14} Q_{yz} x y \left(x^{2} + y^{2} - 6 z^{2}\right)}{42}
-\end{dmath*}
-\begin{dmath*}
-- \frac{5 \sqrt{42} Q_{u} x y \left(x^{2} + y^{2} - 6 z^{2}\right)}{84} + \frac{5 \sqrt{14} Q_{v} x y \left(x - y\right) \left(x + y\right)}{12} - \frac{\sqrt{14} Q_{xy} \left(4 x^{4} - 27 x^{2} y^{2} + 3 x^{2} z^{2} + 4 y^{4} + 3 y^{2} z^{2} - z^{4}\right)}{42} + \frac{5 \sqrt{14} Q_{xz} y z \left(6 x^{2} - y^{2} - z^{2}\right)}{42} - \frac{5 \sqrt{14} Q_{yz} x z \left(x^{2} - 6 y^{2} + z^{2}\right)}{42}
-\end{dmath*}
-
-\noindent * Harmonics for rank 3
-
-\noindent\quad $\vec{\mathbb{Q}}_{3}^{(2,-2)}[q](A_{1})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{15} x y z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{3} Q_{xy} z}{3} + \frac{\sqrt{3} Q_{xz} y}{3} + \frac{\sqrt{3} Q_{yz} x}{3}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{3}^{(2,0)}[q](A_{1})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{15} x y z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{3} Q_{xy} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{6} + \frac{\sqrt{3} Q_{xz} y \left(3 x^{2} - 2 y^{2} + 3 z^{2}\right)}{6} - \frac{\sqrt{3} Q_{yz} x \left(2 x^{2} - 3 y^{2} - 3 z^{2}\right)}{6}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{3}^{(2,2)}[q](A_{1})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{15} x y z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{21 \sqrt{22} Q_{u} x y z \left(x^{2} + y^{2} - 2 z^{2}\right)}{44} + \frac{21 \sqrt{66} Q_{v} x y z \left(x - y\right) \left(x + y\right)}{44} - \frac{\sqrt{66} Q_{xy} z \left(6 x^{4} - 51 x^{2} y^{2} + 5 x^{2} z^{2} + 6 y^{4} + 5 y^{2} z^{2} - z^{4}\right)}{66} - \frac{\sqrt{66} Q_{xz} y \left(6 x^{4} + 5 x^{2} y^{2} - 51 x^{2} z^{2} - y^{4} + 5 y^{2} z^{2} + 6 z^{4}\right)}{66} + \frac{\sqrt{66} Q_{yz} x \left(x^{4} - 5 x^{2} y^{2} - 5 x^{2} z^{2} - 6 y^{4} + 51 y^{2} z^{2} - 6 z^{4}\right)}{66}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(2,-1)}[q](A_{2})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{15} x y z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{6} Q_{u} \left(x - y\right) \left(x + y\right)}{4} + \frac{\sqrt{2} Q_{v} \left(x^{2} + y^{2} - 2 z^{2}\right)}{4}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3}^{(2,1)}[q](A_{2})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\sqrt{15} x y z
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{3} Q_{u} \left(x - y\right) \left(x + y\right) \left(x^{2} + y^{2} - 6 z^{2}\right)}{6} - \frac{Q_{v} \left(x^{4} - 12 x^{2} y^{2} + 6 x^{2} z^{2} + y^{4} + 6 y^{2} z^{2} - 2 z^{4}\right)}{6} - \frac{7 Q_{xy} x y \left(x - y\right) \left(x + y\right)}{6} + \frac{7 Q_{xz} x z \left(x - z\right) \left(x + z\right)}{6} - \frac{7 Q_{yz} y z \left(y - z\right) \left(y + z\right)}{6}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{3,1}^{(2,-2)}[q](T_{1})$, $\vec{\mathbb{Q}}_{3,2}^{(2,-2)}[q](T_{1})$, $\vec{\mathbb{Q}}_{3,3}^{(2,-2)}[q](T_{1})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{Q_{u} x}{2} - \frac{\sqrt{3} Q_{v} x}{6} + \frac{\sqrt{3} Q_{xy} y}{3} - \frac{\sqrt{3} Q_{xz} z}{3}
-\end{dmath*}
-\begin{dmath*}
-\frac{Q_{u} y}{2} - \frac{\sqrt{3} Q_{v} y}{6} - \frac{\sqrt{3} Q_{xy} x}{3} + \frac{\sqrt{3} Q_{yz} z}{3}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{3} Q_{v} z}{3} + \frac{\sqrt{3} Q_{xz} x}{3} - \frac{\sqrt{3} Q_{yz} y}{3}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{3,1}^{(2,0)}[q](T_{1})$, $\vec{\mathbb{Q}}_{3,2}^{(2,0)}[q](T_{1})$, $\vec{\mathbb{Q}}_{3,3}^{(2,0)}[q](T_{1})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{Q_{u} x \left(2 x^{2} - 3 y^{2} - 3 z^{2}\right)}{4} + \frac{\sqrt{3} Q_{v} x \left(2 x^{2} - 3 y^{2} - 3 z^{2}\right)}{12} + \frac{\sqrt{3} Q_{xy} y \left(6 x^{2} + y^{2} - 9 z^{2}\right)}{12} - \frac{\sqrt{3} Q_{xz} z \left(6 x^{2} - 9 y^{2} + z^{2}\right)}{12}
-\end{dmath*}
-\begin{dmath*}
-\frac{Q_{u} y \left(3 x^{2} - 2 y^{2} + 3 z^{2}\right)}{4} - \frac{\sqrt{3} Q_{v} y \left(3 x^{2} - 2 y^{2} + 3 z^{2}\right)}{12} - \frac{\sqrt{3} Q_{xy} x \left(x^{2} + 6 y^{2} - 9 z^{2}\right)}{12} - \frac{\sqrt{3} Q_{yz} z \left(9 x^{2} - 6 y^{2} - z^{2}\right)}{12}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{3} Q_{v} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{6} + \frac{\sqrt{3} Q_{xz} x \left(x^{2} - 9 y^{2} + 6 z^{2}\right)}{12} + \frac{\sqrt{3} Q_{yz} y \left(9 x^{2} - y^{2} - 6 z^{2}\right)}{12}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{3,1}^{(2,2)}[q](T_{1})$, $\vec{\mathbb{Q}}_{3,2}^{(2,2)}[q](T_{1})$, $\vec{\mathbb{Q}}_{3,3}^{(2,2)}[q](T_{1})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{22} Q_{u} x \left(2 x^{4} + 11 x^{2} y^{2} - 31 x^{2} z^{2} + 9 y^{4} - 87 y^{2} z^{2} + 30 z^{4}\right)}{88} - \frac{\sqrt{66} Q_{v} x \left(2 x^{4} - 73 x^{2} y^{2} + 53 x^{2} z^{2} + 51 y^{4} - 87 y^{2} z^{2} - 12 z^{4}\right)}{264} - \frac{\sqrt{66} Q_{xy} y \left(12 x^{4} - 46 x^{2} y^{2} + 66 x^{2} z^{2} + 5 y^{4} - 4 y^{2} z^{2} - 9 z^{4}\right)}{132} + \frac{\sqrt{66} Q_{xz} z \left(12 x^{4} + 66 x^{2} y^{2} - 46 x^{2} z^{2} - 9 y^{4} - 4 y^{2} z^{2} + 5 z^{4}\right)}{132} + \frac{21 \sqrt{66} Q_{yz} x y z \left(y - z\right) \left(y + z\right)}{44}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{22} Q_{u} y \left(9 x^{4} + 11 x^{2} y^{2} - 87 x^{2} z^{2} + 2 y^{4} - 31 y^{2} z^{2} + 30 z^{4}\right)}{88} - \frac{\sqrt{66} Q_{v} y \left(51 x^{4} - 73 x^{2} y^{2} - 87 x^{2} z^{2} + 2 y^{4} + 53 y^{2} z^{2} - 12 z^{4}\right)}{264} + \frac{\sqrt{66} Q_{xy} x \left(5 x^{4} - 46 x^{2} y^{2} - 4 x^{2} z^{2} + 12 y^{4} + 66 y^{2} z^{2} - 9 z^{4}\right)}{132} - \frac{21 \sqrt{66} Q_{xz} x y z \left(x - z\right) \left(x + z\right)}{44} + \frac{\sqrt{66} Q_{yz} z \left(9 x^{4} - 66 x^{2} y^{2} + 4 x^{2} z^{2} - 12 y^{4} + 46 y^{2} z^{2} - 5 z^{4}\right)}{132}
-\end{dmath*}
-\begin{dmath*}
-- \frac{21 \sqrt{22} Q_{u} z \left(x - y\right) \left(x + y\right) \left(x^{2} + y^{2} - 2 z^{2}\right)}{88} + \frac{\sqrt{66} Q_{v} z \left(39 x^{4} - 174 x^{2} y^{2} - 20 x^{2} z^{2} + 39 y^{4} - 20 y^{2} z^{2} + 4 z^{4}\right)}{264} + \frac{21 \sqrt{66} Q_{xy} x y z \left(x - y\right) \left(x + y\right)}{44} - \frac{\sqrt{66} Q_{xz} x \left(5 x^{4} - 4 x^{2} y^{2} - 46 x^{2} z^{2} - 9 y^{4} + 66 y^{2} z^{2} + 12 z^{4}\right)}{132} - \frac{\sqrt{66} Q_{yz} y \left(9 x^{4} + 4 x^{2} y^{2} - 66 x^{2} z^{2} - 5 y^{4} + 46 y^{2} z^{2} - 12 z^{4}\right)}{132}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3,1}^{(2,-1)}[q](T_{1})$, $\vec{\mathbb{G}}_{3,2}^{(2,-1)}[q](T_{1})$, $\vec{\mathbb{G}}_{3,3}^{(2,-1)}[q](T_{1})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{3 \sqrt{10} Q_{u} y z}{20} + \frac{\sqrt{30} Q_{v} y z}{20} + \frac{\sqrt{30} Q_{xy} x z}{5} - \frac{\sqrt{30} Q_{xz} x y}{5} + \frac{\sqrt{30} Q_{yz} \left(y - z\right) \left(y + z\right)}{20}
-\end{dmath*}
-\begin{dmath*}
-- \frac{3 \sqrt{10} Q_{u} x z}{20} + \frac{\sqrt{30} Q_{v} x z}{20} - \frac{\sqrt{30} Q_{xy} y z}{5} - \frac{\sqrt{30} Q_{xz} \left(x - z\right) \left(x + z\right)}{20} + \frac{\sqrt{30} Q_{yz} x y}{5}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{30} Q_{v} x y}{10} + \frac{\sqrt{30} Q_{xy} \left(x - y\right) \left(x + y\right)}{20} + \frac{\sqrt{30} Q_{xz} y z}{5} - \frac{\sqrt{30} Q_{yz} x z}{5}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3,1}^{(2,1)}[q](T_{1})$, $\vec{\mathbb{G}}_{3,2}^{(2,1)}[q](T_{1})$, $\vec{\mathbb{G}}_{3,3}^{(2,1)}[q](T_{1})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{5} Q_{u} y z \left(6 x^{2} - y^{2} - z^{2}\right)}{4} - \frac{\sqrt{15} Q_{v} y z \left(6 x^{2} - y^{2} - z^{2}\right)}{12} + \frac{\sqrt{15} Q_{xy} x z \left(4 x^{2} - 3 y^{2} - 3 z^{2}\right)}{12} - \frac{\sqrt{15} Q_{xz} x y \left(4 x^{2} - 3 y^{2} - 3 z^{2}\right)}{12} - \frac{\sqrt{15} Q_{yz} \left(y - z\right) \left(y + z\right) \left(6 x^{2} - y^{2} - z^{2}\right)}{12}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{5} Q_{u} x z \left(x^{2} - 6 y^{2} + z^{2}\right)}{4} + \frac{\sqrt{15} Q_{v} x z \left(x^{2} - 6 y^{2} + z^{2}\right)}{12} + \frac{\sqrt{15} Q_{xy} y z \left(3 x^{2} - 4 y^{2} + 3 z^{2}\right)}{12} - \frac{\sqrt{15} Q_{xz} \left(x - z\right) \left(x + z\right) \left(x^{2} - 6 y^{2} + z^{2}\right)}{12} - \frac{\sqrt{15} Q_{yz} x y \left(3 x^{2} - 4 y^{2} + 3 z^{2}\right)}{12}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{15} Q_{v} x y \left(x^{2} + y^{2} - 6 z^{2}\right)}{6} + \frac{\sqrt{15} Q_{xy} \left(x - y\right) \left(x + y\right) \left(x^{2} + y^{2} - 6 z^{2}\right)}{12} - \frac{\sqrt{15} Q_{xz} y z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{12} + \frac{\sqrt{15} Q_{yz} x z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{12}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{3,1}^{(2,-2)}[q](T_{2})$, $\vec{\mathbb{Q}}_{3,2}^{(2,-2)}[q](T_{2})$, $\vec{\mathbb{Q}}_{3,3}^{(2,-2)}[q](T_{2})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{15} Q_{u} x}{10} + \frac{3 \sqrt{5} Q_{v} x}{10} - \frac{\sqrt{5} Q_{xy} y}{5} - \frac{\sqrt{5} Q_{xz} z}{5}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{15} Q_{u} y}{10} - \frac{3 \sqrt{5} Q_{v} y}{10} - \frac{\sqrt{5} Q_{xy} x}{5} - \frac{\sqrt{5} Q_{yz} z}{5}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{15} Q_{u} z}{5} - \frac{\sqrt{5} Q_{xz} x}{5} - \frac{\sqrt{5} Q_{yz} y}{5}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{3,1}^{(2,0)}[q](T_{2})$, $\vec{\mathbb{Q}}_{3,2}^{(2,0)}[q](T_{2})$, $\vec{\mathbb{Q}}_{3,3}^{(2,0)}[q](T_{2})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{15} Q_{u} x \left(4 x^{2} - 21 y^{2} + 9 z^{2}\right)}{60} + \frac{\sqrt{5} Q_{v} x \left(4 x^{2} - y^{2} - 11 z^{2}\right)}{20} + \frac{\sqrt{5} Q_{xy} y \left(4 x^{2} - y^{2} - z^{2}\right)}{20} + \frac{\sqrt{5} Q_{xz} z \left(4 x^{2} - y^{2} - z^{2}\right)}{20} - \sqrt{5} Q_{yz} x y z
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{15} Q_{u} y \left(21 x^{2} - 4 y^{2} - 9 z^{2}\right)}{60} + \frac{\sqrt{5} Q_{v} y \left(x^{2} - 4 y^{2} + 11 z^{2}\right)}{20} - \frac{\sqrt{5} Q_{xy} x \left(x^{2} - 4 y^{2} + z^{2}\right)}{20} - \sqrt{5} Q_{xz} x y z - \frac{\sqrt{5} Q_{yz} z \left(x^{2} - 4 y^{2} + z^{2}\right)}{20}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{15} Q_{u} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{15} - \frac{\sqrt{5} Q_{v} z \left(x - y\right) \left(x + y\right)}{2} - \sqrt{5} Q_{xy} x y z - \frac{\sqrt{5} Q_{xz} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{20} - \frac{\sqrt{5} Q_{yz} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{20}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{Q}}_{3,1}^{(2,2)}[q](T_{2})$, $\vec{\mathbb{Q}}_{3,2}^{(2,2)}[q](T_{2})$, $\vec{\mathbb{Q}}_{3,3}^{(2,2)}[q](T_{2})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-- \frac{\sqrt{330} Q_{u} x \left(4 x^{4} + x^{2} y^{2} - 41 x^{2} z^{2} - 3 y^{4} + 15 y^{2} z^{2} + 18 z^{4}\right)}{264} + \frac{\sqrt{110} Q_{v} x \left(4 x^{4} - 27 x^{2} y^{2} - 13 x^{2} z^{2} + 11 y^{4} + 15 y^{2} z^{2} + 4 z^{4}\right)}{88} + \frac{\sqrt{110} Q_{xy} y \left(8 x^{4} - 12 x^{2} y^{2} - 12 x^{2} z^{2} + y^{4} + 2 y^{2} z^{2} + z^{4}\right)}{44} + \frac{\sqrt{110} Q_{xz} z \left(8 x^{4} - 12 x^{2} y^{2} - 12 x^{2} z^{2} + y^{4} + 2 y^{2} z^{2} + z^{4}\right)}{44} + \frac{7 \sqrt{110} Q_{yz} x y z \left(2 x^{2} - y^{2} - z^{2}\right)}{44}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{330} Q_{u} y \left(3 x^{4} - x^{2} y^{2} - 15 x^{2} z^{2} - 4 y^{4} + 41 y^{2} z^{2} - 18 z^{4}\right)}{264} - \frac{\sqrt{110} Q_{v} y \left(11 x^{4} - 27 x^{2} y^{2} + 15 x^{2} z^{2} + 4 y^{4} - 13 y^{2} z^{2} + 4 z^{4}\right)}{88} + \frac{\sqrt{110} Q_{xy} x \left(x^{4} - 12 x^{2} y^{2} + 2 x^{2} z^{2} + 8 y^{4} - 12 y^{2} z^{2} + z^{4}\right)}{44} - \frac{7 \sqrt{110} Q_{xz} x y z \left(x^{2} - 2 y^{2} + z^{2}\right)}{44} + \frac{\sqrt{110} Q_{yz} z \left(x^{4} - 12 x^{2} y^{2} + 2 x^{2} z^{2} + 8 y^{4} - 12 y^{2} z^{2} + z^{4}\right)}{44}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{330} Q_{u} z \left(15 x^{4} + 30 x^{2} y^{2} - 40 x^{2} z^{2} + 15 y^{4} - 40 y^{2} z^{2} + 8 z^{4}\right)}{264} - \frac{7 \sqrt{110} Q_{v} z \left(x - y\right) \left(x + y\right) \left(x^{2} + y^{2} - 2 z^{2}\right)}{88} - \frac{7 \sqrt{110} Q_{xy} x y z \left(x^{2} + y^{2} - 2 z^{2}\right)}{44} + \frac{\sqrt{110} Q_{xz} x \left(x^{4} + 2 x^{2} y^{2} - 12 x^{2} z^{2} + y^{4} - 12 y^{2} z^{2} + 8 z^{4}\right)}{44} + \frac{\sqrt{110} Q_{yz} y \left(x^{4} + 2 x^{2} y^{2} - 12 x^{2} z^{2} + y^{4} - 12 y^{2} z^{2} + 8 z^{4}\right)}{44}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3,1}^{(2,-1)}[q](T_{2})$, $\vec{\mathbb{G}}_{3,2}^{(2,-1)}[q](T_{2})$, $\vec{\mathbb{G}}_{3,3}^{(2,-1)}[q](T_{2})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{6} Q_{u} y z}{4} - \frac{3 \sqrt{2} Q_{v} y z}{4} + \frac{\sqrt{2} Q_{yz} \left(2 x^{2} - y^{2} - z^{2}\right)}{4}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{6} Q_{u} x z}{4} + \frac{3 \sqrt{2} Q_{v} x z}{4} - \frac{\sqrt{2} Q_{xz} \left(x^{2} - 2 y^{2} + z^{2}\right)}{4}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{6} Q_{u} x y}{2} - \frac{\sqrt{2} Q_{xy} \left(x^{2} + y^{2} - 2 z^{2}\right)}{4}
-\end{dmath*}
-\noindent\quad $\vec{\mathbb{G}}_{3,1}^{(2,1)}[q](T_{2})$, $\vec{\mathbb{G}}_{3,2}^{(2,1)}[q](T_{2})$, $\vec{\mathbb{G}}_{3,3}^{(2,1)}[q](T_{2})$
-
-\noindent\quad ** symmetry
-\begin{dmath*}
-\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}
-\end{dmath*}
-\noindent\quad ** expression
-\begin{dmath*}
-\frac{\sqrt{3} Q_{u} y z \left(12 x^{2} - 9 y^{2} + 5 z^{2}\right)}{12} - \frac{Q_{v} y z \left(36 x^{2} + y^{2} - 13 z^{2}\right)}{12} + \frac{7 Q_{xy} x z \left(2 x^{2} - 3 y^{2} - z^{2}\right)}{12} + \frac{7 Q_{xz} x y \left(2 x^{2} - y^{2} - 3 z^{2}\right)}{12} - \frac{Q_{yz} \left(4 x^{4} - 12 x^{2} y^{2} - 12 x^{2} z^{2} + 5 y^{4} - 18 y^{2} z^{2} + 5 z^{4}\right)}{12}
-\end{dmath*}
-\begin{dmath*}
-- \frac{\sqrt{3} Q_{u} x z \left(9 x^{2} - 12 y^{2} - 5 z^{2}\right)}{12} + \frac{Q_{v} x z \left(x^{2} + 36 y^{2} - 13 z^{2}\right)}{12} - \frac{7 Q_{xy} y z \left(3 x^{2} - 2 y^{2} + z^{2}\right)}{12} - \frac{Q_{xz} \left(5 x^{4} - 12 x^{2} y^{2} - 18 x^{2} z^{2} + 4 y^{4} - 12 y^{2} z^{2} + 5 z^{4}\right)}{12} - \frac{7 Q_{yz} x y \left(x^{2} - 2 y^{2} + 3 z^{2}\right)}{12}
-\end{dmath*}
-\begin{dmath*}
-\frac{\sqrt{3} Q_{u} x y \left(x^{2} + y^{2} - 6 z^{2}\right)}{3} + \frac{7 Q_{v} x y \left(x - y\right) \left(x + y\right)}{6} - \frac{Q_{xy} \left(5 x^{4} - 18 x^{2} y^{2} - 12 x^{2} z^{2} + 5 y^{4} - 12 y^{2} z^{2} + 4 z^{4}\right)}{12} - \frac{7 Q_{xz} y z \left(3 x^{2} + y^{2} - 2 z^{2}\right)}{12} - \frac{7 Q_{yz} x z \left(x^{2} + 3 y^{2} - 2 z^{2}\right)}{12}
-\end{dmath*}
+\pdfbookmark[0]{Multipolar harmonics (internal polar quadrupole, s=2, [q])}{top}
+\noindent\colorbox{mpmain}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{3pt}%
+{\color{white}\Large\bfseries PG No. 31\quad $T_{\rm d}$\quad $\bar{4}3m$}\hfill{\color{white}\large cubic}\\[3pt]
+{\color{mplight}\large Multipolar harmonics (internal polar quadrupole, $s=2$, $[q]$)}\vspace{3pt}}}
+\par\vspace{6pt}
+\noindent\fcolorbox{mpsub!60}{mplight}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\vspace{2pt}Multipolar harmonics of rank $l$ made of an internal degree of freedom of rank $s$ (polar $q$ or axial $g$) and the orbital part: for each multipole $\vec{\mathbb{X}}^{(s,k)}_{l}[x]$, the symmetry (the point-group harmonics that transforms in the same way) and the expression in terms of the internal basis.\hfill\href{https://cmt-mu.github.io/MultiPieGen/src/pg_pdf.html}{list of the PDFs\,$\rightarrow$}\vspace{2pt}}}
+\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.6}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank l=0}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank $l=0$}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{>{\centering}p{0.2\linewidth}>{\centering}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}}
+\multicolumn{3}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endfirsthead
+\multicolumn{3}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endhead
+\midrule \multicolumn{3}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+$\vec{\mathbb{Q}}_{0}^{(2,2)}[q](A_{1})$ & $1$ & $\displaystyle - \frac{\sqrt{5} Q_{u} \left(x^{2} + y^{2} - 2 z^{2}\right)}{10} + \frac{\sqrt{15} Q_{v} \left(x - y\right) \left(x + y\right)}{10} + \frac{\sqrt{15} Q_{xy} x y}{5} + \frac{\sqrt{15} Q_{xz} x z}{5} + \frac{\sqrt{15} Q_{yz} y z}{5}$ \\[5pt]
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.6}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank l=1}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank $l=1$}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{>{\centering}p{0.2\linewidth}>{\centering}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}}
+\multicolumn{3}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endfirsthead
+\multicolumn{3}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endhead
+\midrule \multicolumn{3}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+$\vec{\mathbb{G}}_{1,1}^{(2,1)}[q](T_{1})$ & $x$ & $\displaystyle - \frac{3 \sqrt{10} Q_{u} y z}{10} - \frac{\sqrt{30} Q_{v} y z}{10} + \frac{\sqrt{30} Q_{xy} x z}{10} - \frac{\sqrt{30} Q_{xz} x y}{10} - \frac{\sqrt{30} Q_{yz} \left(y - z\right) \left(y + z\right)}{10}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{1,2}^{(2,1)}[q](T_{1})$ & $y$ & $\displaystyle \frac{3 \sqrt{10} Q_{u} x z}{10} - \frac{\sqrt{30} Q_{v} x z}{10} - \frac{\sqrt{30} Q_{xy} y z}{10} + \frac{\sqrt{30} Q_{xz} \left(x - z\right) \left(x + z\right)}{10} + \frac{\sqrt{30} Q_{yz} x y}{10}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{1,3}^{(2,1)}[q](T_{1})$ & $z$ & $\displaystyle \frac{\sqrt{30} Q_{v} x y}{5} - \frac{\sqrt{30} Q_{xy} \left(x - y\right) \left(x + y\right)}{10} + \frac{\sqrt{30} Q_{xz} y z}{10} - \frac{\sqrt{30} Q_{yz} x z}{10}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{1,1}^{(2,0)}[q](T_{2})$ & $x$ & $\displaystyle - \frac{\sqrt{10} Q_{u} x}{10} + \frac{\sqrt{30} Q_{v} x}{10} + \frac{\sqrt{30} Q_{xy} y}{10} + \frac{\sqrt{30} Q_{xz} z}{10}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{1,2}^{(2,0)}[q](T_{2})$ & $y$ & $\displaystyle - \frac{\sqrt{10} Q_{u} y}{10} - \frac{\sqrt{30} Q_{v} y}{10} + \frac{\sqrt{30} Q_{xy} x}{10} + \frac{\sqrt{30} Q_{yz} z}{10}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{1,3}^{(2,0)}[q](T_{2})$ & $z$ & $\displaystyle \frac{\sqrt{10} Q_{u} z}{5} + \frac{\sqrt{30} Q_{xz} x}{10} + \frac{\sqrt{30} Q_{yz} y}{10}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{1,1}^{(2,2)}[q](T_{2})$ & $x$ & $\displaystyle - \frac{3 \sqrt{35} Q_{u} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{70} + \frac{\sqrt{105} Q_{v} x \left(3 x^{2} - 7 y^{2} - 2 z^{2}\right)}{70} + \frac{\sqrt{105} Q_{xy} y \left(4 x^{2} - y^{2} - z^{2}\right)}{35} + \frac{\sqrt{105} Q_{xz} z \left(4 x^{2} - y^{2} - z^{2}\right)}{35} + \frac{\sqrt{105} Q_{yz} x y z}{7}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{1,2}^{(2,2)}[q](T_{2})$ & $y$ & $\displaystyle - \frac{3 \sqrt{35} Q_{u} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{70} + \frac{\sqrt{105} Q_{v} y \left(7 x^{2} - 3 y^{2} + 2 z^{2}\right)}{70} - \frac{\sqrt{105} Q_{xy} x \left(x^{2} - 4 y^{2} + z^{2}\right)}{35} + \frac{\sqrt{105} Q_{xz} x y z}{7} - \frac{\sqrt{105} Q_{yz} z \left(x^{2} - 4 y^{2} + z^{2}\right)}{35}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{1,3}^{(2,2)}[q](T_{2})$ & $z$ & $\displaystyle - \frac{3 \sqrt{35} Q_{u} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{70} + \frac{\sqrt{105} Q_{v} z \left(x - y\right) \left(x + y\right)}{14} + \frac{\sqrt{105} Q_{xy} x y z}{7} - \frac{\sqrt{105} Q_{xz} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{35} - \frac{\sqrt{105} Q_{yz} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{35}$ \\[5pt]
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.6}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank l=2}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank $l=2$}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{>{\centering}p{0.2\linewidth}>{\centering}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}}
+\multicolumn{3}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endfirsthead
+\multicolumn{3}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endhead
+\midrule \multicolumn{3}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+$\vec{\mathbb{Q}}_{2,1}^{(2,-2)}[q](E)$ & $- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}$ & $\displaystyle Q_{u}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{2,2}^{(2,-2)}[q](E)$ & $\frac{\sqrt{3} x^{2}}{2} - \frac{\sqrt{3} y^{2}}{2}$ & $\displaystyle Q_{v}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{2,1}^{(2,0)}[q](E)$ & $- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}$ & $\displaystyle - \frac{\sqrt{14} Q_{u} \left(x^{2} + y^{2} - 2 z^{2}\right)}{14} - \frac{\sqrt{42} Q_{v} \left(x - y\right) \left(x + y\right)}{14} - \frac{\sqrt{42} Q_{xy} x y}{7} + \frac{\sqrt{42} Q_{xz} x z}{14} + \frac{\sqrt{42} Q_{yz} y z}{14}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{2,2}^{(2,0)}[q](E)$ & $\frac{\sqrt{3} x^{2}}{2} - \frac{\sqrt{3} y^{2}}{2}$ & $\displaystyle - \frac{\sqrt{42} Q_{u} \left(x - y\right) \left(x + y\right)}{14} + \frac{\sqrt{14} Q_{v} \left(x^{2} + y^{2} - 2 z^{2}\right)}{14} + \frac{3 \sqrt{14} Q_{xz} x z}{14} - \frac{3 \sqrt{14} Q_{yz} y z}{14}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{2,1}^{(2,2)}[q](E)$ & $- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}$ & $\displaystyle \frac{\sqrt{14} Q_{u} \left(3 x^{4} + 6 x^{2} y^{2} - 24 x^{2} z^{2} + 3 y^{4} - 24 y^{2} z^{2} + 8 z^{4}\right)}{56} - \frac{5 \sqrt{42} Q_{v} \left(x - y\right) \left(x + y\right) \left(x^{2} + y^{2} - 6 z^{2}\right)}{168} - \frac{5 \sqrt{42} Q_{xy} x y \left(x^{2} + y^{2} - 6 z^{2}\right)}{84} - \frac{5 \sqrt{42} Q_{xz} x z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{84} - \frac{5 \sqrt{42} Q_{yz} y z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{84}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{2,2}^{(2,2)}[q](E)$ & $\frac{\sqrt{3} x^{2}}{2} - \frac{\sqrt{3} y^{2}}{2}$ & $\displaystyle - \frac{5 \sqrt{42} Q_{u} \left(x - y\right) \left(x + y\right) \left(x^{2} + y^{2} - 6 z^{2}\right)}{168} + \frac{\sqrt{14} Q_{v} \left(19 x^{4} - 102 x^{2} y^{2} - 12 x^{2} z^{2} + 19 y^{4} - 12 y^{2} z^{2} + 4 z^{4}\right)}{168} + \frac{5 \sqrt{14} Q_{xy} x y \left(x - y\right) \left(x + y\right)}{12} + \frac{5 \sqrt{14} Q_{xz} x z \left(5 x^{2} - 9 y^{2} - 2 z^{2}\right)}{84} + \frac{5 \sqrt{14} Q_{yz} y z \left(9 x^{2} - 5 y^{2} + 2 z^{2}\right)}{84}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{2,1}^{(2,-1)}[q](E)$ & $- \frac{\sqrt{3} x^{2}}{2} + \frac{\sqrt{3} y^{2}}{2}$ & $\displaystyle - \frac{\sqrt{6} Q_{xy} z}{3} + \frac{\sqrt{6} Q_{xz} y}{6} + \frac{\sqrt{6} Q_{yz} x}{6}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{2,2}^{(2,-1)}[q](E)$ & $- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}$ & $\displaystyle \frac{\sqrt{2} Q_{xz} y}{2} - \frac{\sqrt{2} Q_{yz} x}{2}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{2,1}^{(2,1)}[q](E)$ & $- \frac{\sqrt{3} x^{2}}{2} + \frac{\sqrt{3} y^{2}}{2}$ & $\displaystyle \frac{5 \sqrt{42} Q_{u} x y z}{14} - \frac{\sqrt{14} Q_{xy} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{28} + \frac{\sqrt{14} Q_{xz} y \left(9 x^{2} - y^{2} - 6 z^{2}\right)}{28} - \frac{\sqrt{14} Q_{yz} x \left(x^{2} - 9 y^{2} + 6 z^{2}\right)}{28}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{2,2}^{(2,1)}[q](E)$ & $- \frac{x^{2}}{2} - \frac{y^{2}}{2} + z^{2}$ & $\displaystyle \frac{5 \sqrt{42} Q_{v} x y z}{14} - \frac{5 \sqrt{42} Q_{xy} z \left(x - y\right) \left(x + y\right)}{28} - \frac{\sqrt{42} Q_{xz} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{28} + \frac{\sqrt{42} Q_{yz} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{28}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{2,1}^{(2,-1)}[q](T_{1})$ & $\sqrt{3} y z$ & $\displaystyle \frac{\sqrt{2} Q_{u} x}{2} + \frac{\sqrt{6} Q_{v} x}{6} + \frac{\sqrt{6} Q_{xy} y}{6} - \frac{\sqrt{6} Q_{xz} z}{6}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{2,2}^{(2,-1)}[q](T_{1})$ & $\sqrt{3} x z$ & $\displaystyle - \frac{\sqrt{2} Q_{u} y}{2} + \frac{\sqrt{6} Q_{v} y}{6} - \frac{\sqrt{6} Q_{xy} x}{6} + \frac{\sqrt{6} Q_{yz} z}{6}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{2,3}^{(2,-1)}[q](T_{1})$ & $\sqrt{3} x y$ & $\displaystyle - \frac{\sqrt{6} Q_{v} z}{3} + \frac{\sqrt{6} Q_{xz} x}{6} - \frac{\sqrt{6} Q_{yz} y}{6}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{2,1}^{(2,1)}[q](T_{1})$ & $\sqrt{3} y z$ & $\displaystyle - \frac{\sqrt{42} Q_{u} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{28} - \frac{\sqrt{14} Q_{v} x \left(x^{2} - 9 y^{2} + 6 z^{2}\right)}{28} - \frac{\sqrt{14} Q_{xy} y \left(3 x^{2} - 2 y^{2} + 3 z^{2}\right)}{14} + \frac{\sqrt{14} Q_{xz} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{14}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{2,2}^{(2,1)}[q](T_{1})$ & $\sqrt{3} x z$ & $\displaystyle \frac{\sqrt{42} Q_{u} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{28} + \frac{\sqrt{14} Q_{v} y \left(9 x^{2} - y^{2} - 6 z^{2}\right)}{28} - \frac{\sqrt{14} Q_{xy} x \left(2 x^{2} - 3 y^{2} - 3 z^{2}\right)}{14} - \frac{\sqrt{14} Q_{yz} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{14}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{2,3}^{(2,1)}[q](T_{1})$ & $\sqrt{3} x y$ & $\displaystyle \frac{5 \sqrt{42} Q_{u} z \left(x - y\right) \left(x + y\right)}{28} - \frac{\sqrt{14} Q_{v} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{28} + \frac{\sqrt{14} Q_{xz} x \left(2 x^{2} - 3 y^{2} - 3 z^{2}\right)}{14} + \frac{\sqrt{14} Q_{yz} y \left(3 x^{2} - 2 y^{2} + 3 z^{2}\right)}{14}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{2,1}^{(2,-2)}[q](T_{2})$ & $\sqrt{3} y z$ & $\displaystyle Q_{yz}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{2,2}^{(2,-2)}[q](T_{2})$ & $\sqrt{3} x z$ & $\displaystyle Q_{xz}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{2,3}^{(2,-2)}[q](T_{2})$ & $\sqrt{3} x y$ & $\displaystyle Q_{xy}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{2,1}^{(2,0)}[q](T_{2})$ & $\sqrt{3} y z$ & $\displaystyle \frac{\sqrt{42} Q_{u} y z}{14} - \frac{3 \sqrt{14} Q_{v} y z}{14} + \frac{3 \sqrt{14} Q_{xy} x z}{14} + \frac{3 \sqrt{14} Q_{xz} x y}{14} - \frac{\sqrt{14} Q_{yz} \left(2 x^{2} - y^{2} - z^{2}\right)}{14}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{2,2}^{(2,0)}[q](T_{2})$ & $\sqrt{3} x z$ & $\displaystyle \frac{\sqrt{42} Q_{u} x z}{14} + \frac{3 \sqrt{14} Q_{v} x z}{14} + \frac{3 \sqrt{14} Q_{xy} y z}{14} + \frac{\sqrt{14} Q_{xz} \left(x^{2} - 2 y^{2} + z^{2}\right)}{14} + \frac{3 \sqrt{14} Q_{yz} x y}{14}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{2,3}^{(2,0)}[q](T_{2})$ & $\sqrt{3} x y$ & $\displaystyle - \frac{\sqrt{42} Q_{u} x y}{7} + \frac{\sqrt{14} Q_{xy} \left(x^{2} + y^{2} - 2 z^{2}\right)}{14} + \frac{3 \sqrt{14} Q_{xz} y z}{14} + \frac{3 \sqrt{14} Q_{yz} x z}{14}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{2,1}^{(2,2)}[q](T_{2})$ & $\sqrt{3} y z$ & $\displaystyle - \frac{5 \sqrt{42} Q_{u} y z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{84} + \frac{5 \sqrt{14} Q_{v} y z \left(9 x^{2} - 5 y^{2} + 2 z^{2}\right)}{84} - \frac{5 \sqrt{14} Q_{xy} x z \left(x^{2} - 6 y^{2} + z^{2}\right)}{42} - \frac{5 \sqrt{14} Q_{xz} x y \left(x^{2} + y^{2} - 6 z^{2}\right)}{42} + \frac{\sqrt{14} Q_{yz} \left(x^{4} - 3 x^{2} y^{2} - 3 x^{2} z^{2} - 4 y^{4} + 27 y^{2} z^{2} - 4 z^{4}\right)}{42}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{2,2}^{(2,2)}[q](T_{2})$ & $\sqrt{3} x z$ & $\displaystyle - \frac{5 \sqrt{42} Q_{u} x z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{84} + \frac{5 \sqrt{14} Q_{v} x z \left(5 x^{2} - 9 y^{2} - 2 z^{2}\right)}{84} + \frac{5 \sqrt{14} Q_{xy} y z \left(6 x^{2} - y^{2} - z^{2}\right)}{42} - \frac{\sqrt{14} Q_{xz} \left(4 x^{4} + 3 x^{2} y^{2} - 27 x^{2} z^{2} - y^{4} + 3 y^{2} z^{2} + 4 z^{4}\right)}{42} - \frac{5 \sqrt{14} Q_{yz} x y \left(x^{2} + y^{2} - 6 z^{2}\right)}{42}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{2,3}^{(2,2)}[q](T_{2})$ & $\sqrt{3} x y$ & $\displaystyle - \frac{5 \sqrt{42} Q_{u} x y \left(x^{2} + y^{2} - 6 z^{2}\right)}{84} + \frac{5 \sqrt{14} Q_{v} x y \left(x - y\right) \left(x + y\right)}{12} - \frac{\sqrt{14} Q_{xy} \left(4 x^{4} - 27 x^{2} y^{2} + 3 x^{2} z^{2} + 4 y^{4} + 3 y^{2} z^{2} - z^{4}\right)}{42} + \frac{5 \sqrt{14} Q_{xz} y z \left(6 x^{2} - y^{2} - z^{2}\right)}{42} - \frac{5 \sqrt{14} Q_{yz} x z \left(x^{2} - 6 y^{2} + z^{2}\right)}{42}$ \\[5pt]
+\end{longtable}}
+{\renewcommand{\arraystretch}{1.6}
+\par\addvspace{12pt}
+\sbox{\mphead}{\parbox[b]{\linewidth}{\stepcounter{mpbm}\pdfbookmark[1]{Rank l=3}{mpbm\arabic{mpbm}}{\color{mpmain}\large\bfseries Rank $l=3$}\par\vspace{1pt}{\color{mpsub}\hrule height 0.6pt}\vspace{4pt}}}
+\begin{longtable}[l]{>{\centering}p{0.2\linewidth}>{\centering}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}}
+\multicolumn{3}{@{}l}{\rlap{\usebox{\mphead}}} \\
+\toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endfirsthead
+\multicolumn{3}{l}{\footnotesize\color{mpgray}(continued)} \\ \toprule
+\rowcolor{white}{\bfseries multipole} & {\bfseries symmetry} & {\bfseries expression} \\ \midrule \endhead
+\midrule \multicolumn{3}{r}{\footnotesize\color{mpgray}continued on next page} \\ \endfoot
+\bottomrule \endlastfoot
+$\vec{\mathbb{Q}}_{3}^{(2,-2)}[q](A_{1})$ & $\sqrt{15} x y z$ & $\displaystyle \frac{\sqrt{3} Q_{xy} z}{3} + \frac{\sqrt{3} Q_{xz} y}{3} + \frac{\sqrt{3} Q_{yz} x}{3}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{3}^{(2,0)}[q](A_{1})$ & $\sqrt{15} x y z$ & $\displaystyle \frac{\sqrt{3} Q_{xy} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{6} + \frac{\sqrt{3} Q_{xz} y \left(3 x^{2} - 2 y^{2} + 3 z^{2}\right)}{6} - \frac{\sqrt{3} Q_{yz} x \left(2 x^{2} - 3 y^{2} - 3 z^{2}\right)}{6}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{3}^{(2,2)}[q](A_{1})$ & $\sqrt{15} x y z$ & $\displaystyle - \frac{21 \sqrt{22} Q_{u} x y z \left(x^{2} + y^{2} - 2 z^{2}\right)}{44} + \frac{21 \sqrt{66} Q_{v} x y z \left(x - y\right) \left(x + y\right)}{44} - \frac{\sqrt{66} Q_{xy} z \left(6 x^{4} - 51 x^{2} y^{2} + 5 x^{2} z^{2} + 6 y^{4} + 5 y^{2} z^{2} - z^{4}\right)}{66} - \frac{\sqrt{66} Q_{xz} y \left(6 x^{4} + 5 x^{2} y^{2} - 51 x^{2} z^{2} - y^{4} + 5 y^{2} z^{2} + 6 z^{4}\right)}{66} + \frac{\sqrt{66} Q_{yz} x \left(x^{4} - 5 x^{2} y^{2} - 5 x^{2} z^{2} - 6 y^{4} + 51 y^{2} z^{2} - 6 z^{4}\right)}{66}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3}^{(2,-1)}[q](A_{2})$ & $\sqrt{15} x y z$ & $\displaystyle \frac{\sqrt{6} Q_{u} \left(x - y\right) \left(x + y\right)}{4} + \frac{\sqrt{2} Q_{v} \left(x^{2} + y^{2} - 2 z^{2}\right)}{4}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3}^{(2,1)}[q](A_{2})$ & $\sqrt{15} x y z$ & $\displaystyle - \frac{\sqrt{3} Q_{u} \left(x - y\right) \left(x + y\right) \left(x^{2} + y^{2} - 6 z^{2}\right)}{6} - \frac{Q_{v} \left(x^{4} - 12 x^{2} y^{2} + 6 x^{2} z^{2} + y^{4} + 6 y^{2} z^{2} - 2 z^{4}\right)}{6} - \frac{7 Q_{xy} x y \left(x - y\right) \left(x + y\right)}{6} + \frac{7 Q_{xz} x z \left(x - z\right) \left(x + z\right)}{6} - \frac{7 Q_{yz} y z \left(y - z\right) \left(y + z\right)}{6}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{3,1}^{(2,-2)}[q](T_{1})$ & $\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}$ & $\displaystyle - \frac{Q_{u} x}{2} - \frac{\sqrt{3} Q_{v} x}{6} + \frac{\sqrt{3} Q_{xy} y}{3} - \frac{\sqrt{3} Q_{xz} z}{3}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{3,2}^{(2,-2)}[q](T_{1})$ & $- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}$ & $\displaystyle \frac{Q_{u} y}{2} - \frac{\sqrt{3} Q_{v} y}{6} - \frac{\sqrt{3} Q_{xy} x}{3} + \frac{\sqrt{3} Q_{yz} z}{3}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{3,3}^{(2,-2)}[q](T_{1})$ & $\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}$ & $\displaystyle \frac{\sqrt{3} Q_{v} z}{3} + \frac{\sqrt{3} Q_{xz} x}{3} - \frac{\sqrt{3} Q_{yz} y}{3}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{3,1}^{(2,0)}[q](T_{1})$ & $\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}$ & $\displaystyle \frac{Q_{u} x \left(2 x^{2} - 3 y^{2} - 3 z^{2}\right)}{4} + \frac{\sqrt{3} Q_{v} x \left(2 x^{2} - 3 y^{2} - 3 z^{2}\right)}{12} + \frac{\sqrt{3} Q_{xy} y \left(6 x^{2} + y^{2} - 9 z^{2}\right)}{12} - \frac{\sqrt{3} Q_{xz} z \left(6 x^{2} - 9 y^{2} + z^{2}\right)}{12}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{3,2}^{(2,0)}[q](T_{1})$ & $- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}$ & $\displaystyle \frac{Q_{u} y \left(3 x^{2} - 2 y^{2} + 3 z^{2}\right)}{4} - \frac{\sqrt{3} Q_{v} y \left(3 x^{2} - 2 y^{2} + 3 z^{2}\right)}{12} - \frac{\sqrt{3} Q_{xy} x \left(x^{2} + 6 y^{2} - 9 z^{2}\right)}{12} - \frac{\sqrt{3} Q_{yz} z \left(9 x^{2} - 6 y^{2} - z^{2}\right)}{12}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{3,3}^{(2,0)}[q](T_{1})$ & $\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}$ & $\displaystyle \frac{\sqrt{3} Q_{v} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{6} + \frac{\sqrt{3} Q_{xz} x \left(x^{2} - 9 y^{2} + 6 z^{2}\right)}{12} + \frac{\sqrt{3} Q_{yz} y \left(9 x^{2} - y^{2} - 6 z^{2}\right)}{12}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{3,1}^{(2,2)}[q](T_{1})$ & $\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}$ & $\displaystyle - \frac{\sqrt{22} Q_{u} x \left(2 x^{4} + 11 x^{2} y^{2} - 31 x^{2} z^{2} + 9 y^{4} - 87 y^{2} z^{2} + 30 z^{4}\right)}{88} - \frac{\sqrt{66} Q_{v} x \left(2 x^{4} - 73 x^{2} y^{2} + 53 x^{2} z^{2} + 51 y^{4} - 87 y^{2} z^{2} - 12 z^{4}\right)}{264} - \frac{\sqrt{66} Q_{xy} y \left(12 x^{4} - 46 x^{2} y^{2} + 66 x^{2} z^{2} + 5 y^{4} - 4 y^{2} z^{2} - 9 z^{4}\right)}{132} + \frac{\sqrt{66} Q_{xz} z \left(12 x^{4} + 66 x^{2} y^{2} - 46 x^{2} z^{2} - 9 y^{4} - 4 y^{2} z^{2} + 5 z^{4}\right)}{132} + \frac{21 \sqrt{66} Q_{yz} x y z \left(y - z\right) \left(y + z\right)}{44}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{3,2}^{(2,2)}[q](T_{1})$ & $- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}$ & $\displaystyle \frac{\sqrt{22} Q_{u} y \left(9 x^{4} + 11 x^{2} y^{2} - 87 x^{2} z^{2} + 2 y^{4} - 31 y^{2} z^{2} + 30 z^{4}\right)}{88} - \frac{\sqrt{66} Q_{v} y \left(51 x^{4} - 73 x^{2} y^{2} - 87 x^{2} z^{2} + 2 y^{4} + 53 y^{2} z^{2} - 12 z^{4}\right)}{264} + \frac{\sqrt{66} Q_{xy} x \left(5 x^{4} - 46 x^{2} y^{2} - 4 x^{2} z^{2} + 12 y^{4} + 66 y^{2} z^{2} - 9 z^{4}\right)}{132} - \frac{21 \sqrt{66} Q_{xz} x y z \left(x - z\right) \left(x + z\right)}{44} + \frac{\sqrt{66} Q_{yz} z \left(9 x^{4} - 66 x^{2} y^{2} + 4 x^{2} z^{2} - 12 y^{4} + 46 y^{2} z^{2} - 5 z^{4}\right)}{132}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{3,3}^{(2,2)}[q](T_{1})$ & $\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}$ & $\displaystyle - \frac{21 \sqrt{22} Q_{u} z \left(x - y\right) \left(x + y\right) \left(x^{2} + y^{2} - 2 z^{2}\right)}{88} + \frac{\sqrt{66} Q_{v} z \left(39 x^{4} - 174 x^{2} y^{2} - 20 x^{2} z^{2} + 39 y^{4} - 20 y^{2} z^{2} + 4 z^{4}\right)}{264} + \frac{21 \sqrt{66} Q_{xy} x y z \left(x - y\right) \left(x + y\right)}{44} - \frac{\sqrt{66} Q_{xz} x \left(5 x^{4} - 4 x^{2} y^{2} - 46 x^{2} z^{2} - 9 y^{4} + 66 y^{2} z^{2} + 12 z^{4}\right)}{132} - \frac{\sqrt{66} Q_{yz} y \left(9 x^{4} + 4 x^{2} y^{2} - 66 x^{2} z^{2} - 5 y^{4} + 46 y^{2} z^{2} - 12 z^{4}\right)}{132}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3,1}^{(2,-1)}[q](T_{1})$ & $x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}$ & $\displaystyle \frac{3 \sqrt{10} Q_{u} y z}{20} + \frac{\sqrt{30} Q_{v} y z}{20} + \frac{\sqrt{30} Q_{xy} x z}{5} - \frac{\sqrt{30} Q_{xz} x y}{5} + \frac{\sqrt{30} Q_{yz} \left(y - z\right) \left(y + z\right)}{20}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{3,2}^{(2,-1)}[q](T_{1})$ & $- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}$ & $\displaystyle - \frac{3 \sqrt{10} Q_{u} x z}{20} + \frac{\sqrt{30} Q_{v} x z}{20} - \frac{\sqrt{30} Q_{xy} y z}{5} - \frac{\sqrt{30} Q_{xz} \left(x - z\right) \left(x + z\right)}{20} + \frac{\sqrt{30} Q_{yz} x y}{5}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{3,3}^{(2,-1)}[q](T_{1})$ & $- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}$ & $\displaystyle - \frac{\sqrt{30} Q_{v} x y}{10} + \frac{\sqrt{30} Q_{xy} \left(x - y\right) \left(x + y\right)}{20} + \frac{\sqrt{30} Q_{xz} y z}{5} - \frac{\sqrt{30} Q_{yz} x z}{5}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3,1}^{(2,1)}[q](T_{1})$ & $x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}$ & $\displaystyle - \frac{\sqrt{5} Q_{u} y z \left(6 x^{2} - y^{2} - z^{2}\right)}{4} - \frac{\sqrt{15} Q_{v} y z \left(6 x^{2} - y^{2} - z^{2}\right)}{12} + \frac{\sqrt{15} Q_{xy} x z \left(4 x^{2} - 3 y^{2} - 3 z^{2}\right)}{12} - \frac{\sqrt{15} Q_{xz} x y \left(4 x^{2} - 3 y^{2} - 3 z^{2}\right)}{12} - \frac{\sqrt{15} Q_{yz} \left(y - z\right) \left(y + z\right) \left(6 x^{2} - y^{2} - z^{2}\right)}{12}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{3,2}^{(2,1)}[q](T_{1})$ & $- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}$ & $\displaystyle - \frac{\sqrt{5} Q_{u} x z \left(x^{2} - 6 y^{2} + z^{2}\right)}{4} + \frac{\sqrt{15} Q_{v} x z \left(x^{2} - 6 y^{2} + z^{2}\right)}{12} + \frac{\sqrt{15} Q_{xy} y z \left(3 x^{2} - 4 y^{2} + 3 z^{2}\right)}{12} - \frac{\sqrt{15} Q_{xz} \left(x - z\right) \left(x + z\right) \left(x^{2} - 6 y^{2} + z^{2}\right)}{12} - \frac{\sqrt{15} Q_{yz} x y \left(3 x^{2} - 4 y^{2} + 3 z^{2}\right)}{12}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{3,3}^{(2,1)}[q](T_{1})$ & $- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}$ & $\displaystyle - \frac{\sqrt{15} Q_{v} x y \left(x^{2} + y^{2} - 6 z^{2}\right)}{6} + \frac{\sqrt{15} Q_{xy} \left(x - y\right) \left(x + y\right) \left(x^{2} + y^{2} - 6 z^{2}\right)}{12} - \frac{\sqrt{15} Q_{xz} y z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{12} + \frac{\sqrt{15} Q_{yz} x z \left(3 x^{2} + 3 y^{2} - 4 z^{2}\right)}{12}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{3,1}^{(2,-2)}[q](T_{2})$ & $x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}$ & $\displaystyle - \frac{\sqrt{15} Q_{u} x}{10} + \frac{3 \sqrt{5} Q_{v} x}{10} - \frac{\sqrt{5} Q_{xy} y}{5} - \frac{\sqrt{5} Q_{xz} z}{5}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{3,2}^{(2,-2)}[q](T_{2})$ & $- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}$ & $\displaystyle - \frac{\sqrt{15} Q_{u} y}{10} - \frac{3 \sqrt{5} Q_{v} y}{10} - \frac{\sqrt{5} Q_{xy} x}{5} - \frac{\sqrt{5} Q_{yz} z}{5}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{3,3}^{(2,-2)}[q](T_{2})$ & $- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}$ & $\displaystyle \frac{\sqrt{15} Q_{u} z}{5} - \frac{\sqrt{5} Q_{xz} x}{5} - \frac{\sqrt{5} Q_{yz} y}{5}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{3,1}^{(2,0)}[q](T_{2})$ & $x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}$ & $\displaystyle - \frac{\sqrt{15} Q_{u} x \left(4 x^{2} - 21 y^{2} + 9 z^{2}\right)}{60} + \frac{\sqrt{5} Q_{v} x \left(4 x^{2} - y^{2} - 11 z^{2}\right)}{20} + \frac{\sqrt{5} Q_{xy} y \left(4 x^{2} - y^{2} - z^{2}\right)}{20} + \frac{\sqrt{5} Q_{xz} z \left(4 x^{2} - y^{2} - z^{2}\right)}{20} - \sqrt{5} Q_{yz} x y z$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{3,2}^{(2,0)}[q](T_{2})$ & $- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}$ & $\displaystyle \frac{\sqrt{15} Q_{u} y \left(21 x^{2} - 4 y^{2} - 9 z^{2}\right)}{60} + \frac{\sqrt{5} Q_{v} y \left(x^{2} - 4 y^{2} + 11 z^{2}\right)}{20} - \frac{\sqrt{5} Q_{xy} x \left(x^{2} - 4 y^{2} + z^{2}\right)}{20} - \sqrt{5} Q_{xz} x y z - \frac{\sqrt{5} Q_{yz} z \left(x^{2} - 4 y^{2} + z^{2}\right)}{20}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{3,3}^{(2,0)}[q](T_{2})$ & $- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}$ & $\displaystyle - \frac{\sqrt{15} Q_{u} z \left(3 x^{2} + 3 y^{2} - 2 z^{2}\right)}{15} - \frac{\sqrt{5} Q_{v} z \left(x - y\right) \left(x + y\right)}{2} - \sqrt{5} Q_{xy} x y z - \frac{\sqrt{5} Q_{xz} x \left(x^{2} + y^{2} - 4 z^{2}\right)}{20} - \frac{\sqrt{5} Q_{yz} y \left(x^{2} + y^{2} - 4 z^{2}\right)}{20}$ \\[5pt] \midrule
+$\vec{\mathbb{Q}}_{3,1}^{(2,2)}[q](T_{2})$ & $x^{3} - \frac{3 x y^{2}}{2} - \frac{3 x z^{2}}{2}$ & $\displaystyle - \frac{\sqrt{330} Q_{u} x \left(4 x^{4} + x^{2} y^{2} - 41 x^{2} z^{2} - 3 y^{4} + 15 y^{2} z^{2} + 18 z^{4}\right)}{264} + \frac{\sqrt{110} Q_{v} x \left(4 x^{4} - 27 x^{2} y^{2} - 13 x^{2} z^{2} + 11 y^{4} + 15 y^{2} z^{2} + 4 z^{4}\right)}{88} + \frac{\sqrt{110} Q_{xy} y \left(8 x^{4} - 12 x^{2} y^{2} - 12 x^{2} z^{2} + y^{4} + 2 y^{2} z^{2} + z^{4}\right)}{44} + \frac{\sqrt{110} Q_{xz} z \left(8 x^{4} - 12 x^{2} y^{2} - 12 x^{2} z^{2} + y^{4} + 2 y^{2} z^{2} + z^{4}\right)}{44} + \frac{7 \sqrt{110} Q_{yz} x y z \left(2 x^{2} - y^{2} - z^{2}\right)}{44}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{3,2}^{(2,2)}[q](T_{2})$ & $- \frac{3 x^{2} y}{2} + y^{3} - \frac{3 y z^{2}}{2}$ & $\displaystyle \frac{\sqrt{330} Q_{u} y \left(3 x^{4} - x^{2} y^{2} - 15 x^{2} z^{2} - 4 y^{4} + 41 y^{2} z^{2} - 18 z^{4}\right)}{264} - \frac{\sqrt{110} Q_{v} y \left(11 x^{4} - 27 x^{2} y^{2} + 15 x^{2} z^{2} + 4 y^{4} - 13 y^{2} z^{2} + 4 z^{4}\right)}{88} + \frac{\sqrt{110} Q_{xy} x \left(x^{4} - 12 x^{2} y^{2} + 2 x^{2} z^{2} + 8 y^{4} - 12 y^{2} z^{2} + z^{4}\right)}{44} - \frac{7 \sqrt{110} Q_{xz} x y z \left(x^{2} - 2 y^{2} + z^{2}\right)}{44} + \frac{\sqrt{110} Q_{yz} z \left(x^{4} - 12 x^{2} y^{2} + 2 x^{2} z^{2} + 8 y^{4} - 12 y^{2} z^{2} + z^{4}\right)}{44}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{Q}}_{3,3}^{(2,2)}[q](T_{2})$ & $- \frac{3 x^{2} z}{2} - \frac{3 y^{2} z}{2} + z^{3}$ & $\displaystyle \frac{\sqrt{330} Q_{u} z \left(15 x^{4} + 30 x^{2} y^{2} - 40 x^{2} z^{2} + 15 y^{4} - 40 y^{2} z^{2} + 8 z^{4}\right)}{264} - \frac{7 \sqrt{110} Q_{v} z \left(x - y\right) \left(x + y\right) \left(x^{2} + y^{2} - 2 z^{2}\right)}{88} - \frac{7 \sqrt{110} Q_{xy} x y z \left(x^{2} + y^{2} - 2 z^{2}\right)}{44} + \frac{\sqrt{110} Q_{xz} x \left(x^{4} + 2 x^{2} y^{2} - 12 x^{2} z^{2} + y^{4} - 12 y^{2} z^{2} + 8 z^{4}\right)}{44} + \frac{\sqrt{110} Q_{yz} y \left(x^{4} + 2 x^{2} y^{2} - 12 x^{2} z^{2} + y^{4} - 12 y^{2} z^{2} + 8 z^{4}\right)}{44}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3,1}^{(2,-1)}[q](T_{2})$ & $\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}$ & $\displaystyle \frac{\sqrt{6} Q_{u} y z}{4} - \frac{3 \sqrt{2} Q_{v} y z}{4} + \frac{\sqrt{2} Q_{yz} \left(2 x^{2} - y^{2} - z^{2}\right)}{4}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{3,2}^{(2,-1)}[q](T_{2})$ & $- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}$ & $\displaystyle \frac{\sqrt{6} Q_{u} x z}{4} + \frac{3 \sqrt{2} Q_{v} x z}{4} - \frac{\sqrt{2} Q_{xz} \left(x^{2} - 2 y^{2} + z^{2}\right)}{4}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{3,3}^{(2,-1)}[q](T_{2})$ & $\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}$ & $\displaystyle - \frac{\sqrt{6} Q_{u} x y}{2} - \frac{\sqrt{2} Q_{xy} \left(x^{2} + y^{2} - 2 z^{2}\right)}{4}$ \\[5pt] \midrule
+$\vec{\mathbb{G}}_{3,1}^{(2,1)}[q](T_{2})$ & $\frac{\sqrt{15} x y^{2}}{2} - \frac{\sqrt{15} x z^{2}}{2}$ & $\displaystyle \frac{\sqrt{3} Q_{u} y z \left(12 x^{2} - 9 y^{2} + 5 z^{2}\right)}{12} - \frac{Q_{v} y z \left(36 x^{2} + y^{2} - 13 z^{2}\right)}{12} + \frac{7 Q_{xy} x z \left(2 x^{2} - 3 y^{2} - z^{2}\right)}{12} + \frac{7 Q_{xz} x y \left(2 x^{2} - y^{2} - 3 z^{2}\right)}{12} - \frac{Q_{yz} \left(4 x^{4} - 12 x^{2} y^{2} - 12 x^{2} z^{2} + 5 y^{4} - 18 y^{2} z^{2} + 5 z^{4}\right)}{12}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{3,2}^{(2,1)}[q](T_{2})$ & $- \frac{\sqrt{15} x^{2} y}{2} + \frac{\sqrt{15} y z^{2}}{2}$ & $\displaystyle - \frac{\sqrt{3} Q_{u} x z \left(9 x^{2} - 12 y^{2} - 5 z^{2}\right)}{12} + \frac{Q_{v} x z \left(x^{2} + 36 y^{2} - 13 z^{2}\right)}{12} - \frac{7 Q_{xy} y z \left(3 x^{2} - 2 y^{2} + z^{2}\right)}{12} - \frac{Q_{xz} \left(5 x^{4} - 12 x^{2} y^{2} - 18 x^{2} z^{2} + 4 y^{4} - 12 y^{2} z^{2} + 5 z^{4}\right)}{12} - \frac{7 Q_{yz} x y \left(x^{2} - 2 y^{2} + 3 z^{2}\right)}{12}$ \\[5pt] \mpdashsep{3pt}{3}
+$\vec{\mathbb{G}}_{3,3}^{(2,1)}[q](T_{2})$ & $\frac{\sqrt{15} x^{2} z}{2} - \frac{\sqrt{15} y^{2} z}{2}$ & $\displaystyle \frac{\sqrt{3} Q_{u} x y \left(x^{2} + y^{2} - 6 z^{2}\right)}{3} + \frac{7 Q_{v} x y \left(x - y\right) \left(x + y\right)}{6} - \frac{Q_{xy} \left(5 x^{4} - 18 x^{2} y^{2} - 12 x^{2} z^{2} + 5 y^{4} - 12 y^{2} z^{2} + 4 z^{4}\right)}{12} - \frac{7 Q_{xz} y z \left(3 x^{2} + y^{2} - 2 z^{2}\right)}{12} - \frac{7 Q_{yz} x z \left(x^{2} + 3 y^{2} - 2 z^{2}\right)}{12}$ \\[5pt]
+\end{longtable}}
 
 \end{document}
