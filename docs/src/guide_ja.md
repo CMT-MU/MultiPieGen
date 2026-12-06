@@ -297,7 +297,7 @@ $$
 5. 各 Wyckoff のサイトとボンドの cluster SAMB（`cluster_samb.pkl`）
 6. 原子多極子（`atomic_multipole.pkl`）と点群の SAMB（`atomic_multipole_group.pkl`）
 7. 厳密計算と式の簡約
-8. MultiPie 向けの binary データ（`binary_data`）
+8. MultiPie Ver.3 向けの binary データ（`binary_data`）
 9. 剰余類（`coset.pkl`）
 10. 直接の上位群（`supergroup.pkl`）
 
@@ -560,11 +560,11 @@ LaTeX の名前：原子の基底には `atomic_latex_name`（`p_{x}`、`f_{z}^{
 
 ---
 
-### 8. MultiPie 向けの binary データ（`binary_data`）
+### 8. MultiPie Ver.3 向けの binary データ（`binary_data`）
 
 コード：`util_binary_data`、`create_binary/create_binary_data.py`。
 
-1. **構成。** MultiPie の `multipie/binary_data` と同じく、`info.pkl`（`binary/info.pkl` と同じデータ。ヘッダに構成の説明を追加）と、群ごとのファイル `{PG,SG,MPG,MSG}/{id}.pkl`（47、230、157、1651 個。ファイル名では id の `:` を `_` に置き換えます。例：`PG/PG_32.pkl`。Windows の git は `:` を含むファイル名を checkout できないためです）です。`_opt` のファイルには分けません。PG のファイルは最大でも約 260 KB です。
+1. **構成。** MultiPie Ver.3 の `multipie/binary_data` と同じく、`info.pkl`（`binary/info.pkl` と同じデータ。ヘッダに構成の説明を追加）と、群ごとのファイル `{PG,SG,MPG,MSG}/{id}.pkl`（47、230、157、1651 個。ファイル名では id の `:` を `_` に置き換えます。例：`PG/PG_32.pkl`。Windows の git は `:` を含むファイル名を checkout できないためです）です。`_opt` のファイルには分けません。PG のファイルは最大でも約 260 KB です。
 2. **中身。** `multipiegen/binary` の binary を群ごとに並べ直したもので、計算し直すのは PG の表現行列（`util_representation_matrix`、1 群 1 KB 未満）だけです。
    - PG：`info`、`symmetry_operation`、`wyckoff`、`character`、`representation_matrix`、`harmonics`、`multipolar_harmonics`、`atomic_samb`、`cluster_samb`（実の点群だけ）、`coset`（親を持つ実の点群だけ。`coset.pkl` の `"first"`）。
    - SG：`info`、`symmetry_operation`、`wyckoff`、`cluster_samb`、`coset`（親を持つ空間群だけ）。
@@ -627,7 +627,7 @@ LaTeX の名前：原子の基底には `atomic_latex_name`（`p_{x}`、`f_{z}^{
    （三斜晶の `H`）は符号つきの置換行列）。原点のずれ `s` は、`P` の基本並進の座標で 1/24 の格子点から探します。
 3. **同じ埋め込み。** `H` の座標で見た `P` の操作の集合（`P` の格子で割ったもの）が同じなら、同じ埋め込みと
    みなします（`P` の正規化群の元だけ違う）。`H` のアフィン正規化群の元 `n`（`n H n^-1 = H`）について `A n`
-   もまとめて、1つだけ保存します。これらは同じ上位群で、`H` の原子に対する親構造が違います。MultiPie が復元
+   もまとめて、1つだけ保存します。これらは同じ上位群で、`H` の原子に対する親構造が違います。MultiPie Ver.3 が復元
    します。
 4. **直接（極大）。** Hermann の定理により、極大部分群は t 部分群（`[T_P : T_H] = 1`、点群の指数 2, 3, 4）か
    k 部分群（同じ点群、ここでは `[T_P : T_H] = 2, 3, 4`）です。`H` に含まれない `P` のすべての `g` について

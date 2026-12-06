@@ -385,7 +385,7 @@ Contents:
 5. Cluster SAMB of each Wyckoff site and bond (`cluster_samb.pkl`)
 6. Atomic multipoles (`atomic_multipole.pkl`) and their point-group SAMB (`atomic_multipole_group.pkl`)
 7. Exact arithmetic and simplification
-8. Binary data for MultiPie (`binary_data`)
+8. Binary data for MultiPie Ver.3 (`binary_data`)
 9. Cosets (`coset.pkl`)
 10. Direct supergroups (`supergroup.pkl`)
 
@@ -661,11 +661,11 @@ Code: `util_atomic_multipole`, `create_binary/create_atomic_multipole.py`,
 
 ---
 
-### 8. Binary data for MultiPie (`binary_data`)
+### 8. Binary data for MultiPie Ver.3 (`binary_data`)
 
 Code: `util_binary_data`, `create_binary/create_binary_data.py`.
 
-1. **Layout.** As MultiPie's `multipie/binary_data`: `info.pkl` (the same data as `binary/info.pkl`, with the layout
+1. **Layout.** As `multipie/binary_data` of MultiPie Ver.3: `info.pkl` (the same data as `binary/info.pkl`, with the layout
    added to the header) and one file for each group, `{PG,SG,MPG,MSG}/{id}.pkl` with `:` of the id replaced by `_`, e.g. `PG/PG_32.pkl` (47, 230, 157, 1651 files; git on Windows cannot check out a file name with `:`). No
    separate `_opt` files: a PG file is at most about 260 KB.
 2. **Contents.** Regrouped from the binaries in `multipiegen/binary`; nothing is recomputed except the representation
@@ -741,7 +741,7 @@ groups. Only the symmetry operations of `group.pkl` are used; no table is stored
 3. **The same embedding.** Two embeddings are the same when they give the same set of operations of `P` in the
    coordinates of `H` modulo the lattice of `P` (they differ by an element of the normalizer of `P`). The embeddings
    `A n`, `n` in the affine normalizer of `H` (`n H n^-1 = H`), are also merged (one is stored); they give the same
-   supergroup with different parent structures for the atoms of `H`, and MultiPie restores them.
+   supergroup with different parent structures for the atoms of `H`, and MultiPie Ver.3 restores them.
 4. **Direct (maximal).** By the theorem of Hermann, a maximal subgroup is a t-subgroup (`[T_P : T_H] = 1`,
    point-group index 2, 3 or 4) or a k-subgroup (the same point group, `[T_P : T_H] = 2, 3, 4` here). `H` is maximal
    in `P` if `<H, g> = P` for every `g` of `P` not in `H` (modulo the lattice of `H`). Isomorphic supergroups (`P` of

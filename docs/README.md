@@ -35,7 +35,7 @@ of the binaries and the PDFs to a separate repository.
 pip install multipiegen
 ```
 
-The package includes the binary data for MultiPie (`multipiegen/binary_data`), which can be loaded with
+The package includes the binary data for MultiPie Ver.3 (`multipiegen/binary_data`), which can be loaded with
 `multipiegen.util.util_binary_data.load_binary_data`. The other binary data (`multipiegen/binary`) and the PDFs
 (`multipiegen/pdf`) are kept in the repository but are **not** included in the package.
 
@@ -50,11 +50,11 @@ pip install -e ".[dev]"
 ```
 multipiegen/        package
   data/             data tables (see the "Data tables" page)
-  util/             utilities (multipolar harmonics, cluster basis, vector cluster basis, bond cluster basis, cluster SAMB, harmonics, harmonics symbols, multipolar harmonics, atomic multipole, info, group, symmetry operation, representation matrix, response tensor, cosets, supergroups)
+  util/             utilities (info, group, group data, binary data, harmonics, harmonics symbols, harmonics multipoles, top harmonics, harmonics mapping, operation mapping, multipolar harmonics, atomic multipole, cluster basis, vector cluster basis, bond cluster basis, cluster SAMB, cluster SAMB image, symmetry operation, representation matrix, response tensor, cosets, supergroups)
   create_binary/    code that generates the binary data
   create_pdf/       code that generates the PDFs
   binary/           generated binary data (info.pkl, cluster_scalar_basis.pkl, cluster_vector_basis.pkl, cluster_bond_basis.pkl, cluster_samb.pkl, harmonics.pkl, multipolar_harmonics.pkl, atomic_multipole.pkl, atomic_multipole_group.pkl, group.pkl, response_tensor.pkl, coset.pkl, supergroup.pkl) [not packaged]
-  binary_data/      binary data for MultiPie (info.pkl, PG/, SG/, MPG/, MSG/: one file for each group, made from binary/) [packaged]
+  binary_data/      binary data for MultiPie Ver.3 (info.pkl, PG/, SG/, MPG/, MSG/: one file for each group, made from binary/) [packaged]
   pdf/              generated LaTeX and PDF (PG/032-Oh/harmonics.pdf, info/PG.pdf, ...) [not packaged]
 docs/
   examples/         sample code for each feature
@@ -70,7 +70,7 @@ others/             non-package material
 1. **Data tables**: the scripts in `others/creation/` write their output next to themselves. Copy the result into
    `multipiegen/data/` when it is final.
 2. **Binary data**: run the modules in `multipiegen/create_binary/`. Each writes to `multipiegen/binary/`. Then
-   `create_binary_data` regroups them into `multipiegen/binary_data/` for MultiPie.
+   `create_binary_data` regroups them into `multipiegen/binary_data/` for MultiPie Ver.3.
 3. **PDFs**: run the modules in `multipiegen/create_pdf/`. Each writes to `multipiegen/pdf/`.
 4. **Check**: run `pytest`. The tests also check that the saved binaries agree with the current data tables.
 
@@ -78,7 +78,7 @@ When a feature is added, its generator goes in `create_binary/` or `create_pdf/`
 
 ## Documentation
 
-The documentation (this page, data, binary contents, harmonics PDFs, examples and API) is built with
+The documentation (this page, data, binary contents, group PDFs, examples and API) is built with
 [Jupyter Book](https://jupyterbook.org) from `docs/`:
 
 ```bash
