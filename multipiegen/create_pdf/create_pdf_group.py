@@ -24,7 +24,7 @@ Differences from MultiPie Ver.2:
     - the caption of a Wyckoff bond shows the bond symmetry.
     - complex PG ("-c") also has atomic_multipole_{jml,lgs,lg}.
 
-Run:  python -m multipiegen.create_pdf.create_pdf_group [--group PG,SG,MPG,MSG] [--kind ...] [--serial]
+Run:  python -m multipiegen.create_pdf.create_pdf_group [--group PG,SG,MPG,MSG] [--kind ...] [--only PG:15,SG:221] [--pdfdir DIR] [--serial]
 """
 
 import argparse

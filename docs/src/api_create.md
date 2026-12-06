@@ -1,7 +1,7 @@
 # Generators
 
 Generators of the binary data (`multipiegen.create_binary`) and the PDFs (`multipiegen.create_pdf`).
-Run each as `python -m <module>`.
+Run each as `python -m <module>`; `pdf_style` is the common style of the PDFs (not run by itself).
 
 ```{eval-rst}
 .. autosummary::
