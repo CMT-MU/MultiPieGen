@@ -144,6 +144,7 @@ class InternalBasis:
 
     Args:
         definition (str, callable, dict or InternalBasis, optional): definition of the basis.
+
             - "tesseral" / "spherical": built-in.
             - callable: f(s) -> array-like (2s+1,2s+1), U[m,alpha] (m=s,s-1,...,-s), unitary,
               same convention as _create_unitary_matrix_tesseral.
