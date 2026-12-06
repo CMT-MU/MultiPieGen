@@ -8,9 +8,11 @@
 """
 Polar and axial symbols of harmonics for all point groups.
 
-Each harmonics of a point group comes from a top (Oh/D6h) harmonics T (data_harmonics_mapping).
+Each harmonics of a point group comes from a top (Oh/D6h) harmonics T (data_harmonics_mapping)::
+
     polar : Q(key_p) = cp T,
     axial : G(key_a) = ca T,
+
 so that the polar harmonics Q(key_p) and the axial harmonics (cp ca) G(key_a) have the same
 expression cp T. The axial symbol differs from the polar one only by irrep, component, and sign.
 
