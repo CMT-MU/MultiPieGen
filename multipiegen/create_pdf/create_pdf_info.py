@@ -44,7 +44,7 @@ _DESCRIPTION = {
     "PG": r"The crystallographic point groups, with the extra settings (tag ending in -1) and the complex groups (tag "
     r"ending in -c): tag, ID, Sch\"onflies and international symbols, setting, and crystal system. Rules separate the "
     r"crystal systems.",
-    "SG": r"The space groups (with the extra settings): tag, ID, number, Sch\"onflies and international symbols, setting, "
+    "SG": r"The space groups: tag, ID, number, Sch\"onflies and international symbols, setting, "
     r"crystal system, and point group. Rules separate the point groups.",
     "MPG": r"The magnetic point groups: tag, international symbol, setting, crystal system, point group, and type. Rules "
     r"separate the point groups.",
